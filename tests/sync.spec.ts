@@ -13,7 +13,9 @@ test('Windows, iPhone and Android share a versioned planner, reconcile offline c
   baseURL,
 }) => {
   test.setTimeout(110000)
-  const safari = process.env.LUUP_WEBKIT ? await webkit.launch({ channel: undefined }) : null
+  const safari = process.env.LUUP_WEBKIT
+    ? await webkit.launch({ channel: undefined, executablePath: process.env.LUUP_WEBKIT_PATH })
+    : null
   const desktop =
     process.env.LUUP_NATIVE === '1'
       ? await electron.launch({
