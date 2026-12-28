@@ -30,7 +30,7 @@ In **Notes → Idea board**, place sticky notes and text, sketch with **Draw**, 
 
 [Install on iPhone](https://luup-web-e4da1c022b.alokisstudying.workers.dev/?ios) · [Platform downloads, pairing and home screen setup](docs/platforms.md)
 
-[Windows installer](https://github.com/almostalok/lup/releases/download/v0.12.0/Luup-Setup-0.12.0.exe) · [Android APK](https://github.com/almostalok/lup/releases/download/v0.12.0/Luup-Android-0.12.0.apk) · [Security review](docs/security.md)
+[Windows installer](https://github.com/almostalok/lup/releases/download/v0.13.0/Luup-Setup-0.13.0.exe) · [Android APK](https://github.com/almostalok/lup/releases/download/v0.13.0/Luup-Android-0.13.0.apk) · [Security review](docs/security.md)
 
 In **Me → Device sync**, choose **Show QR code** on a connected device. On Android choose **Scan QR code**. In the iPhone Home Screen app choose **Scan QR with camera** and take a photo of the QR, or choose a saved image. Each code works once and expires in two minutes. Generate a fresh code for each device.
 
@@ -107,7 +107,7 @@ In PowerShell, use `$env:LUP_BROWSER='msedge'` before running tests to use an in
 
 ## Automatic updates
 
-Install 0.12.0 or later once over your existing copy. Windows checks on launch and every six hours and installs on normal quit. Android checks on launch or resume after six hours and can restart during installation. Android may require granting Luup installation access or confirming an update. Downloads use the current connection, including mobile data. No background service runs when Luup is closed.
+Install 0.13.0 or later once over your existing copy. Windows checks on launch and every six hours and installs on normal quit. Android checks on launch or resume after six hours and can restart during installation. Android may require granting Luup installation access or confirming an update. Downloads use the current connection, including mobile data. No background service runs when Luup is closed.
 
 ### Publishing stable updates
 
