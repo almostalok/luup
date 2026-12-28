@@ -1,3 +1,4 @@
+import { Founder, Priorities, Backlog, quick } from './Founder'
 import { SceneSlot } from './PlannerScene'
 import { useEffect, useRef, useState } from 'react'
 import { Dashboard } from './Dashboard'
@@ -5,7 +6,6 @@ import { Water, Sleep, Move, Habits, Reading, Streaks, Journal } from './Tracker
 import {
   ArrowRight,
   AudioLines,
-  Priority,
   Clock3,
   List,
   Mic,
@@ -312,6 +312,7 @@ function Plan({ date, today, now, p, commit, change, day }: Context) {
           Move {unfinished.length} unfinished from yesterday <ArrowRight size={15} />
         </button>
       )}
+      {date === today && <Backlog p={p} date={date} commit={commit} />}
       <div className="agenda">
         {periods.map((name, index) => {
           const group = tasks.filter(
@@ -421,27 +422,10 @@ export function Daily(ctx: Context) {
     <Dashboard
       ctx={ctx}
       widgets={{
+        founder: <Founder {...ctx} />,
         hero: <DateCard {...ctx} />,
         capture: <Capture key={ctx.date} {...ctx} />,
-        top: (
-          <section className="top">
-            <Heading icon={Priority} title="Top 3">
-              {day.priorities.filter((t) => t.done).length}/3
-            </Heading>
-            <Checklist
-              items={day.priorities}
-              save={(priorities) => change({ priorities })}
-              onRemove={(priorities) =>
-                ctx.commit(
-                  { days: { ...p.days, [ctx.date]: { ...day, priorities } } },
-                  'Priority removed',
-                )
-              }
-              limit={3}
-              placeholder="Add a priority"
-            />
-          </section>
-        ),
+        top: <Priorities {...ctx} />,
         plan: <Plan key={ctx.date} {...ctx} />,
         water: <Water {...ctx} />,
         sleep: <Sleep {...ctx} />,
@@ -455,8 +439,13 @@ export function Daily(ctx: Context) {
             </Heading>
             <Checklist
               onRemove={(list) => ctx.commit({ list }, 'List item removed')}
-              items={p.list}
-              save={(list) => update({ list })}
+              items={[...p.list].sort((a, b) => Number(!!b.urgent) - Number(!!a.urgent))}
+              save={(list) =>
+                update({
+                  list: list.map((t) => (p.list.some((x) => x.id === t.id) ? t : quick(t, p, ctx.date))),
+                })
+              }
+              flag
               placeholder="Add to list"
             />
           </section>

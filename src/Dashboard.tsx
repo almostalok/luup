@@ -5,6 +5,8 @@ import { Plus, Minus, Settings2, NotebookPen, Check } from './icons'
 
 const labels: Record<string, string> = {
   hero: 'Day overview',
+  founder: 'Focus',
+  list: 'The list',
   capture: 'Clear your head',
   top: 'Top 3',
   plan: 'Today’s plan',
@@ -13,7 +15,7 @@ const labels: Record<string, string> = {
   move: 'Move',
   habits: 'Habits',
   reading: 'Reading',
-  list: 'The list',
+
   streaks: 'Streaks',
   journal: 'One line a day',
 }
@@ -96,7 +98,9 @@ export function Dashboard({ ctx, widgets }: { ctx: Context; widgets: Record<stri
   const defaults = Object.keys(labels)
   const all = [...defaults, ...space.cards.map((c) => c.id)]
   const compact = matchMedia('(max-width:780px)').matches
-  const standard = compact ? ['hero', 'plan', 'top', 'capture', ...defaults.slice(4)] : defaults
+  const standard = compact
+    ? ['founder', 'list', 'hero', 'plan', 'top', 'capture', ...defaults.slice(6)]
+    : defaults
   const order = space.order.length ? space.order.filter((id) => all.includes(id)) : standard
   const layout = edit || space.order.length > 0
   const title = (id: string) => space.cards.find((c) => c.id === id)?.title || labels[id]

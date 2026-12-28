@@ -111,12 +111,14 @@ export function QuickAdd({ placeholder, add }: { placeholder: string; add: (titl
   )
 }
 export function Checklist({
+  flag = false,
   items,
   save,
   limit,
   onRemove,
   placeholder,
 }: {
+  flag?: boolean
   items: Item[]
   save: (items: Item[]) => void
   limit?: number
@@ -130,6 +132,18 @@ export function Checklist({
           save(items.map((i) => (i === entry ? { ...i, ...fields } : i)))
         return (
           <div key={entry.id} className="checkrow">
+            {flag ? (
+              <button
+                className="urgent"
+                aria-pressed={!!entry.urgent}
+                aria-label={'Urgent · ' + entry.title}
+                onClick={() => patch({ urgent: !entry.urgent })}
+              >
+                {entry.urgent ? 'Urgent' : '!'}
+              </button>
+            ) : (
+              entry.urgent && <small className="urgent">Urgent</small>
+            )}
             <CheckButton entry={entry} toggle={() => patch({ done: !entry.done })} />
             <input
               className={entry.done ? 'strike' : ''}

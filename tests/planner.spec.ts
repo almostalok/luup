@@ -94,7 +94,10 @@ test('personal planner is separate from editable examples', async ({ page }) => 
   await expect(page.locator('.plan .task')).toHaveCount(6)
   await expect(check(page, 'Start planning')).toHaveCount(0)
   await page.reload()
-  await expect(check(page, 'Start planning')).toBeVisible()
+  for (const card of ['.top', '.plan'])
+    await expect(
+      page.locator(card).getByRole('checkbox', { name: 'Start planning', exact: true }),
+    ).toBeVisible()
 })
 test('keeps all six views inside the viewport', async ({ page }) => {
   for (const width of [320, 390, 720, 781, 880, 981, 1021, 1151, 1440]) {

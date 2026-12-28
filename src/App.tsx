@@ -131,6 +131,8 @@ export default function App() {
   useWidget(p, error, update, () => openDay(today))
   const day = p.days[date] ?? emptyDay()
   const ctx: Context = {
+    transfer: cloud.transfer,
+    syncState: cloud.user && !p.demo ? cloud.status : undefined,
     p,
     today,
     date,

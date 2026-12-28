@@ -1,0 +1,116 @@
+.work {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.work .focus-title {
+  font-size: clamp(23px, 2vw, 36px);
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  margin: 0;
+}
+.workline,
+.work label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.work label {
+  margin: 8px 0;
+}
+.work button:not(.primary),
+.work select,
+.work input,
+.pick {
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: inherit;
+  max-width: 100%;
+  border-radius: 12px;
+  padding: 9px 12px;
+  min-height: 40px;
+}
+.work select,
+.pick {
+  width: 100%;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+.work option,
+.pick option {
+  background: Canvas;
+  color: CanvasText;
+}
+.work summary {
+  cursor: pointer;
+  padding: 8px 0;
+}
+.work strong,
+.urgent {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.dashboard .founder {
+  grid-column: span 4;
+}
+@media (min-width: 1021px) {
+  .dashboard .hero {
+    grid-column: span 4;
+  }
+  .dashboard .plan {
+    grid-row: auto;
+    grid-column: span 5;
+  }
+  .dashboard {
+    grid-auto-flow: row dense;
+  }
+}
+@media (min-width: 781px) and (max-width: 1020px) {
+  .dashboard {
+    grid-template-areas: 'focus focus focus list list list' 'date date date box box box' 'plan plan plan top top top' 'plan plan plan habits habits habits' 'water water sleep sleep move move' 'read read read journal journal journal' 'streak streak streak streak streak streak';
+  }
+  .dashboard .founder {
+    grid-area: focus;
+  }
+}
+@media (max-width: 780px) {
+  .dashboard section.founder.work,
+  .dashboard section.list.list {
+    order: -1 !important;
+  }
+  .work button {
+    min-height: 44px;
+  }
+}
+
+.checkrow button.urgent {
+  min-width: 34px;
+  min-height: 36px;
+  font-weight: 700;
+  color: var(--muted);
+  border-radius: 10px;
+}
+.checkrow button.urgent[aria-pressed='true'] {
+  background: var(--accent);
+  color: #15110f;
+  padding: 0 7px;
+  font-size: 12px;
+}
+.dashboard .list .checklist {
+  max-height: 330px;
+  overflow: auto;
+}
+@media (min-width: 1021px) {
+  .dashboard .journal {
+    grid-column: span 5;
+  }
+  .dashboard .reading {
+    grid-column: span 4;
+  }
+  .dashboard .streaks {
+    grid-column: span 3;
+  }
+}
