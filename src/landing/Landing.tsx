@@ -1,3 +1,4 @@
+import { FocusStory } from './FocusStory'
 import { appleMobile } from '../ios'
 import {
   macArm,
@@ -18,12 +19,12 @@ import './showcase.css'
 import { Thread, Signal, drawThread } from './Threads'
 import './motion.css'
 
-const day = new URL('./day.webp', import.meta.url).href
+const day = new URL('./founder-1360.webp', import.meta.url).href
 const week = new URL('./week.webp', import.meta.url).href
 const year = new URL('./year.webp', import.meta.url).href
 const mobile = new URL('./mobile-view.webp', import.meta.url).href
 const screens = [
-  mobile,
+  new URL('./founder-390.webp', import.meta.url).href,
   new URL('./mweek-view.webp', import.meta.url).href,
   new URL('./myear-view.webp', import.meta.url).href,
 ]
@@ -103,7 +104,7 @@ const slides = [
   {
     lead: 'Find your',
     end: 'rhythm',
-    text: 'Build your dashboard, map ideas on a board and pair your devices with a QR code.',
+    text: 'Plan your launch, choose what to tackle next and carry your focus session from desktop to phone.',
   },
   {
     lead: 'Make it',
@@ -121,7 +122,7 @@ const views = [
     label: 'Today',
     Icon: Sun,
     image: day,
-    caption: 'Pick three priorities, plan your time, and check off habits as you go.',
+    caption: 'Set a daily goal, link your top three tasks and start a focus session.',
   },
   {
     label: 'Week',
@@ -138,8 +139,16 @@ const views = [
 ]
 const faq = [
   [
+    'How does Luup suggest a task?',
+    'The Founder Command Centre considers priorities, deadlines, project work and estimates against your working hours and scheduled tasks. Choose another task whenever you like. Luup waits for you to start.',
+  ],
+  [
+    'How do I move a focus session to my phone?',
+    'Pair your devices and let them sync. Open Today on your phone and choose Continue here. Both devices need a connection to confirm the transfer. If you lose signal, keep working on the current device.',
+  ],
+  [
     'Can I change my dashboard?',
-    'In Today, choose Edit dashboard to move, resize, swap or hide any of the twelve widgets. Create your own text cards, checklists and counters. Phones stack cards in one column.',
+    'In Today, choose Edit dashboard to move, resize, swap or hide any widget. Create your own text cards, checklists and counters. Phones stack cards in one column.',
   ],
   [
     'Where do I find the Idea Board?',
@@ -172,10 +181,10 @@ const faq = [
 ]
 const sections = [
   ['Views', 'views'],
+  ['Focus', 'focus'],
   ['Dashboard', 'features'],
   ['Idea board', 'board'],
   ['Sync', 'sync'],
-  ['FAQ', 'faq'],
 ]
 function Logo() {
   return (
@@ -758,6 +767,7 @@ export default function Landing() {
           </div>
         </section>
         <Tour paused={paused} />
+        <FocusStory paused={paused} />
         <DashboardDemo />
         <BoardDemo />
         <Sync paused={paused} />
