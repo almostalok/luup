@@ -1,10 +1,24 @@
-export type Item = { id: string; title: string; done: boolean; time?: string; detail?: string }
+export type Session = { id: string; title: string; elapsed: number; started: number; owner: string }
+export type Item = {
+  urgent?: boolean
+  minutes?: number
+  deadline?: string
+  project?: string
+  high?: boolean
+  ref?: string
+  id: string
+  title: string
+  done: boolean
+  time?: string
+  detail?: string
+}
 export type Habit = { id: string; title: string; start: string; time?: string; weekdays?: number[] }
 const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 export const due = (h: Habit, date: string) =>
   h.start <= date && (!h.weekdays || h.weekdays.includes(localDate(date).getDay()))
 export const repeatLabel = (h: Habit) => h.weekdays?.map((n) => weekdays[n]).join(', ') || 'Every day'
 export type Day = {
+  goal?: string
   tasks: Item[]
   priorities: Item[]
   checked: string[]
@@ -61,6 +75,9 @@ export type Project = {
   log: { id: string; date: string; kind: (typeof logKinds)[number]; body: string }[]
 }
 export type Planner = {
+  focus?: { active: Session; stack: Session[] }
+  history?: (Session & { ended: number; task: string })[]
+  hours?: { start: string; end: string }
   projects: Project[]
   workspace: Workspace
   name: string
@@ -243,6 +260,38 @@ export function parseThought(raw: string, base: string) {
     planned: !!time || date !== base || /\btoday\b/i.test(raw),
   }
 }
+export function understand(raw: string, base: string, p: Planner) {
+  let line = raw,
+    deadline: string | undefined,
+    minutes: number | undefined
+  line = line.replace(
+    /\bby\s+(today|tomorrow|tmr|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/i,
+    (_, word) => {
+      deadline = parseThought(word, base).date
+      return ''
+    },
+  )
+  line = line.replace(/\b(\d{1,4})\s*(m|min|mins|minutes?|h|hrs?|hours?)\b/i, (all, n, u) => {
+    const size = +n * (/^h/i.test(u) ? 60 : 1)
+    if (!size || size > 1440) return all
+    minutes = size
+    return ''
+  })
+  const high = /\bhigh priority\b/i.test(line),
+    urgent = /\b(urgent|emergency)\b/i.test(line)
+  line = line.replace(/\b(high priority|urgent|emergency)\b/i, '')
+  const project = p.projects.find(
+    (x) =>
+      x.title &&
+      line
+        .trim()
+        .toLowerCase()
+        .endsWith('for ' + x.title.toLowerCase()),
+  )
+  if (project) line = line.trim().slice(0, -4 - project.title.length)
+  const parsed = parseThought(line.trim() || raw, base)
+  return { ...parsed, meta: { deadline, minutes, high, urgent, project: project?.id } }
+}
 export function capture(p: Planner, base: string, raw: string, forcePlan = false) {
   const days = { ...p.days },
     habits = [...p.habits],
@@ -252,16 +301,16 @@ export function capture(p: Planner, base: string, raw: string, forcePlan = false
     .split('\n')
     .map((l) => l.trim())
     .filter(Boolean)) {
-    const { date, title, time, daily, planned, days: weekdays } = parseThought(line, base)
+    const { date, title, time, daily, planned, days: weekdays, meta } = understand(line, base, p)
     if (daily) {
       habits.push({ id: uid(), title, time, start: date, weekdays })
       results.push('Habits')
     } else if (planned || forcePlan) {
       const day = days[date] ?? emptyDay()
-      days[date] = { ...day, tasks: [...day.tasks, item(title, time)] }
+      days[date] = { ...day, tasks: [...day.tasks, { ...item(title, time), ...meta }] }
       results.push(label(date, { weekday: 'short', month: 'short', day: 'numeric' }))
     } else {
-      list.push(item(title))
+      list.push({ ...item(title), ...meta })
       results.push('The List')
     }
   }
@@ -272,6 +321,8 @@ export function capture(p: Planner, base: string, raw: string, forcePlan = false
   }
 }
 export type Context = {
+  syncState?: string
+  transfer?: (owner: string) => Promise<boolean>
   p: Planner
   date: string
   today: string
@@ -304,5 +355,17 @@ export function moveTask(p: Planner, date: string, target: string, t: Item) {
 export function isDate(value: string) {
   return (
     /^\d{4}-\d{2}-\d{2}$/.test(value) && value >= '1000-01-01' && dateKey(localDate(value)) === value
+  )
+}
+
+export function hasFounder(p: Planner) {
+  return !!(
+    Object.values(p.days).some((d) => d.goal) ||
+    p.focus ||
+    p.hours ||
+    p.history ||
+    [...p.list, ...Object.values(p.days).flatMap((d) => [...d.tasks, ...d.priorities])].some(
+      (t) => t.ref || t.minutes || t.deadline || t.project || t.urgent || t.high,
+    )
   )
 }

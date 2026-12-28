@@ -18,6 +18,7 @@ const record = (x: unknown): x is Record<string, unknown> =>
 function merge(base: unknown, local: unknown, remote: unknown, field = ''): unknown {
   if (same(local, remote) || same(base, remote)) return local
   if (same(base, local)) return remote
+  if (field === 'focus') throw Error('Concurrent session changes')
   if (record(local) && record(remote)) {
     if (base === undefined && /^\d{4}-\d{2}-\d{2}$/.test(field)) base = emptyDay()
     if (base === undefined && /^\d{4}$/.test(field)) base = emptyReview()

@@ -17,8 +17,23 @@ const count = (max = Number.MAX_SAFE_INTEGER, min = 0) =>
   v.pipe(v.number(), v.integer(), v.minValue(min), v.maxValue(max))
 const time = v.optional(v.pipe(text, v.regex(/^(?:[01]\d|2[0-3]):[0-5]\d$|^$/)))
 const id = v.pipe(text, v.nonEmpty())
-const items = v.array(v.object({ id, title: text, done: v.boolean(), time, detail: v.optional(text) }))
+const items = v.array(
+  v.object({
+    id,
+    title: text,
+    done: v.boolean(),
+    time,
+    detail: v.optional(text),
+    high: v.optional(v.boolean()),
+    urgent: v.optional(v.boolean()),
+    minutes: v.optional(count(1440, 1)),
+    deadline: v.optional(date),
+    project: v.optional(id),
+    ref: v.optional(id),
+  }),
+)
 const day = v.object({
+  goal: v.optional(text),
   tasks: items,
   priorities: v.pipe(items, v.maxLength(3)),
   checked: v.array(id),
@@ -75,7 +90,16 @@ const workspace = v.object({
   ),
   links: v.array(v.object({ id, from: id, to: id })),
 })
+const session = { id, title: text, elapsed: count(), started: count(), owner: id }
 const schema = v.object({
+  focus: v.optional(v.object({ active: v.object(session), stack: v.array(v.object(session)) })),
+  history: v.optional(v.array(v.object({ ...session, ended: count(), task: id }))),
+  hours: v.optional(
+    v.object({
+      start: v.pipe(text, v.regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/)),
+      end: v.pipe(text, v.regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/)),
+    }),
+  ),
   projects: v.optional(
     v.array(
       v.object({

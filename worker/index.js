@@ -1,3 +1,5 @@
+import { calendar, callback } from './calendar.js'
+import { hasFounder } from '../src/model.ts'
 import { parsePlanner } from '../src/backup.ts'
 const headers = {
   Vary: 'Origin',
@@ -10,6 +12,15 @@ const headers = {
 const enc = new TextEncoder()
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url)
+    if (request.method === 'GET' && url.pathname === '/calendar/callback') {
+      try {
+        await callback(env, url)
+        return new Response('Calendar connected. Return to Luup.', { headers })
+      } catch {
+        return new Response('Calendar connection failed. Retry from Luup.', { headers, status: 400 })
+      }
+    }
     const origin = request.headers.get('Origin')
     const native = [
       'capacitor://localhost',
@@ -26,7 +37,7 @@ export default {
     const path = new URL(request.url).pathname
     if (
       request.method !== 'POST' ||
-      !['/read', '/write', '/invite', '/claim', '/cancel', '/status'].includes(path)
+      !['/calendar', '/read', '/write', '/invite', '/claim', '/cancel', '/status'].includes(path)
     )
       return reply(null, 404)
     const token = request.headers.get('authorization')?.match(/^Bearer ([a-f0-9]{64})$/)?.[1]
@@ -70,6 +81,13 @@ export default {
     } catch {
       return reply(null, 400)
     }
+    if (path === '/calendar') {
+      try {
+        return reply(await calendar(env, url, body))
+      } catch {
+        return reply(null, 503)
+      }
+    }
     if (['/invite', '/cancel', '/status'].includes(path)) {
       if (typeof body?.ticket !== 'string' || !/^[a-f0-9]{64}$/.test(body.ticket))
         return reply(null, 400)
@@ -99,7 +117,7 @@ export default {
     if (!Number.isSafeInteger(body?.revision) || body.revision < 0) return reply(null, 400)
     const db = env.DB
     if (path === '/read') {
-      const features = body.features ? { projects: true } : {}
+      const features = body.features ? { projects: true, founder: true } : {}
       const rows = await db
         .prepare('SELECT revision, data FROM head LEFT JOIN parts ON revision != ? ORDER BY n')
         .bind(body.revision)
@@ -113,9 +131,11 @@ export default {
       return reply({ revision, ...features, planner: JSON.parse(raw) })
     }
     if (body.planner?.demo !== false) return reply(null, 400)
-    let data
+    let data, founder
     try {
-      data = enc.encode(JSON.stringify(parsePlanner(JSON.stringify(body.planner))))
+      const plan = parsePlanner(JSON.stringify(body.planner))
+      founder = hasFounder(plan)
+      data = enc.encode(JSON.stringify(plan))
     } catch {
       return reply(null, 400)
     }
@@ -123,13 +143,18 @@ export default {
     // Earlier clients discard unknown fields. Block their writes once a workspace contains content.
     const space = body.planner.workspace
     const extended = space && ['cards', 'order', 'sizes', 'board', 'links'].some((k) => space[k]?.length)
-    if (!space || !body.planner.projects) {
+    if (!body.founder || !space || !body.planner.projects) {
       const head = await db.prepare('SELECT batch FROM head WHERE id=1').first()
-      if (head?.batch.startsWith('projects:') || (!space && head?.batch.startsWith('studio:')))
+      if (
+        head?.batch.startsWith('founder:') ||
+        (!body.planner.projects && head?.batch.startsWith('projects:')) ||
+        (!space && head?.batch.startsWith('studio:'))
+      )
         return reply(null, 426)
     }
     const batch =
-      (body.planner.projects?.length ? 'projects:' : extended ? 'studio:' : '') + crypto.randomUUID()
+      (founder ? 'founder:' : body.planner.projects?.length ? 'projects:' : extended ? 'studio:' : '') +
+      crypto.randomUUID()
     // A stale writer cannot delete or insert chunks because its batch id never becomes current.
     const sql = [
       db

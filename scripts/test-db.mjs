@@ -113,6 +113,10 @@ if (import.meta.main) {
     assert.equal(await (await req('write', 3, { ...arranged, projects })).json(), 4)
     assert.equal((await req('write', 4, arranged)).status, 426)
     assert.deepEqual((await (await req('read', 3)).json()).planner.projects, projects)
+    const modern = { ...arranged, projects, hours: { start: '09:00', end: '17:00' } }
+    assert.equal(await (await req('write', 4, modern)).json(), 5)
+    assert.equal((await req('write', 5, { ...arranged, projects })).status, 426)
+    assert.deepEqual((await (await req('read', 4)).json()).planner.hours, modern.hours)
     console.log('Worker and D1 passed authentication, chunking, revisions and concurrent writes')
   } finally {
     await mf.dispose()

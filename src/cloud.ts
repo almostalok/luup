@@ -1,7 +1,7 @@
 import { createInvite, redeem } from './pairing'
 /// <reference types="vite/client" />
 import { useEffect, useRef, useState } from 'react'
-import { initial, type Planner } from './model'
+import { initial, hasFounder, type Planner } from './model'
 import { parsePlanner } from './backup'
 import { reconcile, same } from './merge'
 
@@ -10,7 +10,7 @@ function parse(code: string) {
   const match = /^([a-z0-9-]+\.[a-z0-9-]+\.workers\.dev):([a-f0-9]{64})$/.exec(code.trim())
   return match ? { host: match[1], key: match[2] } : null
 }
-function settings() {
+export function settings() {
   try {
     return parse(localStorage.getItem(configKey) || '')
   } catch {
@@ -24,7 +24,7 @@ async function request(pair: Pair, path: string, revision: number, planner?: Pla
     redirect: 'error',
     credentials: 'omit',
     headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + pair.key },
-    body: JSON.stringify({ revision, planner, features: path === 'read' }),
+    body: JSON.stringify({ revision, planner, features: path === 'read', founder: true }),
     signal: AbortSignal.timeout(18000),
   })
   if (!res.ok) throw new Error(String(res.status))
@@ -98,6 +98,10 @@ export function useCloud(p: Planner, disabled: boolean, replace: (next: Planner)
         if (localStorage.getItem(cache) !== raw) return
         const local = latest.current
         if (local.demo) return
+        if (!data.founder && hasFounder(local)) {
+          setStatus('Saved locally · sync server update needed')
+          return
+        }
         if (local.projects.length && !data.projects) {
           setStatus('Projects saved locally · sync server update needed')
           return
@@ -232,6 +236,32 @@ export function useCloud(p: Planner, disabled: boolean, replace: (next: Planner)
   }
   return {
     user: user?.host,
+    async transfer(device: string) {
+      const snapshot = latest.current
+      if (!owner || !active || !navigator.onLine || !snapshot.focus || status !== 'Synced') return false
+      try {
+        const raw = localStorage.getItem(cache)
+        if (!raw) return false
+        const base: Snapshot = JSON.parse(raw)
+        if (!same(snapshot, base.planner)) return false
+        const next = {
+          ...snapshot,
+          focus: { ...snapshot.focus, active: { ...snapshot.focus.active, owner: device } },
+        }
+        const revision = await request(owner, 'write', base.revision, next)
+        if (
+          revision !== base.revision + 1 ||
+          latest.current !== snapshot ||
+          localStorage.getItem(cache) !== raw
+        )
+          return false
+        replace(next)
+        localStorage.setItem(cache, JSON.stringify({ revision, planner: next }))
+        return true
+      } finally {
+        refresh()
+      }
+    },
     async invite() {
       if (!user) throw Error()
       return createInvite(user)
