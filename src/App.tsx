@@ -2,6 +2,7 @@ import { Projects } from './Projects'
 import { Folder } from './icons'
 import { useWidget } from './widget'
 import { PlannerScene, glassHue, useMotion, MotionButton } from './PlannerScene'
+import { version } from './downloads'
 import { useCloud } from './cloud'
 import { useEffect, useState, useCallback } from 'react'
 import { CalendarDays, FileText, Palette, Sun, Target, User, Wordmark, Find, ArrowRight } from './icons'
@@ -364,7 +365,8 @@ export default function App() {
                 ? 'Sample planner'
                 : cloud.user
                   ? cloud.status
-                  : 'Saved on device'}
+                  : 'Saved on device'}{' '}
+            · v{version}
           </span>
           {p.demo ? (
             <button disabled={error} onClick={() => show('setup')}>
