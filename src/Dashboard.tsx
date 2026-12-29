@@ -1,3 +1,4 @@
+import { DayInsights } from './DayInsights'
 import { useState, useRef, type ReactNode, type PointerEvent } from 'react'
 import { tones, uid, type Tile, type Tone, type Context, type Workspace } from './model'
 import { Checklist, Heading, Modal } from './ui'
@@ -90,6 +91,13 @@ function Custom({ tile, patch }: { tile: Tile; patch: (p: Partial<Tile>) => void
 const limit = (n: number, min: number, max: number) => Math.max(min, Math.min(max, Math.round(n)))
 export function Dashboard({ ctx, widgets }: { ctx: Context; widgets: Record<string, ReactNode> }) {
   const space = ctx.p.workspace
+  const [showInsights, toggleInsights] = useState(() => {
+    try {
+      return localStorage.getItem('luup.insights') !== 'hidden'
+    } catch {
+      return true
+    }
+  })
   const [edit, editing] = useState(false)
   const [dialog, setDialog] = useState('')
   const [draft, setDraft] = useState<Tile | null>(null)
@@ -185,6 +193,27 @@ export function Dashboard({ ctx, widgets }: { ctx: Context; widgets: Record<stri
   return (
     <>
       <div className="dashboard-tools" data-edit={edit}>
+        {!edit && (
+          <button
+            className="insights-toggle"
+            aria-expanded={showInsights}
+            onClick={() => {
+              toggleInsights(!showInsights)
+              try {
+                localStorage.setItem('luup.insights', showInsights ? 'hidden' : 'shown')
+              } catch {
+                /* keep the setting in memory */
+              }
+            }}
+          >
+            {showInsights ? 'Hide insights' : 'Show insights'}
+          </button>
+        )}
+        {!edit && !order.includes('founder') && (
+          <button onClick={() => save({ order: ['founder', ...order] }, 'Focus added')}>
+            Add focus
+          </button>
+        )}
         {edit && (
           <>
             <button onClick={() => setDialog('add')}>
@@ -215,6 +244,7 @@ export function Dashboard({ ctx, widgets }: { ctx: Context; widgets: Record<stri
           )}
         </button>
       </div>
+      {showInsights && !edit && <DayInsights {...ctx} />}
       <div className={layout ? 'tile-grid' : 'dashboard'}>
         {order.map((id, i) => {
           const tile = space.cards.find((c) => c.id === id)

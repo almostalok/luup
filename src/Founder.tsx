@@ -115,7 +115,7 @@ function device() {
   }
 }
 const elapsed = (s: Session) => s.elapsed + (s.started ? Math.max(0, Date.now() - s.started) : 0)
-function Timer({ s }: { s: Session }) {
+function Timer({ s, minutes }: { s: Session; minutes?: number }) {
   const [, tick] = useState(0)
   useEffect(() => {
     let timer = 0
@@ -135,7 +135,31 @@ function Timer({ s }: { s: Session }) {
   }, [s.started])
   const sec = Math.floor(elapsed(s) / 1000)
   return (
-    <strong>
+    <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+      {minutes && (
+        <svg
+          viewBox="0 0 32 32"
+          width="28"
+          height="28"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="3"
+          aria-label={'Elapsed time against ' + minutes + ' minute estimate'}
+          role="img"
+        >
+          <circle cx="16" cy="16" r="13" opacity=".18" />
+          <circle
+            cx="16"
+            cy="16"
+            r="13"
+            pathLength="100"
+            strokeDasharray="100"
+            strokeDashoffset={Math.max(0, 100 - (100 * sec) / (60 * minutes))}
+            transform="rotate(-90 16 16)"
+            strokeLinecap="round"
+          />
+        </svg>
+      )}
       {pad(Math.floor(sec / 60))}:{pad(sec % 60)}
     </strong>
   )
@@ -227,7 +251,13 @@ export function Founder(ctx: Context) {
   return (
     <section className="founder work">
       <Heading icon={Clock3} title={a ? 'Focus session' : 'Next action'}>
-        {a ? <Timer s={a} /> : available ? available + ' min until next block' : 'Your plan'}
+        {a ? (
+          <Timer s={a} minutes={task?.minutes} />
+        ) : available ? (
+          available + ' min until next block'
+        ) : (
+          'Your plan'
+        )}
       </Heading>
       <input
         className="daily-goal"
@@ -251,7 +281,16 @@ export function Founder(ctx: Context) {
               return (
                 <p key={x.id}>
                   {x.title} · {x.steps.length - remaining.length}/{x.steps.length} steps
-                  <br />
+                  <span className="project-meter">
+                    <i
+                      style={{
+                        width:
+                          (x.steps.length
+                            ? (100 * (x.steps.length - remaining.length)) / x.steps.length
+                            : 0) + '%',
+                      }}
+                    />
+                  </span>
                   <small>
                     {remaining[0]?.title || x.outcome} {x.due}
                   </small>

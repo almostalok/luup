@@ -169,6 +169,15 @@ export function initial(date: string, demo = true): Planner {
   day.checked = [p.habits[0].id]
   Object.assign(day, { water: 5, sleep: 7.5, move: [10, 10], pages: 10 })
   p.days[date] = day
+  p.history = [42, 70, 25, 85, 55, 96, 60].map((minutes, i) => ({
+    id: uid(),
+    task: uid(),
+    owner: 'sample',
+    title: 'Deep work',
+    started: 0,
+    elapsed: minutes * 60000,
+    ended: localDate(shift(date, i - 6)).getTime(),
+  }))
   ;[8, 7, 6, 8, 7.5, 7].forEach((sleep, index) => {
     p.days[shift(date, -1 - index)] = {
       ...emptyDay(),
