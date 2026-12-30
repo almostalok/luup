@@ -1,3 +1,4 @@
+import { ScoreCard, Routines, Training, Horizon } from './Progress'
 import { Founder, Priorities, Backlog, quick } from './Founder'
 import { SceneSlot } from './PlannerScene'
 import { useEffect, useRef, useState } from 'react'
@@ -422,6 +423,10 @@ export function Daily(ctx: Context) {
     <Dashboard
       ctx={ctx}
       widgets={{
+        discipline: <ScoreCard {...ctx} />,
+        routine: <Routines {...ctx} />,
+        training: <Training {...ctx} />,
+        horizon: <Horizon {...ctx} />,
         founder: <Founder {...ctx} />,
         hero: <DateCard {...ctx} />,
         capture: <Capture key={ctx.date} {...ctx} />,

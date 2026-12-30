@@ -112,6 +112,36 @@ export function defaults(start: string): Discipline {
     },
   }
 }
+// Split a running interval at the planner's actual midnight, even on DST changes.
+export function portions(s: import('./model').Session, zone: string, end: number) {
+  const parts = { ...s.portions }
+  if (!s.portions && s.elapsed) parts[zoneDay(zone, s.started || end)] = s.elapsed
+  let start = s.started
+  if (start && start < end - 366 * 86400000) start = end - 366 * 86400000
+  while (start && start < end) {
+    const key = zoneDay(zone, start)
+    let boundary = end
+    if (zoneDay(zone, end - 1) !== key) {
+      let lo = start
+      while (boundary - lo > 1) {
+        const mid = Math.floor((lo + boundary) / 2)
+        if (zoneDay(zone, mid) === key) lo = mid
+        else boundary = mid
+      }
+    }
+    parts[key] = (parts[key] ?? 0) + boundary - start
+    start = boundary
+  }
+  return parts
+}
+export function running(p: Planner, zone: string, date: string, now: number) {
+  return p.focus
+    ? [p.focus.active, ...p.focus.stack].reduce(
+        (n, x) => n + (portions(x, zone, now)[date] ?? 0) / 60000,
+        0,
+      )
+    : 0
+}
 export function createSnapshot(p: Planner, d: Discipline, date: string, prior?: Snapshot): Snapshot {
   const day = p.days[date] ?? emptyDay(),
     goals: Snapshot['goals'] = {}
@@ -126,7 +156,7 @@ export function createSnapshot(p: Planner, d: Discipline, date: string, prior?: 
     const old = prior?.goals[key],
       rule = d.rules[key]
     goals[key] = old
-      ? { ...old, amount }
+      ? { ...old, title, amount, moved: false }
       : {
           title,
           category,
@@ -145,11 +175,24 @@ export function createSnapshot(p: Planner, d: Discipline, date: string, prior?: 
   for (const task of [...day.tasks, ...day.priorities]) {
     const key = 't:' + (task.ref || task.id)
     if (goals[key]) continue
-    put(key, task.title, 'Priorities', +task.done, 1, task.high ? 3 : 2)
+    const source = task.ref
+      ? (p.list.find((x) => x.id === task.ref) ??
+        Object.values(p.days)
+          .flatMap((x) => x.tasks)
+          .find((x) => x.id === task.ref) ??
+        task)
+      : task
+    put(key, source.title, 'Priorities', +source.done, 1, source.high ? 3 : 2)
     if (prior && !prior.goals[key]) Object.assign(goals[key], { pending: true, enabled: false })
   }
   const minutes = (p.history ?? []).reduce(
-    (n, h) => n + (zoneDay(d.zone, h.ended) === date ? h.elapsed / 60000 : 0),
+    (n, h) =>
+      n +
+      (h.portions
+        ? (h.portions[date] ?? 0) / 60000
+        : zoneDay(d.zone, h.ended) === date
+          ? h.elapsed / 60000
+          : 0),
     0,
   )
   put('focus', 'Deep work', 'Focus', minutes, d.minutes)
@@ -177,8 +220,21 @@ export function recordDay(p: Planner, today: string): Planner {
   let cursor = last ? shift(last, 1) : d.start
   // Limit recovery from corrupt clocks or a very old imported start date.
   if (cursor < shift(today, -366)) cursor = shift(today, -366)
+  if (last && last < today && p.focus) {
+    const prev = ledger[last],
+      g = prev.goals.focus
+    if (g)
+      ledger[last] = {
+        ...prev,
+        goals: {
+          ...prev.goals,
+          focus: { ...g, amount: g.amount + running(p, d.zone, last, Date.now()) },
+        },
+      }
+  }
   while (cursor < today) {
     ledger[cursor] = createSnapshot(p, d, cursor)
+    ledger[cursor].goals.focus.amount += running(p, d.zone, cursor, Date.now())
     cursor = shift(cursor, 1)
   }
   ledger[today] = createSnapshot(p, d, today, ledger[today])

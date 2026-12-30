@@ -91,7 +91,14 @@ const workspace = v.object({
   ),
   links: v.array(v.object({ id, from: id, to: id })),
 })
-const session = { id, title: text, elapsed: count(), started: count(), owner: id }
+const session = {
+  portions: v.optional(v.record(date, count())),
+  id,
+  title: text,
+  elapsed: count(),
+  started: count(),
+  owner: id,
+}
 const schema = v.object({
   discipline: v.optional(disciplineSchema),
   environment: v.optional(envSchema),

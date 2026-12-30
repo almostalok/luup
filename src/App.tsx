@@ -1,3 +1,6 @@
+import { Progress } from './Progress'
+import { zoneDay } from './discipline'
+import { Activity } from './icons'
 import { Projects } from './Projects'
 import { Folder } from './icons'
 import { useWidget } from './widget'
@@ -19,6 +22,7 @@ const tabs = [
   { name: 'Year', Icon: Target },
   { name: 'Projects', Icon: Folder },
   { name: 'Notes', Icon: FileText },
+  { name: 'Progress', Icon: Activity },
   { name: 'Me', Icon: User },
 ]
 import { Onboarding } from './Onboarding'
@@ -56,9 +60,9 @@ export default function App() {
     }
   }
   const [now, setNow] = useState(new Date())
-  const today = dateKey(now)
+  const localToday = dateKey(now)
   const [selected, select] = useState('')
-  const date = selected || today
+
   const {
     p,
     personalExists,
@@ -72,7 +76,38 @@ export default function App() {
     previous,
     undo,
     error,
-  } = usePlanner(today)
+  } = usePlanner(localToday)
+  const today = p.discipline ? zoneDay(p.discipline.zone, now.getTime()) : localToday
+  const date = selected || today
+  useEffect(() => {
+    if (!error && p.discipline && p.discipline.start <= today && !p.discipline.ledger[today])
+      update({ discipline: p.discipline })
+  }, [today, p.discipline?.start, error])
+  const hour = now.getHours(),
+    scene =
+      p.environment && p.environment !== 'Auto'
+        ? p.environment
+        : p.focus?.active.started
+          ? 'Fjord'
+          : hour < 6 || hour >= 20
+            ? 'Volcano'
+            : hour < 17
+              ? 'Grove'
+              : 'Tide'
+  const environments = (
+    <select
+      className="climate"
+      aria-label="Environment"
+      value={p.environment || 'Auto'}
+      onChange={(e) => update({ environment: e.target.value as typeof p.environment })}
+    >
+      {['Auto', 'Volcano', 'Grove', 'Tide', 'Fjord'].map((x) => (
+        <option key={x} value={x}>
+          {x === 'Auto' ? 'Auto · ' + scene : x}
+        </option>
+      ))}
+    </select>
+  )
   const cloud = useCloud(p, error, receive)
   const [view, setView] = useState('Today')
   const [year, setYear] = useState(now.getFullYear() + 1)
@@ -132,6 +167,8 @@ export default function App() {
   useWidget(p, error, update, () => openDay(today))
   const day = p.days[date] ?? emptyDay()
   const ctx: Context = {
+    navigate,
+    glass: finish === 'glass',
     transfer: cloud.transfer,
     syncState: cloud.user && !p.demo ? cloud.status : undefined,
     p,
@@ -266,10 +303,12 @@ export default function App() {
     <div
       className="app planner"
       data-view={view}
+      data-scene={scene}
       data-paused={motion.paused}
       data-finish={finish}
       style={{ '--accent': p.accent, '--hue': glassHue(p.accent) } as React.CSSProperties}
     >
+      {finish === 'glass' && <div className="landscape" aria-hidden="true" />}
       <div className="shell">
         <header className="bar">
           <div className="brand-group">
@@ -305,6 +344,7 @@ export default function App() {
             ))}
           </nav>
           <div className="tools">
+            {finish === 'glass' && !dialog && environments}
             {finish === 'glass' && <MotionButton className="round planner-motion" motion={motion} />}
             <time title="Current local time" dateTime={now.toISOString()}>
               {now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true })}
@@ -339,6 +379,7 @@ export default function App() {
         <main>
           <PlannerScene enabled={finish === 'glass'} view={view} paused={motion.paused}>
             <h1 className="sr-only">Luup {view} planner</h1>
+            {view === 'Progress' && <Progress {...ctx} />}
             {view === 'Today' && <Daily {...ctx} />}
             {view === 'Week' && <Week {...ctx} />}
             {view === 'Year' && <Year ctx={ctx} year={year} setYear={setYear} />}
@@ -416,6 +457,7 @@ export default function App() {
       )}
       {dialog === 'palette' && (
         <Modal title="Appearance" close={() => show('')}>
+          {finish === 'glass' && environments}
           <Appearance
             finish={finish}
             chooseFinish={chooseFinish}

@@ -313,6 +313,7 @@ export function Habits({ p, update, date, day, change, commit }: Context) {
   )
 }
 export function Reading({ p, day, change, update }: Context) {
+  const [angle, rotate] = useState(-20)
   return (
     <section className="reading">
       <Heading icon={BookOpen} title="Reading" />
@@ -341,7 +342,27 @@ export function Reading({ p, day, change, update }: Context) {
             </button>
           </div>
         </div>
-        <div className="book" aria-hidden="true">
+        <div
+          className="book"
+          role="slider"
+          aria-label="Rotate book"
+          aria-valuemin={-70}
+          aria-valuemax={70}
+          aria-valuenow={angle}
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+              e.preventDefault()
+              rotate(Math.max(-70, Math.min(70, angle + (e.key === 'ArrowRight' ? 10 : -10))))
+            }
+          }}
+          onPointerDown={(e) => e.currentTarget.setPointerCapture(e.pointerId)}
+          onPointerMove={(e) => {
+            if (e.currentTarget.hasPointerCapture(e.pointerId))
+              rotate((a) => Math.max(-70, Math.min(70, a + e.movementX)))
+          }}
+          style={{ transform: 'perspective(460px) rotateY(' + angle + 'deg)' }}
+        >
           <span>{p.book || 'Luup'}</span>
           <svg viewBox="0 0 100 58" aria-hidden="true">
             {Array.from({ length: 13 }, (_, n) => (

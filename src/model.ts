@@ -1,4 +1,11 @@
-export type Session = { id: string; title: string; elapsed: number; started: number; owner: string }
+export type Session = {
+  portions?: Record<string, number>
+  id: string
+  title: string
+  elapsed: number
+  started: number
+  owner: string
+}
 export type Item = {
   urgent?: boolean
   minutes?: number
@@ -332,6 +339,7 @@ export function capture(p: Planner, base: string, raw: string, forcePlan = false
   }
 }
 export type Context = {
+  glass?: boolean
   navigate?: (name: string) => void
   syncState?: string
   transfer?: (owner: string) => Promise<boolean>

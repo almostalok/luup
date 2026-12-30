@@ -19,6 +19,10 @@ const labels: Record<string, string> = {
 
   streaks: 'Streaks',
   journal: 'One line a day',
+  discipline: 'Discipline',
+  routine: 'Daily routines',
+  training: 'Workout',
+  horizon: 'Calendar strip',
 }
 export const colors: Record<Tone, string> = {
   Apricot: '#ffad7e',
@@ -106,9 +110,25 @@ export function Dashboard({ ctx, widgets }: { ctx: Context; widgets: Record<stri
   const defaults = Object.keys(labels)
   const all = [...defaults, ...space.cards.map((c) => c.id)]
   const compact = matchMedia('(max-width:780px)').matches
-  const standard = compact
-    ? ['founder', 'list', 'hero', 'plan', 'top', 'capture', ...defaults.slice(6)]
-    : defaults
+  const standard = [
+    ...(compact
+      ? ['hero', 'discipline', 'plan', 'founder', 'routine', 'training', 'water', 'reading', 'horizon']
+      : ['hero', 'plan', 'discipline', 'training', 'routine', 'reading', 'water', 'founder', 'horizon']),
+    ...defaults.filter(
+      (id) =>
+        ![
+          'hero',
+          'plan',
+          'discipline',
+          'training',
+          'routine',
+          'reading',
+          'water',
+          'founder',
+          'horizon',
+        ].includes(id),
+    ),
+  ]
   const order = space.order.length ? space.order.filter((id) => all.includes(id)) : standard
   const layout = edit || space.order.length > 0
   const title = (id: string) => space.cards.find((c) => c.id === id)?.title || labels[id]
@@ -209,6 +229,11 @@ export function Dashboard({ ctx, widgets }: { ctx: Context; widgets: Record<stri
             {showInsights ? 'Hide insights' : 'Show insights'}
           </button>
         )}
+        {!edit && !order.includes('discipline') && (
+          <button onClick={() => save({ order: [...order, 'discipline'] }, 'Discipline added')}>
+            Add discipline
+          </button>
+        )}
         {!edit && !order.includes('founder') && (
           <button onClick={() => save({ order: ['founder', ...order] }, 'Focus added')}>
             Add focus
@@ -244,7 +269,7 @@ export function Dashboard({ ctx, widgets }: { ctx: Context; widgets: Record<stri
           )}
         </button>
       </div>
-      {showInsights && !edit && <DayInsights {...ctx} />}
+
       <div className={layout ? 'tile-grid' : 'dashboard'}>
         {order.map((id, i) => {
           const tile = space.cards.find((c) => c.id === id)
@@ -315,6 +340,7 @@ export function Dashboard({ ctx, widgets }: { ctx: Context; widgets: Record<stri
           )
         })}
       </div>
+      {showInsights && !edit && <DayInsights {...ctx} />}
       {dialog && (
         <Modal title={dialog === 'add' ? 'Add widget' : title(dialog)} close={() => setDialog('')}>
           {dialog !== 'add' && (

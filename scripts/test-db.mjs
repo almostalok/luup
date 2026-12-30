@@ -32,11 +32,11 @@ export async function fixture() {
 if (import.meta.main) {
   const { mf, key } = await fixture()
   try {
-    const req = (path, revision, planner, token = key) =>
+    const req = (path, revision, planner, token = key, features = {}) =>
       mf.dispatchFetch('https://local/' + path, {
         method: 'POST',
         headers: { Authorization: 'Bearer ' + token },
-        body: JSON.stringify({ revision, planner }),
+        body: JSON.stringify({ revision, planner, ...features }),
       })
     assert.equal((await req('read', 0, null, 'wrong')).status, 401)
     assert.equal((await req('write', 0, { demo: true })).status, 400)
@@ -117,6 +117,10 @@ if (import.meta.main) {
     assert.equal(await (await req('write', 4, modern)).json(), 5)
     assert.equal((await req('write', 5, { ...arranged, projects })).status, 426)
     assert.deepEqual((await (await req('read', 4)).json()).planner.hours, modern.hours)
+    const caps = { discipline: true, founder: true }
+    assert.equal(await (await req('write', 5, { ...modern, environment: 'Grove' }, key, caps)).json(), 6)
+    assert.equal((await req('write', 6, modern, key, { founder: true })).status, 426)
+    assert.equal((await (await req('read', 0)).json()).planner.environment, 'Grove')
     console.log('Worker and D1 passed authentication, chunking, revisions and concurrent writes')
   } finally {
     await mf.dispose()

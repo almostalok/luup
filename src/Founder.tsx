@@ -1,3 +1,4 @@
+import { portions } from './discipline'
 import { useEffect, useState } from 'react'
 import {
   type Planner,
@@ -212,7 +213,15 @@ export function Founder(ctx: Context) {
   const selected = tasks.find((t) => t.id === choice) ?? tasks[0]
   const task = a ? records(p).find((t) => t.id === a.id) : selected
   const urgent = tasks.find((t) => t.urgent && t.id !== a?.id && !stack.some((s) => s.id === t.id))
-  const pause = (s: Session) => ({ ...s, elapsed: elapsed(s), started: 0 })
+  const pause = (s: Session) => {
+    const end = Date.now()
+    return {
+      ...s,
+      portions: p.discipline ? portions(s, p.discipline.zone, end) : undefined,
+      elapsed: s.elapsed + (s.started ? Math.max(0, end - s.started) : 0),
+      started: 0,
+    }
+  }
   function start(t: Item) {
     update({
       focus: {
@@ -318,7 +327,13 @@ export function Founder(ctx: Context) {
             </>
           ) : (
             <button
-              disabled={busy}
+              disabled={
+                busy ||
+                ctx.syncState === 'Updating planner' ||
+                ctx.syncState === 'Checking sync' ||
+                ctx.syncState === 'Saving to cloud' ||
+                ctx.syncState === 'Changes pending'
+              }
               onClick={async () => {
                 if (!ctx.syncState) {
                   update({ focus: { stack, active: { ...a, owner } } })
