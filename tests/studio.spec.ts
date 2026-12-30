@@ -20,6 +20,7 @@ test('Arrange, resize, swap, restore and create cards', async ({ page: p }) => {
   await tap(p, 'Add widget')
   await tap(p, 'Water')
   const resize = p.getByLabel('Resize Clear your head')
+  await resize.evaluate((e) => e.scrollIntoView({ block: 'center' }))
   const rect = await resize.boundingBox()
   await p.mouse.move(rect!.x + 12, rect!.y + 12)
   await p.mouse.down()

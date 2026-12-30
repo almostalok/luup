@@ -18,6 +18,7 @@ const step = v.object({
   importance,
 })
 const goal = v.object({
+  period: v.optional(v.picklist(['Morning', 'Evening'])),
   title: id,
   category: v.picklist(categories),
   importance,
@@ -170,8 +171,10 @@ export function createSnapshot(p: Planner, d: Discipline, date: string, prior?: 
   for (const h of p.habits)
     if (due(h, date)) put('h:' + h.id, h.title, 'Habits', +day.checked.includes(h.id))
   for (const s of d.steps)
-    if (s.weekdays.includes(new Date(date + 'T12:00').getDay()))
+    if (s.weekdays.includes(new Date(date + 'T12:00').getDay())) {
       put('s:' + s.id, s.title, 'Routines', prior?.goals['s:' + s.id]?.amount ?? 0, 1, s.importance)
+      goals['s:' + s.id].period ??= s.period
+    }
   for (const task of [...day.tasks, ...day.priorities]) {
     const key = 't:' + (task.ref || task.id)
     if (goals[key]) continue
@@ -265,6 +268,7 @@ export function history(d: Discipline, today: string) {
       name: string
       run: number
       best: number
+      missed: string[]
       miss: number
       total: number
       recoveries: number[]
@@ -279,6 +283,7 @@ export function history(d: Discipline, today: string) {
         name: g.title,
         run: 0,
         best: 0,
+        missed: [] as string[],
         miss: 0,
         total: 0,
         recoveries: [],
@@ -294,6 +299,7 @@ export function history(d: Discipline, today: string) {
         r.total++
         r.run = 0
         r.miss++
+        r.missed.push(date)
         r.gap++
       }
       stats.set(g.key, r)

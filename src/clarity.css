@@ -691,3 +691,44 @@
     bottom: calc(82px + env(safe-area-inset-bottom));
   }
 }
+
+@media (min-width: 781px) {
+  .windows .app.planner .bar::before {
+    inset: 0 -26px 0 -112px;
+  }
+  .windows .app.planner .bar {
+    padding-right: var(--caption-space);
+    min-height: 74px;
+  }
+  .windows .app.planner .bar .tools {
+    margin-right: 0;
+  }
+  .windows .app.planner .bar nav {
+    justify-self: auto;
+  }
+}
+@media (min-width: 781px) and (max-width: 1020px) {
+  .windows .planner .tools .climate {
+    display: none;
+  }
+}
+@media (max-width: 780px) {
+  .windows .app.planner .bar {
+    min-height: 70px;
+  }
+  .windows .app.planner .bar nav {
+    width: auto;
+    justify-self: stretch;
+  }
+}
+@media (prefers-contrast: more), (forced-colors: active) {
+  .landscape {
+    display: none;
+  }
+  .planner .shell section {
+    border: 1px solid currentColor;
+  }
+  .planner .clarity small {
+    color: inherit;
+  }
+}

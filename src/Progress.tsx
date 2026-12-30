@@ -16,7 +16,10 @@ import { Modal } from './ui'
 function useRecord({ p, today, update, now }: Context) {
   const d = useMemo(() => p.discipline ?? defaults(today), [p.discipline, today])
   const s = d.ledger[today] ?? createSnapshot(p, d, today)
-  const save = (patch: Partial<Discipline>) => update({ discipline: { ...d, ...patch } })
+  const save = (patch: Partial<Discipline>) =>
+    update({
+      discipline: { ...d, ledger: d.ledger[today] ? d.ledger : { ...d.ledger, [today]: s }, ...patch },
+    })
   const log = (patch: Partial<Snapshot>) =>
     save({ ledger: { ...d.ledger, [today]: { ...s, ...patch } } })
   const goal = (key: string, patch: Partial<Goal>) =>
@@ -144,7 +147,8 @@ export function Routines(ctx: Context) {
           <small>
             {g.rest
               ? 'Rest'
-              : (ctx.p.discipline?.steps.find((x) => 's:' + x.id === key)?.period ??
+              : (g.period ??
+                ctx.p.discipline?.steps.find((x) => 's:' + x.id === key)?.period ??
                 (key < 's:step-3' ? 'Morning' : 'Evening'))}
           </small>
         </button>
@@ -410,8 +414,13 @@ function Analytics({
   const candidate = records.find(
     ([key, r]) =>
       r.miss >= 2 &&
-      d.steps.some((x) => 's:' + x.id === key) &&
-      !d.dismissed.some((x) => x.id === key + today),
+      d.steps.some(
+        (x) =>
+          's:' + x.id === key &&
+          x.weekdays.length > 0 &&
+          r.missed.filter((date) => d.ledger[date].goals[key]?.period === x.period).length >= 2,
+      ) &&
+      !d.dismissed.some((x) => x.id === key + r.missed.at(-1)),
   )
   const step = d.steps.find((x) => 's:' + x.id === candidate?.[0])
   const [custom, adjust] = useState('')
@@ -508,7 +517,8 @@ function Analytics({
         {candidate && step ? (
           <>
             <p>
-              “{step.title}” was missed on {candidate[1].miss} scheduled days. Try moving it to the{' '}
+              “{step.title}” was missed on {candidate[1].miss} scheduled days including{' '}
+              {candidate[1].missed.slice(-2).join(' and ')}. From tomorrow, try the{' '}
               {step.period === 'Morning' ? 'evening' : 'morning'}.
             </p>
             <div className="rule">
@@ -522,6 +532,7 @@ function Analytics({
               </select>
               <button
                 className="pill"
+                disabled={custom === step.period}
                 onClick={() => {
                   save({
                     steps: d.steps.map((x) =>
@@ -533,7 +544,7 @@ function Analytics({
                           }
                         : x,
                     ),
-                    dismissed: [...d.dismissed, { id: candidate[0] + today }],
+                    dismissed: [...d.dismissed, { id: candidate[0] + candidate[1].missed.at(-1) }],
                   })
                   adjust('')
                 }}
@@ -541,7 +552,11 @@ function Analytics({
                 Apply
               </button>
               <button
-                onClick={() => save({ dismissed: [...d.dismissed, { id: candidate[0] + today }] })}
+                onClick={() =>
+                  save({
+                    dismissed: [...d.dismissed, { id: candidate[0] + candidate[1].missed.at(-1) }],
+                  })
+                }
               >
                 Dismiss
               </button>
@@ -554,7 +569,12 @@ function Analytics({
         <p>Current / best · missed days · average return after a miss</p>
         {records.map(([k, r]) => (
           <div className="rule" key={k}>
-            <strong>{r.name}</strong>
+            <strong>
+              {r.name}
+              <small>
+                {r.total ? pct((100 * (r.total - r.miss)) / r.total) : '—'} · {r.total} eligible
+              </small>
+            </strong>
             {r.run} / {r.best} · {r.miss} missed ·{' '}
             {r.recoveries.length
               ? (r.recoveries.reduce((a, b) => a + b, 0) / r.recoveries.length).toFixed(1) + ' days'
@@ -614,6 +634,10 @@ export function Progress(ctx: Context) {
           <section className="clarity span">
             <div className="rule">
               <h2>Today · {pct(score(live).value)}</h2>
+              <small>
+                {live.rest ? 'After resuming' : 'With rest'} ·{' '}
+                {pct(score({ ...live, rest: !live.rest }).value)}
+              </small>
               <button className="pill" onClick={() => log({ rest: !live.rest })}>
                 {live.rest ? 'Resume day' : 'Rest today'}
               </button>
@@ -665,7 +689,11 @@ export function Progress(ctx: Context) {
                   ) : (
                     g.enabled && (
                       <button onClick={() => goal(key, { rest: !g.rest })}>
-                        {g.rest ? 'Restore' : g.moved ? 'Excuse' : 'Rest'}
+                        {g.rest ? 'Restore' : g.moved ? 'Excuse' : 'Rest'} ·{' '}
+                        {pct(
+                          score({ ...live, goals: { ...live.goals, [key]: { ...g, rest: !g.rest } } })
+                            .value,
+                        )}
                       </button>
                     )
                   )}

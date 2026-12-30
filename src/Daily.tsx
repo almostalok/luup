@@ -388,6 +388,14 @@ function Plan({ date, today, now, p, commit, change, day }: Context) {
                 />
               </label>
             )}
+            {target !== date &&
+              date === today &&
+              p.discipline?.ledger[today]?.goals['t:' + editing.id]?.enabled && (
+                <p>
+                  Moving this task keeps it in today’s score. You can excuse it in Progress → Commitments
+                  before midnight.
+                </p>
+              )}
             <label>
               Time
               <input
