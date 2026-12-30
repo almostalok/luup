@@ -100,7 +100,7 @@ test('personal planner is separate from editable examples', async ({ page }) => 
     ).toBeVisible()
 })
 test('keeps all six views inside the viewport', async ({ page }) => {
-  for (const width of [320, 390, 720, 781, 880, 981, 1021, 1151, 1440]) {
+  for (const width of [320, 390, 720, 781, 880, 981, 1021, 1151, 1160, 1205, 1440]) {
     await page.setViewportSize({ width, height: 900 })
     for (const name of ['Today', 'Week', '2027', 'Projects', 'Notes', 'Me']) {
       await click(page, name)
