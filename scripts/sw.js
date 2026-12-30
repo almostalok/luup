@@ -3,7 +3,11 @@ self.addEventListener('install', (event) =>
     caches
       .open(cacheName)
       .then((cache) =>
-        cache.addAll(files.filter((path) => !path.endsWith('.webp') || /\/loop[012]-/.test(path))),
+        cache.addAll(
+          files.filter(
+            (path) => !path.endsWith('.webp') || /\/(?:loop[012]|basalt|fjord|grove|tide)-/.test(path),
+          ),
+        ),
       ),
   ),
 )

@@ -4,6 +4,7 @@ const assets = (await readdir('dist/assets')).map((n) => '/assets/' + n)
 const hash = createHash('sha256')
   .update(await readFile('dist/index.html'))
   .update(assets.join())
+  .update(await readFile('scripts/sw.js'))
   .digest('hex')
 const files = [
   '/',
