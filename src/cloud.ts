@@ -24,7 +24,13 @@ async function request(pair: Pair, path: string, revision: number, planner?: Pla
     redirect: 'error',
     credentials: 'omit',
     headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + pair.key },
-    body: JSON.stringify({ revision, planner, features: path === 'read', founder: true }),
+    body: JSON.stringify({
+      revision,
+      planner,
+      features: path === 'read',
+      founder: true,
+      discipline: true,
+    }),
     signal: AbortSignal.timeout(18000),
   })
   if (!res.ok) throw new Error(String(res.status))
@@ -98,7 +104,10 @@ export function useCloud(p: Planner, disabled: boolean, replace: (next: Planner)
         if (localStorage.getItem(cache) !== raw) return
         const local = latest.current
         if (local.demo) return
-        if (!data.founder && hasFounder(local)) {
+        if (
+          (!data.discipline && (local.discipline || local.environment)) ||
+          (!data.founder && hasFounder(local))
+        ) {
           setStatus('Saved locally · sync server update needed')
           return
         }

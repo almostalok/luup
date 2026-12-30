@@ -75,6 +75,8 @@ export type Project = {
   log: { id: string; date: string; kind: (typeof logKinds)[number]; body: string }[]
 }
 export type Planner = {
+  discipline?: import('./discipline').Discipline
+  environment?: 'Auto' | 'Volcano' | 'Fjord' | 'Grove' | 'Tide'
   focus?: { active: Session; stack: Session[] }
   history?: (Session & { ended: number; task: string })[]
   hours?: { start: string; end: string }
@@ -330,6 +332,7 @@ export function capture(p: Planner, base: string, raw: string, forcePlan = false
   }
 }
 export type Context = {
+  navigate?: (name: string) => void
   syncState?: string
   transfer?: (owner: string) => Promise<boolean>
   p: Planner

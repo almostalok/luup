@@ -1,3 +1,4 @@
+import { recordDay, zoneDay } from './discipline'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { initial, key, type Planner } from './model'
 import { parsePlanner } from './backup'
@@ -85,7 +86,13 @@ export function usePlanner(today: string) {
   )
   function update(patch: Partial<Planner>) {
     remember(null)
-    setWorkspace((w) => ({ ...w, p: { ...w.p, ...patch } }))
+    setWorkspace((w) => ({
+      ...w,
+      p: recordDay(
+        { ...w.p, ...patch },
+        patch.discipline || w.p.discipline ? zoneDay((patch.discipline || w.p.discipline)!.zone) : today,
+      ),
+    }))
   }
   function commit(patch: Partial<Planner>, message: string) {
     update(patch)

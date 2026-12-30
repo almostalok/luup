@@ -1,3 +1,4 @@
+import { disciplineSchema, envSchema } from './discipline'
 import { Capacitor } from '@capacitor/core'
 import * as v from 'valibot'
 import {
@@ -92,6 +93,8 @@ const workspace = v.object({
 })
 const session = { id, title: text, elapsed: count(), started: count(), owner: id }
 const schema = v.object({
+  discipline: v.optional(disciplineSchema),
+  environment: v.optional(envSchema),
   focus: v.optional(v.object({ active: v.object(session), stack: v.array(v.object(session)) })),
   history: v.optional(v.array(v.object({ ...session, ended: count(), task: id }))),
   hours: v.optional(

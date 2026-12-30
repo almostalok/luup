@@ -360,7 +360,10 @@ export function Me({
             <button
               className="primary"
               onClick={() => {
-                commit({ ...pending, demo: p.demo }, 'Backup restored')
+                commit(
+                  { discipline: undefined, environment: undefined, ...pending, demo: p.demo },
+                  'Backup restored',
+                )
                 openDay(today)
               }}
             >

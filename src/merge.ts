@@ -20,6 +20,17 @@ function merge(base: unknown, local: unknown, remote: unknown, field = ''): unkn
   if (same(base, local)) return remote
   if (field === 'focus') throw Error('Concurrent session changes')
   if (record(local) && record(remote)) {
+    if (base === undefined && 'goals' in local && 'weights' in local && 'weights' in remote)
+      base = { goals: {}, weights: local.weights, rest: false }
+    if (base === undefined && field === 'goals') base = {}
+    if (
+      base === undefined &&
+      'category' in local &&
+      'amount' in local &&
+      'amount' in remote &&
+      same({ ...local, amount: 0, rest: false }, { ...remote, amount: 0, rest: false })
+    )
+      base = { ...local, amount: 0, rest: false }
     if (base === undefined && /^\d{4}-\d{2}-\d{2}$/.test(field)) base = emptyDay()
     if (base === undefined && /^\d{4}$/.test(field)) base = emptyReview()
     if (record(base)) {
