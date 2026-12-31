@@ -48,6 +48,26 @@ function DateCard({ date, today, now, p, openDay, commit }: Context) {
   return (
     <section className="hero">
       <SceneSlot />
+      <div className="day-object" aria-hidden="true" />
+      {next && (
+        <button
+          className="next-link"
+          title={'Go to ' + next.title}
+          onClick={() => {
+            const item = document.querySelector<HTMLButtonElement>(
+              '.dashboard .task.current .task-label',
+            )
+            if (item) {
+              item.focus({ preventScroll: true })
+              item.scrollIntoView({ block: 'center' })
+            }
+          }}
+        >
+          <span>Next up {next.time && <time>{clock(next.time)}</time>}</span>
+          <strong>{next.title}</strong>
+          <ArrowRight size={17} />
+        </button>
+      )}
       <div className="date-controls">
         <button
           disabled={!isDate(shift(date, -1))}
@@ -72,16 +92,18 @@ function DateCard({ date, today, now, p, openDay, commit }: Context) {
         </button>
         {date !== today && <button onClick={() => openDay(today)}>Back to today</button>}
       </div>
-      <div className="orbit-input">
-        <QuickAdd
-          submit="Add"
-          placeholder={date === today ? 'Type a task for today…' : 'Type a task for this day…'}
-          add={(text) => {
-            const result = capture(p, date, text, true)
-            commit(result.planner, result.message)
-          }}
-        />
-      </div>
+      {!p.workspace.order.length && (
+        <div className="orbit-input">
+          <QuickAdd
+            submit="Add"
+            placeholder={date === today ? 'Type a task for today…' : 'Type a task for this day…'}
+            add={(text) => {
+              const result = capture(p, date, text, true)
+              commit(result.planner, result.message)
+            }}
+          />
+        </div>
+      )}
       <div className="row date-row">
         <button className="big-date" onClick={() => pick(true)}>
           {label(date, { month: 'short' })} <span>{d.getDate()}</span>
@@ -358,15 +380,17 @@ function Plan({ date, today, now, p, commit, change, day }: Context) {
             )
           )
         })}
-        {!tasks.length && <p>Your day is open. Add a task below or sort a thought.</p>}
+        {!tasks.length && <p>Your day is open. Add a task or sort a thought.</p>}
       </div>
-      <QuickAdd
-        placeholder="Add to plan: lunch with Sam 1pm"
-        add={(s) => {
-          const result = capture(p, date, s, true)
-          commit(result.planner, result.message)
-        }}
-      />
+      {p.workspace.order.length > 0 && (
+        <QuickAdd
+          placeholder="Add to plan: lunch with Sam 1pm"
+          add={(s) => {
+            const result = capture(p, date, s, true)
+            commit(result.planner, result.message)
+          }}
+        />
+      )}
       {editing && (
         <Modal
           title={recurring(editing.id) ? 'Edit repeating habit' : 'Edit task'}

@@ -115,6 +115,19 @@ export function Vessel({ level }: { level: number }) {
           <stop offset=".77" stopColor="#227bc8" />
           <stop offset="1" stopColor="#08437f" />
         </linearGradient>
+        <linearGradient id="depth">
+          <stop stopColor="#023e86" stopOpacity=".82" />
+          <stop offset=".12" stopColor="#73eaff" stopOpacity=".45" />
+          <stop offset=".33" stopColor="#0765cb" stopOpacity=".2" />
+          <stop offset=".66" stopColor="#04398a" stopOpacity=".56" />
+          <stop offset=".88" stopColor="#81eaff" stopOpacity=".45" />
+          <stop offset="1" stopColor="#002e64" stopOpacity=".9" />
+        </linearGradient>
+        <radialGradient id="surface" cy=".42" r=".58">
+          <stop stopColor="#2067a3" />
+          <stop offset=".75" stopColor="#69d4ff" />
+          <stop offset="1" stopColor="#cff9ff" />
+        </radialGradient>
         <linearGradient id="foot" x2="0" y2="1">
           <stop stopColor="#5496c7" />
           <stop offset=".45" stopColor="#193044" />
@@ -139,7 +152,16 @@ export function Vessel({ level }: { level: number }) {
           style={{ transform: 'translateY(' + (level ? 125 - 104 * level : 135) + 'px)' }}
         >
           <path d="M5 0Q35 -5 55 1T92 0V140H5Z" fill="url(#liquid)" />
-          <ellipse cx="47" cy="0" rx="38" ry="4.8" fill="#9be6ff" stroke="#e4faff" strokeWidth="1.2" />
+          <path d="M5 0Q35 -5 55 1T92 0V140H5Z" fill="url(#depth)" />
+          <ellipse
+            cx="47"
+            cy="0"
+            rx="38"
+            ry="4.8"
+            fill="url(#surface)"
+            stroke="#e4faff"
+            strokeWidth="1.2"
+          />
           <path d="M9 0Q22 6 40 2T84 0" stroke="#fff" strokeOpacity=".8" fill="none" />
           {Array.from({ length: 20 }, (_, i) => (
             <circle
@@ -159,6 +181,8 @@ export function Vessel({ level }: { level: number }) {
         fill="url(#crystal)"
       />
       <path d="M12 13L19 120M80 13L75 121" stroke="#e8f6ff9c" strokeWidth="1.5" />
+      <path d="M14 16L20 114 M77 45L73 118" stroke="#fff7" strokeWidth=".85" />
+      <path d="M19 118Q39 129 76 118" stroke="#b4eaffaa" fill="none" strokeWidth="2" />
       <path d="M21 17L25 78" stroke="#fff6" strokeWidth="3.5" />
       <path d="M15 124Q47 133 79 124" stroke="#fff9" fill="none" />
       <ellipse cx="47" cy="10" rx="39" ry="5" stroke="#fff9" strokeWidth="1.2" fill="none" />
@@ -190,8 +214,23 @@ export const Orbit = memo(function Orbit({ value, rest }: { value: number | null
       aria-label={'Discipline ' + (value === null ? '' : p + '% ') + message}
     >
       <defs>
+        <linearGradient id="brass" x1="0" x2=".76" y2="1">
+          {[
+            '#6c4027',
+            '#ffe9c6',
+            '#8d5631',
+            '#2b1816',
+            '#bf7241',
+            '#4f2714',
+            '#170e0b',
+            '#e69a66',
+            '#2a1a16',
+          ].map((color, i) => (
+            <stop key={i} offset={i / 8} stopColor={color} />
+          ))}
+        </linearGradient>
         <radialGradient id="core" cx=".43" cy=".28" r=".75">
-          <stop stopColor="#231616" />
+          <stop stopColor="#312727" />
           <stop offset=".6" stopColor="#100c0e" />
           <stop offset=".9" stopColor="#150e0c" />
           <stop offset="1" stopColor="#543022" />
@@ -222,10 +261,21 @@ export const Orbit = memo(function Orbit({ value, rest }: { value: number | null
       </defs>
       <ellipse cx="220" cy="158" rx="212" ry="165" fill="url(#ambient)" />
       {dust}
-      <g fill="none" stroke="#ff925049" strokeWidth=".72" transform="rotate(-24 220 158)">
+      <g fill="none" stroke="#ff92507a" strokeWidth=".72" transform="rotate(-24 220 158)">
         <ellipse cx="220" cy="158" rx="217" ry="61" />
         <ellipse cx="220" cy="158" rx="204" ry="55" strokeDasharray="2 5" />
       </g>
+      <circle cx="220" cy="158" r="133" stroke="url(#brass)" strokeWidth="5" fill="#120d0d" />
+      <circle
+        cx="220"
+        cy="158"
+        r="133"
+        stroke="#0008"
+        strokeWidth="4"
+        strokeDasharray=".7 2"
+        fill="none"
+      />
+      <circle cx="220" cy="158" r="130" stroke="#ffedcc91" strokeWidth=".7" fill="none" />
       <circle cx="220" cy="158" r="129" fill="#130c09a3" stroke="url(#bevel)" strokeWidth="1.1" />
       <circle cx="220" cy="158" r="123" fill="url(#core)" stroke="#ffc09238" />
       {[0, 1, 2, 3].map((i) => {
@@ -278,10 +328,12 @@ export const Orbit = memo(function Orbit({ value, rest }: { value: number | null
           }
         >
           <circle r="12" fill="#ffad6855" />
+          <circle r="7" fill="url(#brass)" stroke="#ffac73" />
           <circle r="5" fill="#fff4cf" />
         </g>
       )}
       <g textAnchor="middle" fill="#fff7f1" fontWeight="560">
+        <path d="M212 87h16m-8 -4v8" stroke="#ffb579" strokeWidth="1" opacity=".8" />
         <text x="220" y="111" fontSize="11" letterSpacing="2" fill="#ffc094">
           DISCIPLINE
         </text>

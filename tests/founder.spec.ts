@@ -61,7 +61,7 @@ test('insights follow real tasks, allow day navigation and remember visibility',
   await page.getByRole('button', { name: 'Start with a blank day' }).click()
   const progress = page.getByRole('button', { name: /Day progress/ })
   await expect(progress).toContainText('0/0')
-  const add = page.getByPlaceholder('Add to plan:', { exact: false })
+  const add = page.locator('.orbit-input input')
   await add.fill('Test checkout 9am')
   await add.press('Enter')
   await page.locator('.plan').getByRole('checkbox', { name: 'Test checkout' }).click()

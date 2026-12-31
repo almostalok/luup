@@ -1,0 +1,462 @@
+/* Small tiled grain under the planner and soft reflections on the glass. */
+.app.planner[data-finish='glass']::after {
+  display: block;
+  position: fixed;
+  background: url('./landing/grain.png');
+  opacity: 0.028;
+}
+.app.planner[data-finish='glass'] .shell section:not(.hero, .score-card) {
+  background:
+    linear-gradient(126deg, #ffe8d80a, transparent 50%), linear-gradient(166deg, #211c1ad9, #141214ed);
+  border-color: #ffe3cf29;
+  box-shadow:
+    inset 0 1px #fff2,
+    inset 1px 0 #fff1,
+    inset 0 -1px #000a,
+    0 7px 24px #0003;
+}
+.app.planner[data-finish='glass'] .shell section.training {
+  background:
+    radial-gradient(ellipse 34% 45% at 24% 41%, #ed682a33, transparent),
+    linear-gradient(134deg, #2c211fe6, #141215ed);
+}
+.app.planner[data-finish='glass'] .shell section.water {
+  background:
+    radial-gradient(ellipse 45% 39% at 28% 72%, #2289cf1f, transparent),
+    linear-gradient(134deg, #212024ed, #141215eb);
+}
+.app.planner[data-finish='glass'] .bar nav {
+  background: linear-gradient(160deg, #271b16cd, #110f10f2 50%), #191413cc;
+  box-shadow:
+    inset -1px 0 #ffffff0a,
+    0 8px 28px #0004;
+}
+.app.planner .bar nav button.active {
+  background: linear-gradient(145deg, #ff965237, #ff742f12);
+  box-shadow:
+    inset 0 1px #ffe3b93b,
+    inset 0 0 0 1px #ff99413b,
+    0 6px 18px #09040132;
+}
+.app.planner .bar nav button.active svg {
+  filter: drop-shadow(0 0 7px #ff742f85);
+}
+.app.planner .dashboard .hero {
+  position: relative;
+  isolation: isolate;
+}
+.day-object,
+.next-link {
+  display: none;
+}
+.app.planner[data-finish='glass'] .dashboard .day-object {
+  pointer-events: none;
+  display: block;
+  position: absolute;
+  z-index: -1;
+  top: 49%;
+  right: 1%;
+  width: min(31%, 350px);
+  aspect-ratio: 12/7;
+  background: url('./saturn.webp') center/contain no-repeat;
+  transform: translateY(-50%);
+}
+.app.planner .dashboard .hero .greeting h3 {
+  max-width: 100%;
+  text-wrap: balance;
+}
+.planner .dashboard .hero .date-controls button {
+  color: #fff2e5;
+}
+.app.planner .dashboard .hero .greeting p {
+  font-size: 13px;
+}
+.planner .dashboard .orbit-input .quick {
+  box-shadow:
+    inset 0 2px 6px #14070345,
+    0 1px #fff1;
+  background: #1f100cb8;
+}
+.planner .dashboard .orbit-input .quick:focus-within {
+  outline: 2px solid #ffbe8d;
+  outline-offset: 3px;
+}
+.planner .dashboard .orbit-input .quick input:focus-visible {
+  outline: none;
+}
+.app.planner .dashboard .orbit-input .quick button {
+  box-shadow:
+    inset 0 2px #fff,
+    inset 0 -2px 4px #a770505e,
+    0 3px 7px #10040075;
+}
+@media (min-width: 1040px) {
+  .app.planner .dashboard .hero .greeting {
+    width: 49%;
+  }
+  .app.planner .dashboard .hero .next-link {
+    position: absolute;
+    right: 30%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20%;
+    max-width: 280px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 20px;
+    gap: 6px 8px;
+    padding: 15px 17px;
+    text-align: left;
+    border-radius: 19px;
+    background: #22191299;
+    border: 1px solid #ffe8ce30;
+    box-shadow:
+      inset 0 1px #ffffff12,
+      0 6px 18px #0002;
+    backdrop-filter: blur(12px);
+  }
+  .app.planner .dashboard .hero .next-link span {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.105em;
+    color: #ffb57f;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .next-link time {
+    color: #fff4e7;
+    letter-spacing: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .app.planner .dashboard .hero .next-link strong {
+    font-weight: 570;
+    font-size: 17px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.18;
+    overflow-wrap: anywhere;
+  }
+  .next-link svg {
+    grid-column: 2;
+    grid-row: 1/3;
+    color: #ffd7b9;
+  }
+  .app.planner .dashboard .hero .next-link:hover {
+    border-color: #ffb67ba1;
+  }
+  .app.planner .dashboard .hero .orbit-input {
+    max-width: 48%;
+  }
+  .app.planner .dashboard .hero .greeting p {
+    display: none;
+  }
+}
+@media (max-width: 1039px) and (min-width: 781px) {
+  .app.planner .dashboard .hero .greeting,
+  .app.planner .dashboard .hero .orbit-input {
+    max-width: 64%;
+  }
+}
+@media (max-width: 780px) {
+  .app.planner[data-finish='glass'] .dashboard .day-object {
+    top: 32%;
+    right: 0;
+    width: 34%;
+    opacity: 0.88;
+    mask-image: linear-gradient(90deg, transparent, #000 42%);
+  }
+  .app.planner .dashboard .hero .greeting {
+    padding-right: 20%;
+  }
+  .app.planner .dashboard .hero .greeting h3 {
+    font-size: clamp(23px, 7vw, 36px);
+  }
+  .app.planner .dashboard .hero .orbit-input {
+    margin-top: 7px;
+  }
+  .app.planner .dashboard .hero .date-controls {
+    font-size: 12px;
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+}
+.app.planner .dashboard .heading h2,
+.app.planner .dashboard .ctitle {
+  font-size: 17px;
+  font-weight: 610;
+}
+.app.planner .dashboard .heading .meta,
+.planner .ctitle small,
+.planner .task time {
+  font-variant-numeric: tabular-nums;
+  color: #e2d8d1;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.app.planner .dashboard .task.finished .task-label {
+  font-weight: 450;
+  color: #c3bab5;
+}
+.app.planner .dashboard .task.current {
+  box-shadow:
+    inset 0 0 0 1px #ffa16c3b,
+    0 0 14px #ff6a1209;
+}
+.app.planner .dashboard .task.current .task-label:focus {
+  outline: 2px solid #ffc193;
+  outline-offset: 1px;
+  border-radius: 7px;
+}
+.planner .dashboard .check,
+.planner .dashboard .ritual i {
+  box-shadow:
+    inset 0 2px 4px #0006,
+    0 1px #ffffff10;
+}
+.planner .dashboard .check.done,
+.planner .dashboard .ritual[aria-pressed='true'] i,
+.planner .clarity .pill {
+  box-shadow:
+    inset 0 1px 1px #fff9,
+    inset 0 6px 9px #fff3,
+    inset 0 -2px 3px #4e110021,
+    0 3px 12px #fb681729;
+}
+.planner .dashboard .task-label span {
+  font-size: 11px;
+}
+.app.planner .training .lifts {
+  gap: 5px;
+  padding: 4px 0;
+}
+.app.planner .training .lift {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  min-height: 42px;
+  text-align: left;
+  line-height: 1.28;
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  padding: 6px 7px;
+  border-radius: 11px;
+  overflow-wrap: anywhere;
+}
+.planner .training .lift:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.planner .training .lift small {
+  font-weight: 440;
+}
+.planner .training .lift small::after {
+  display: none;
+}
+.planner .training .lift[aria-pressed='true'] {
+  color: #ffc49d;
+  background: #ff802319;
+  box-shadow: inset 0 0 0 1px #ff985047;
+}
+.planner .training .lift[aria-pressed='true'] small {
+  color: #ffe4d0;
+}
+
+.planner .training .figure:after {
+  content: '';
+  position: absolute;
+  bottom: 49px;
+  left: 3%;
+  width: 39%;
+  height: 4%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(ellipse, #000b, #291d188a 67%, #ffb88c5e);
+  border-bottom: 1px solid #ffab6861;
+  z-index: -1;
+}
+
+.planner .training .figure {
+  position: static;
+}
+
+.planner .modebar button[aria-pressed='true'] {
+  box-shadow:
+    inset 0 1px #fff2,
+    inset 0 -2px 5px #0002;
+  background: #fff2;
+}
+
+.planner .reading-body .book {
+  transform-style: preserve-3d;
+  container-type: normal;
+  overflow: visible;
+  box-shadow:
+    inset 1px 1px #fff6,
+    inset 4px 0 #0003,
+    7px 8px 14px #0006;
+  background: #22251e;
+}
+.planner .reading-body .book:before {
+  inset: 0;
+  border: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(92deg, #fff2, #0003 6%, #fff1 9%, transparent 14%),
+    repeating-linear-gradient(88deg, #ffffff08 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(0deg, #fff1 0 1px, transparent 1px 3px);
+  opacity: 0.65;
+}
+.planner .reading-body .book span {
+  font-size: 17px;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-shadow: 0 1px 1px black;
+  padding: 13% 6% 0 12%;
+}
+.book :is(.binding, .page-top, .leaves) {
+  position: absolute;
+  pointer-events: none;
+}
+.book :is(.binding, .page-top, .leaves):after {
+  position: absolute;
+  content: '';
+  inset: 0;
+}
+.book .binding {
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 14px;
+  transform-origin: left;
+  transform: rotateY(90deg);
+}
+.binding:after {
+  background: linear-gradient(90deg, #13130b, #645839, #34351f, #1a180f);
+  border-block: 4px double #e3b76c;
+  border-radius: 2px;
+}
+.book .leaves {
+  right: 0;
+  top: 1%;
+  height: 98%;
+  width: 14px;
+  transform-origin: right;
+  transform: rotateY(-90deg);
+}
+.leaves:after,
+.page-top:after {
+  background: repeating-linear-gradient(90deg, #d7c29f 0 1px, #a18f71 1px 2px);
+  border-right: 2px solid #373328;
+}
+.book .page-top {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 14px;
+  transform-origin: top;
+  transform: rotateX(-90deg);
+}
+.page-top:after {
+  background: repeating-linear-gradient(0deg, #efdfc3 0 1px, #c8b58d 1px 2px);
+}
+@media (hover: hover) {
+  .planner .training .lift:enabled:hover,
+  .planner .dashboard .task:hover,
+  .planner .ritual:hover {
+    background-color: #ffffff09;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .planner[data-paused='false'] .next-link svg {
+    transition: transform 0.22s ease;
+  }
+  .planner[data-paused='false'] .next-link:hover svg {
+    transform: translateX(3px);
+  }
+  .planner[data-paused='false'] .orbit-score circle:not([filter]) {
+    transition: stroke-dasharray 0.32s ease;
+  }
+  .planner[data-paused='false'] .dial-link .orbit-score {
+    transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.25, 1);
+  }
+  .planner[data-paused='false'] .dial-link:hover .orbit-score {
+    transform: scale(1.015);
+  }
+  .planner[data-paused='false'] .hero .day-object {
+    transition: transform 0.65s cubic-bezier(0.2, 0.65, 0.36, 1);
+  }
+  .planner[data-paused='false'] .hero:has(.next-link:hover) .day-object {
+    transform: translateY(-50%) rotate(3deg);
+  }
+}
+/* On small screens the same jump action sits below the greeting. */
+@media (max-width: 1039px) {
+  .app.planner .dashboard .hero .next-link {
+    display: flex;
+    order: 1;
+    max-width: 100%;
+    min-height: 36px;
+    gap: 7px;
+    font-size: 13px;
+    letter-spacing: -0.015em;
+    text-align: left;
+    justify-content: flex-start;
+  }
+  .next-link span,
+  .next-link svg {
+    flex: none;
+    color: #ffcfaa;
+  }
+  .next-link time {
+    color: #fff6ec;
+    margin-left: 4px;
+  }
+  .next-link strong {
+    font-weight: 530;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .app.planner .dashboard .hero:has(.next-link) .greeting p {
+    display: none;
+  }
+  .app.planner .dashboard .hero .orbit-input {
+    margin-top: 0;
+  }
+  .app.planner[data-finish='glass'] .dashboard .day-object {
+    top: 30%;
+  }
+}
+@media (min-width: 781px) and (max-width: 1039px) {
+  .app.planner .dashboard .hero .next-link {
+    max-width: 64%;
+  }
+  .app.planner[data-finish='glass'] .dashboard .day-object {
+    top: 50%;
+  }
+}
+@media (min-width: 1160px) and (max-width: 1439px) {
+  .app.planner .dashboard .reading-body .actions > .actions {
+    flex-basis: 100%;
+  }
+  .app.planner .dashboard .reading-body > div:first-child {
+    gap: 6px;
+  }
+  .app.planner .dashboard .reading .chip {
+    min-height: 32px;
+    min-width: 37px;
+  }
+  .app.planner .dashboard .tile-default > .routines {
+    max-height: 248px;
+  }
+}
+@media (min-width: 1040px) and (max-width: 1159px) {
+  .app.planner .dashboard .hero .greeting {
+    max-width: 48%;
+  }
+  .app.planner .dashboard .hero .next-link {
+    padding: 13px;
+  }
+}

@@ -309,8 +309,13 @@ export function Reading({ p, day, change, update }: Context) {
             if (e.currentTarget.hasPointerCapture(e.pointerId))
               rotate((a) => Math.max(-70, Math.min(70, a + e.movementX)))
           }}
-          style={{ transform: 'perspective(460px) rotateY(' + angle + 'deg)' }}
+          style={{
+            transform: 'perspective(460px) rotateX(6deg) rotateZ(-5deg) rotateY(' + angle + 'deg)',
+          }}
         >
+          <i aria-hidden="true" className="binding" />
+          <i aria-hidden="true" className="leaves" />
+          <i aria-hidden="true" className="page-top" />
           <span>{p.book || 'Luup'}</span>
           <svg viewBox="0 0 100 58" aria-hidden="true">
             {Array.from({ length: 10 }, (_, i) => (

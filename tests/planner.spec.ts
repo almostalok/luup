@@ -28,8 +28,8 @@ test('sorts a thought into a scheduled task, weekly recurring habit and global l
 })
 
 test('saves edited tasks, habits, priorities and tracker changes on reload', async ({ page }) => {
-  await page.getByPlaceholder('Add to plan:', { exact: false }).fill('Design review 2pm')
-  await page.getByPlaceholder('Add to plan:', { exact: false }).press('Enter')
+  await page.locator('.orbit-input input').fill('Design review 2pm')
+  await page.locator('.orbit-input input').press('Enter')
   await click(page, 'Design review')
   await page.getByLabel('Task', { exact: true }).fill('Code review')
   await click(page, 'Save')
@@ -128,8 +128,8 @@ test('reschedules, searches and undoes without duplicating tasks', async ({ page
   await click(page, 'Tuesday, December 15 · Choose date')
   await page.getByLabel('Date', { exact: true }).fill('2026-12-14')
   await click(page, 'Open day')
-  await page.getByPlaceholder('Add to plan:', { exact: false }).fill('Old task')
-  await page.getByPlaceholder('Add to plan:', { exact: false }).press('Enter')
+  await page.locator('.orbit-input input').fill('Old task')
+  await page.locator('.orbit-input input').press('Enter')
   await click(page, 'Today')
   await click(page, 'Move 1 unfinished from yesterday')
   await expect(check(page, 'Old task')).toHaveCount(1)
