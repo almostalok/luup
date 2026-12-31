@@ -104,7 +104,7 @@ const slides = [
   {
     lead: 'Find your',
     end: 'rhythm',
-    text: 'Plan your launch, choose what to tackle next and carry your focus session from desktop to phone.',
+    text: 'See your next task, daily routines and focus time together. Start on desktop and pick up on your phone.',
   },
   {
     lead: 'Make it',
@@ -122,7 +122,7 @@ const views = [
     label: 'Today',
     Icon: Sun,
     image: day,
-    caption: 'Set a daily goal, link your top three tasks and start a focus session.',
+    caption: 'Check off a routine, log a workout or finish a task. The ring shows your daily discipline score.',
   },
   {
     label: 'Week',
@@ -138,6 +138,10 @@ const views = [
   },
 ]
 const faq = [
+  [
+    'What does the glowing ring measure?',
+    'Your discipline score reflects the commitments you choose to track. Open Progress to adjust weights for habits, priorities, routines and focus. Partial progress earns points. Rest days preserve your streak.',
+  ],
   [
     'How does Luup suggest a task?',
     'The Founder Command Centre considers priorities, deadlines, project work and estimates against your working hours and scheduled tasks. Choose another task whenever you like. Luup waits for you to start.',
@@ -341,7 +345,7 @@ function Tour({ paused }: { paused: boolean }) {
     <section ref={tour} id="views" className="feature wrap">
       <Thread object="lens" />
       <div className="center-intro reveal">
-        <div className="kicker">Inside Luup</div>
+        <div className="kicker">New in Luup · Ember Orbit</div>
         <h2>
           One plan. <em>Three views.</em>
         </h2>
