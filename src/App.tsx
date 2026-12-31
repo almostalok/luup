@@ -1,3 +1,4 @@
+import { Sky } from './Orbit'
 import { Progress } from './Progress'
 import { zoneDay } from './discipline'
 import { Activity } from './icons'
@@ -308,7 +309,7 @@ export default function App() {
       data-finish={finish}
       style={{ '--accent': p.accent, '--hue': glassHue(p.accent) } as React.CSSProperties}
     >
-      {finish === 'glass' && <div className="landscape" aria-hidden="true" />}
+      {finish === 'glass' && <Sky />}
       <div className="shell">
         <header className="bar">
           <div className="brand-group">
@@ -344,7 +345,6 @@ export default function App() {
             ))}
           </nav>
           <div className="tools">
-            {finish === 'glass' && !dialog && environments}
             {finish === 'glass' && <MotionButton className="round planner-motion" motion={motion} />}
             <time title="Current local time" dateTime={now.toISOString()}>
               {now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true })}

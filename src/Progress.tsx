@@ -1,3 +1,5 @@
+import { Orbit } from './Orbit'
+import { SquareCheck, Activity, Clock3 } from './icons'
 import { useEffect, useRef, useState, useMemo } from 'react'
 import { uid, label, shift, clock, isDate, type Context } from './model'
 import {
@@ -36,39 +38,7 @@ function useRecord({ p, today, update, now }: Context) {
 }
 const pct = (n: number | null) => (n === null ? '—' : Math.round(n) + '%')
 function Gauge({ s }: { s: Snapshot }) {
-  const { value, points } = score(s)
-  return (
-    <div className="discipline-gauge">
-      <svg viewBox="0 0 220 220" aria-hidden="true">
-        {categories.map((c, i) => {
-          const rows = points.filter((g) => g.category === c),
-            max = rows.reduce((a, g) => a + g.max, 0),
-            fraction = max ? rows.reduce((a, g) => a + g.earned, 0) / max : 0
-          return (
-            <g key={c} transform={'rotate(' + (i * 90 - 132) + ' 110 110)'}>
-              <circle cx="110" cy="110" r="100" pathLength="360" strokeDasharray="84 360" />
-              {fraction > 0 && (
-                <circle
-                  className="lit"
-                  cx="110"
-                  cy="110"
-                  r="100"
-                  pathLength="360"
-                  strokeDasharray={84 * fraction + ' 360'}
-                />
-              )}
-            </g>
-          )
-        })}
-      </svg>
-      <strong>{pct(value)}</strong>
-      <span>{s.rest ? 'Rest day' : 'Daily discipline'}</span>
-      <small>{value === null ? 'No commitments' : Math.round(100 - value) + ' pts remaining'}</small>
-      {categories.map((x) => (
-        <b key={x}>{x}</b>
-      ))}
-    </div>
-  )
+  return <Orbit value={score(s).value} rest={s.rest} />
 }
 export function ScoreCard(ctx: Context) {
   const { live, save, goal } = useRecord(ctx)
@@ -107,20 +77,22 @@ export function ScoreCard(ctx: Context) {
 export function Horizon(ctx: Context) {
   return (
     <section className="horizon">
-      {Array.from({ length: 14 }, (_, i) => shift(ctx.date, i))
-        .filter(isDate)
-        .map((date) => (
-          <button
-            key={date}
-            aria-current={date === ctx.date ? 'date' : undefined}
-            title={'Plan ' + date}
-            onClick={() => ctx.openDay(date)}
-          >
-            <span>{date === ctx.today ? 'Today' : label(date, { weekday: 'short' })}</span>
-            <strong>{Number(date.slice(-2))}</strong>
-            <small>{'•'.repeat(Math.min(5, ctx.p.days[date]?.tasks.length ?? 0))}</small>
-          </button>
-        ))}
+      <div className="horizon-track">
+        {Array.from({ length: 14 }, (_, i) => shift(ctx.date, i))
+          .filter(isDate)
+          .map((date) => (
+            <button
+              key={date}
+              aria-current={date === ctx.date ? 'date' : undefined}
+              title={'Plan ' + date}
+              onClick={() => ctx.openDay(date)}
+            >
+              <span>{date === ctx.today ? 'Today' : label(date, { weekday: 'short' })}</span>
+              <strong>{Number(date.slice(-2))}</strong>
+              <small>{'•'.repeat(Math.min(5, ctx.p.days[date]?.tasks.length ?? 0))}</small>
+            </button>
+          ))}
+      </div>
     </section>
   )
 }
@@ -132,7 +104,10 @@ export function Routines(ctx: Context) {
   return (
     <section className="clarity routines">
       <button className="ctitle" onClick={() => ctx.navigate?.('Progress')}>
-        Daily routines ↗
+        <SquareCheck size={17} /> Daily routines ↗{' '}
+        <small>
+          {rows.filter(([, g]) => g.amount).length} / {rows.length}
+        </small>
       </button>
       {rows.map(([key, g]) => (
         <button
@@ -193,6 +168,7 @@ export function Training(ctx: Context) {
   return (
     <section className="clarity training">
       <button className="ctitle" title="Edit workout" onClick={() => edit(w)}>
+        <Activity size={17} />
         {w.title} ↗ <small>{clock(w.time)}</small>
       </button>
       <div className="anatomy">
@@ -749,5 +725,69 @@ export function Progress(ctx: Context) {
         )}
       </div>
     </div>
+  )
+}
+
+export function DeepWork(ctx: Context) {
+  const { live, d } = useRecord(ctx)
+  const day = ctx.today === ctx.date ? live : d.ledger[ctx.date]
+  const amount = Math.floor(day?.goals.focus?.amount ?? 0)
+  const target = day?.goals.focus?.target ?? d.minutes
+  const task = ctx.date === ctx.today ? ctx.p.focus?.active?.title : undefined
+  return (
+    <section className="deep-work clarity">
+      <h2 className="ctitle">
+        <Clock3 size={17} /> Deep work
+      </h2>
+      <div>
+        <svg viewBox="0 0 110 110" role="img" aria-label={amount + ' of ' + target + ' minutes'}>
+          <circle cx="55" cy="55" r="48" stroke="#fff2" strokeWidth="6" fill="none" />
+          <circle
+            cx="55"
+            cy="55"
+            r="41"
+            stroke="#fff6"
+            strokeWidth="3"
+            strokeDasharray="1 3"
+            fill="none"
+          />
+          <circle
+            cx="55"
+            cy="55"
+            r="48"
+            stroke="var(--accent)"
+            strokeWidth="6"
+            fill="none"
+            strokeLinecap="round"
+            transform="rotate(-90 55 55)"
+            pathLength="100"
+            strokeDasharray={Math.min(100, (amount * 100) / target) + ' 100'}
+          />
+          <g textAnchor="middle" fill="currentColor">
+            <text x="55" y="57" fontSize={amount >= 1000 ? 18 : 25}>
+              {amount}
+            </text>
+            <text x="55" y="72" fontSize="9">
+              OF {target} MIN
+            </text>
+          </g>
+        </svg>
+        <div>
+          <button
+            className="focus-jump"
+            onClick={() => {
+              const control = document.querySelector<HTMLElement>('.founder .daily-goal')
+              control?.focus({ preventScroll: true })
+              control?.scrollIntoView({ block: 'center' })
+            }}
+          >
+            {task || ctx.day.goal || 'Plan focus'} ↘
+          </button>
+          <button className="pill" onClick={() => ctx.navigate?.('Projects')}>
+            Projects ↗
+          </button>
+        </div>
+      </div>
+    </section>
   )
 }

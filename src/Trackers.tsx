@@ -1,3 +1,4 @@
+import { Vessel } from './Orbit'
 import { useState } from 'react'
 import { Activity, BookOpen, Droplet, Flame, Minus, Moon, Pencil, Plus, SquareCheck } from './icons'
 import { due, label, repeatLabel, shift, streak, total, uid, type Context, type Habit } from './model'
@@ -46,60 +47,7 @@ export function Water({ p, day, change }: Context) {
     <section className="water">
       <Heading icon={Droplet} title="Water" />
       <div className="water-body">
-        <svg className="glass" viewBox="0 0 62 98" aria-hidden="true">
-          <defs>
-            <linearGradient id="tumbler" x2="1" y2="0">
-              <stop stopColor="white" stopOpacity=".5" />
-              <stop offset=".12" stopColor="white" stopOpacity=".12" />
-              <stop offset=".28" stopColor="white" stopOpacity=".04" />
-              <stop offset=".62" stopColor="white" stopOpacity=".02" />
-              <stop offset=".94" stopColor="white" stopOpacity=".19" />
-              <stop offset="1" stopColor="white" stopOpacity=".5" />
-            </linearGradient>
-            <linearGradient id="drink" x2="0" y2="1">
-              <stop stopColor="white" stopOpacity=".23" />
-              <stop offset=".72" stopColor="white" stopOpacity="0" />
-              <stop offset="1" stopColor="black" stopOpacity=".15" />
-            </linearGradient>
-            <clipPath id="glass">
-              <path d="M6 6H56L50 89Q50 93 46 93H16Q12 93 12 89Z" />
-            </clipPath>
-          </defs>
-          <path
-            className="beaker"
-            d="M2 2H60L53 91Q53 96 47 96H15Q9 96 9 91Z"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-          />
-          <g clipPath="url(#glass)">
-            <path
-              d="M0 4Q16 -3 31 4T62 4V110H0Z"
-              fill="var(--accent)"
-              transform={'translate(0 ' + (94 - level * 94) + ')'}
-            />
-            <g className="water-light" transform={'translate(0 ' + (94 - level * 94) + ')'}>
-              <path d="M0 4Q16 -3 31 4T62 4V110H0Z" fill="url(#drink)" />
-              <path d="M0 4Q16 -3 31 4T62 4" fill="none" stroke="white" strokeWidth="2" opacity=".55" />
-            </g>
-            <path
-              className="water-light"
-              d="M12 10L16 64"
-              stroke="white"
-              opacity=".4"
-              strokeWidth="3.2"
-              strokeLinecap="round"
-            />
-          </g>
-          {[1, 2, 3, 4, 5, 6, 7].map((n) => (
-            <path
-              key={n}
-              d={'M' + (6 + n * 0.8) + ' ' + (6 + n * 10.9) + 'h' + (n === 4 ? 11 : 6)}
-              stroke="currentColor"
-              strokeWidth="1.8"
-            />
-          ))}
-        </svg>
+        <Vessel level={level} />
         <div>
           <strong className="metric">
             {day.water}
@@ -365,15 +313,13 @@ export function Reading({ p, day, change, update }: Context) {
         >
           <span>{p.book || 'Luup'}</span>
           <svg viewBox="0 0 100 58" aria-hidden="true">
-            {Array.from({ length: 13 }, (_, n) => (
+            {Array.from({ length: 10 }, (_, i) => (
               <path
-                key={n}
-                d={
-                  'M-4 ' + (n * 4 + 3) + 'C35 ' + (n * 4 + 3) + ' 48 ' + n * 1.7 + ' 104 ' + (n * 6 - 12)
-                }
-                fill="none"
+                key={i}
+                d={'M' + (22 + 7 * i) + ' 58v-' + (5 + i * 5.7)}
                 stroke="currentColor"
-                strokeWidth="2.3"
+                strokeWidth="6"
+                strokeDasharray="4 1"
               />
             ))}
           </svg>

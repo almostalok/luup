@@ -90,7 +90,15 @@ export function Modal({
     </dialog>
   )
 }
-export function QuickAdd({ placeholder, add }: { placeholder: string; add: (title: string) => void }) {
+export function QuickAdd({
+  placeholder,
+  add,
+  submit,
+}: {
+  placeholder: string
+  submit?: string
+  add: (title: string) => void
+}) {
   return (
     <form
       className="quick"
@@ -104,9 +112,7 @@ export function QuickAdd({ placeholder, add }: { placeholder: string; add: (titl
       }}
     >
       <input name="title" placeholder={placeholder} aria-label={placeholder} autoComplete="off" />
-      <button aria-label={placeholder + ' — add'}>
-        <Plus size={16} />
-      </button>
+      <button aria-label={submit || placeholder + ' — add'}>{submit || <Plus size={16} />}</button>
     </form>
   )
 }

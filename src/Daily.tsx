@@ -30,7 +30,7 @@ import {
 } from './model'
 import { CheckButton, Checklist, Heading, Modal, QuickAdd, Ring } from './ui'
 
-function DateCard({ date, today, now, p, openDay }: Context) {
+function DateCard({ date, today, now, p, openDay, commit }: Context) {
   const d = localDate(date),
     year = d.getFullYear()
   const left = Math.round(
@@ -58,9 +58,9 @@ function DateCard({ date, today, now, p, openDay }: Context) {
         </button>
         <button
           onClick={() => pick(true)}
-          aria-label={label(date, { weekday: 'long' }) + ' · Choose date'}
+          aria-label={label(date, { weekday: 'long', month: 'long', day: 'numeric' }) + ' · Choose date'}
         >
-          {label(date, { weekday: 'long' })}
+          {label(date, { weekday: 'long', month: 'long', day: 'numeric' })}
           <CalendarDays size={15} />
         </button>
         <button
@@ -71,6 +71,16 @@ function DateCard({ date, today, now, p, openDay }: Context) {
           <ChevronRight size={16} />
         </button>
         {date !== today && <button onClick={() => openDay(today)}>Back to today</button>}
+      </div>
+      <div className="orbit-input">
+        <QuickAdd
+          submit="Add"
+          placeholder={date === today ? 'Type a task for today…' : 'Type a task for this day…'}
+          add={(text) => {
+            const result = capture(p, date, text, true)
+            commit(result.planner, result.message)
+          }}
+        />
       </div>
       <div className="row date-row">
         <button className="big-date" onClick={() => pick(true)}>
@@ -332,13 +342,14 @@ function Plan({ date, today, now, p, commit, change, day }: Context) {
                     <i />
                     <button
                       className="task-label"
+                      aria-label={[t.title, t.detail].filter(Boolean).join(' ')}
                       onClick={() => {
                         setTarget(date)
                         edit(t)
                       }}
                     >
                       {t.title}
-                      {t.detail && <span>{t.detail}</span>}
+                      {t.detail && <span> {t.detail}</span>}
                     </button>
                     <CheckButton entry={t} toggle={() => save({ ...t, done: !t.done })} />
                   </div>

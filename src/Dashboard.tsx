@@ -1,3 +1,4 @@
+import { DeepWork } from './Progress'
 import { DayInsights } from './DayInsights'
 import { useState, useRef, type ReactNode, type PointerEvent } from 'react'
 import { tones, uid, type Tile, type Tone, type Context, type Workspace } from './model'
@@ -112,7 +113,7 @@ export function Dashboard({ ctx, widgets }: { ctx: Context; widgets: Record<stri
   const compact = matchMedia('(max-width:780px)').matches
   const standard = [
     ...(compact
-      ? ['hero', 'discipline', 'plan', 'founder', 'routine', 'training', 'water', 'reading', 'horizon']
+      ? ['hero', 'discipline', 'plan', 'training', 'routine', 'reading', 'water', 'founder', 'horizon']
       : ['hero', 'plan', 'discipline', 'training', 'routine', 'reading', 'water', 'founder', 'horizon']),
     ...defaults.filter(
       (id) =>
@@ -210,67 +211,68 @@ export function Dashboard({ ctx, widgets }: { ctx: Context; widgets: Record<stri
   }
   const stored = space.cards.find((c) => c.id === dialog)
   const chosen = spec(dialog)
-  return (
-    <>
-      <div className="dashboard-tools" data-edit={edit}>
-        {!edit && (
+  const tools = (
+    <div className="dashboard-tools" data-edit={edit}>
+      {!edit && (
+        <button
+          className="insights-toggle"
+          aria-expanded={showInsights}
+          onClick={() => {
+            toggleInsights(!showInsights)
+            try {
+              localStorage.setItem('luup.insights', showInsights ? 'hidden' : 'shown')
+            } catch {
+              /* keep the setting in memory */
+            }
+          }}
+        >
+          {showInsights ? 'Hide insights' : 'Show insights'}
+        </button>
+      )}
+      {!edit && !order.includes('discipline') && (
+        <button onClick={() => save({ order: [...order, 'discipline'] }, 'Discipline added')}>
+          Add discipline
+        </button>
+      )}
+      {!edit && !order.includes('founder') && (
+        <button onClick={() => save({ order: ['founder', ...order] }, 'Focus added')}>Add focus</button>
+      )}
+      {edit && (
+        <>
+          <button onClick={() => setDialog('add')}>
+            <Plus />
+            Add widget
+          </button>
+          <button onClick={create}>New card</button>
           <button
-            className="insights-toggle"
-            aria-expanded={showInsights}
-            onClick={() => {
-              toggleInsights(!showInsights)
-              try {
-                localStorage.setItem('luup.insights', showInsights ? 'hidden' : 'shown')
-              } catch {
-                /* keep the setting in memory */
-              }
-            }}
+            onClick={() =>
+              save({ order: [], sizes: [] }, 'Layout reset. Custom cards are in Add widget.')
+            }
           >
-            {showInsights ? 'Hide insights' : 'Show insights'}
+            Reset
           </button>
-        )}
-        {!edit && !order.includes('discipline') && (
-          <button onClick={() => save({ order: [...order, 'discipline'] }, 'Discipline added')}>
-            Add discipline
-          </button>
-        )}
-        {!edit && !order.includes('founder') && (
-          <button onClick={() => save({ order: ['founder', ...order] }, 'Focus added')}>
-            Add focus
-          </button>
-        )}
-        {edit && (
+        </>
+      )}
+      <button aria-label={edit ? 'Finish editing' : 'Edit dashboard'} onClick={() => editing(!edit)}>
+        {edit ? (
           <>
-            <button onClick={() => setDialog('add')}>
-              <Plus />
-              Add widget
-            </button>
-            <button onClick={create}>New card</button>
-            <button
-              onClick={() =>
-                save({ order: [], sizes: [] }, 'Layout reset. Custom cards are in Add widget.')
-              }
-            >
-              Reset
-            </button>
+            <Check />
+            Done
+          </>
+        ) : (
+          <>
+            <Settings2 />
+            Edit dashboard
           </>
         )}
-        <button aria-label={edit ? 'Finish editing' : 'Edit dashboard'} onClick={() => editing(!edit)}>
-          {edit ? (
-            <>
-              <Check />
-              Done
-            </>
-          ) : (
-            <>
-              <Settings2 />
-              Edit dashboard
-            </>
-          )}
-        </button>
-      </div>
-
+      </button>
+    </div>
+  )
+  return (
+    <>
+      {layout && tools}
       <div className={layout ? 'tile-grid' : 'dashboard'}>
+        {!layout && tools}
         {order.map((id, i) => {
           const tile = space.cards.find((c) => c.id === id)
           const content = tile ? (
@@ -280,6 +282,11 @@ export function Dashboard({ ctx, widgets }: { ctx: Context; widgets: Record<stri
                 save({ cards: space.cards.map((c) => (c.id === id ? { ...c, ...patch } : c)) })
               }
             />
+          ) : id === 'founder' && !layout ? (
+            <>
+              <DeepWork {...ctx} />
+              {widgets[id]}
+            </>
           ) : (
             widgets[id]
           )

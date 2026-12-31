@@ -1,0 +1,613 @@
+.planner[data-scene='Volcano'] {
+  --ember: #9b421d;
+}
+.planner[data-scene='Grove'] {
+  --ember: #934520;
+}
+.planner[data-scene='Tide'] {
+  --ember: #943918;
+}
+.planner[data-scene='Fjord'] {
+  --ember: #70331f;
+}
+.planner[data-finish='glass']::before,
+.planner[data-finish='glass']::after {
+  display: none;
+}
+.planner .landscape {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 61% 95% at 11% 0, var(--ember), transparent 80%),
+    radial-gradient(ellipse 48% 65% at 105% 92%, #59230e, transparent 88%), #0a0909;
+}
+.app.planner[data-finish='glass'] .shell section:not(.score-card) {
+  background: linear-gradient(140deg, #ffffff09, transparent 63%), #1b1515bf;
+  border: 1px solid #ffddca38;
+  border-radius: 19px;
+  box-shadow:
+    inset 0 1px #fff1,
+    0 10px 20px #0002;
+}
+.app.planner .bar nav {
+  background: #191413d9;
+  border: 1px solid #ffe2cd3b;
+}
+.app.planner .dashboard {
+  gap: 14px;
+}
+.app.planner .dashboard .tile-default > section {
+  padding: 16px;
+}
+.app.planner .dashboard .tile-default > .horizon {
+  padding: 6px;
+}
+.app.planner .shell .dashboard .tile-default > .hero {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  min-height: 0;
+  overflow: visible;
+}
+.planner[data-finish='glass'] .dashboard .hero:before,
+.planner[data-finish='glass'] .dashboard .hero:after,
+.dashboard .hero > .progress,
+.dashboard .hero > .row,
+.dashboard .hero .scene-slot,
+.tile .orbit-input {
+  display: none;
+}
+.app.planner .dashboard .hero .date-controls {
+  margin: 0;
+  gap: 4px;
+}
+.app.planner .dashboard .hero .greeting {
+  margin: 0;
+  max-width: 100%;
+  width: 100%;
+}
+.app.planner .dashboard .hero .greeting h3 {
+  font-size: clamp(32px, 3.7vw, 56px);
+  line-height: 1.08;
+  letter-spacing: -0.064em;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.dashboard .hero .greeting p {
+  margin: 4px 0;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.orbit-input {
+  order: 2;
+  width: min(100%, 495px);
+}
+.orbit-input .quick {
+  display: flex;
+  align-items: center;
+  border-radius: 30px;
+  min-height: 49px;
+  margin: 0;
+  background: #16080570;
+  border: 1px solid #ffdab959;
+  padding: 5px 7px 5px 18px;
+}
+.orbit-input .quick input {
+  font-size: 16px;
+  min-width: 0;
+  flex: 1;
+}
+.orbit-input .quick button {
+  border-radius: 28px;
+  background: #fff6ef;
+  color: #231510;
+  min-width: 68px;
+  height: 36px;
+  font-weight: 600;
+}
+.app.planner .dashboard .heading {
+  gap: 7px;
+  margin: 0 0 6px;
+}
+.app.planner .dashboard .heading > span {
+  background: none;
+  border: none;
+  box-shadow: none;
+  width: 17px;
+  height: 18px;
+  color: #ff995a;
+}
+.app.planner .dashboard :is(.heading h2, .ctitle) {
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  font-size: 18px;
+}
+.app.planner .clarity .ctitle {
+  gap: 7px;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 0 0 6px;
+}
+.ctitle svg {
+  flex: none;
+  color: #ff995a;
+}
+.ctitle small {
+  margin-left: auto;
+}
+.app.planner .dashboard .tile-default > .score-card {
+  padding: 0;
+  min-height: 0;
+  align-self: center;
+  width: 100%;
+}
+.orbit-score {
+  width: 100%;
+  max-width: 455px;
+  display: block;
+  margin: auto;
+  overflow: visible;
+  letter-spacing: -0.035em;
+}
+.planner .dashboard .tile-default > .plan {
+  align-self: center;
+  width: 100%;
+}
+.dashboard .plan .task {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 39px;
+  border-bottom: 1px solid #fff1;
+}
+.dashboard .plan .task > time {
+  order: 3;
+  flex: none;
+  font-weight: 500;
+  font-family: inherit;
+  font-size: 12px;
+  width: auto;
+}
+.dashboard .plan .task > .check {
+  order: -1;
+  flex: none;
+}
+.dashboard .plan .task-label {
+  flex: 1;
+  font-size: 14px;
+  min-width: 0;
+}
+.dashboard .plan .task > i,
+.dashboard .plan h4 {
+  display: none;
+}
+.dashboard .plan .task.current {
+  background: #ff914011;
+  border-radius: 9px;
+}
+.dashboard .plan .task.current time {
+  color: #ffb273;
+}
+.app.planner .dashboard .plan .agenda > div {
+  margin: 0;
+  padding: 0;
+}
+.dashboard .plan .agenda {
+  margin: 0;
+  flex: auto;
+}
+.dashboard .plan .quick {
+  margin: 7px 0 0;
+}
+.app.planner .dashboard .ritual {
+  min-height: 34px;
+  border-bottom: 1px solid #fff1;
+}
+.planner .ritual[aria-pressed='true'] i,
+.planner .check.done,
+.planner .clarity .pill {
+  background: var(--accent);
+  box-shadow:
+    inset 0 1px #fff7,
+    inset 0 8px 12px #fff4,
+    0 4px 14px #ff762634;
+  color: #190c03;
+}
+.app.planner[data-finish='glass'] .shell section.training {
+  background: radial-gradient(ellipse 32% 36% at 23% 36%, #ff651d61, transparent), #1b1515cf;
+}
+.planner .training .figure canvas {
+  height: 232px;
+}
+.planner .training .lifts {
+  font-size: 13px;
+}
+.planner .training .lifts small {
+  display: block;
+  font-size: 12px;
+}
+.planner .training .lifts small:after {
+  content: ' •••';
+  color: #ffae65;
+}
+.planner .deep-work > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 10px;
+  margin: auto 0;
+}
+.deep-work > div > svg {
+  width: 43%;
+  flex: none;
+  max-width: 120px;
+}
+.deep-work .focus-jump {
+  display: block;
+  text-align: left;
+  line-height: 1.3;
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
+.planner .deep-work .pill {
+  padding: 10px;
+}
+.app.planner .dashboard :is(.reading-body, .water-body) {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 9px;
+  margin: auto 0;
+}
+.app.planner .dashboard :is(.reading-body, .water-body) > div:first-of-type {
+  min-width: 0;
+}
+.app.planner .dashboard :is(.reading, .water) .metric {
+  font-size: 32px;
+}
+.app.planner .dashboard :is(.reading, .water) .metric sub {
+  font-size: 13px;
+}
+.app.planner .dashboard :is(.reading, .water) .actions {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.planner .water-body .glass {
+  width: 45%;
+  max-width: 90px;
+  height: 128px;
+  flex: none;
+  filter: drop-shadow(0 6px 9px #43bbff33);
+}
+.planner .reading-body .book {
+  order: -1;
+  flex: none;
+  width: 80px;
+  height: 120px;
+  background: #20241b;
+  box-shadow:
+    inset 1px 1px #fff8,
+    inset 5px 0 #786f56,
+    inset 7px 0 #151611,
+    inset 10px 0 #474836,
+    4px 6px 10px #0009;
+  color: #fff5de;
+  border: 1px solid #ffeac364;
+  border-radius: 4px;
+}
+.planner .reading-body .book svg {
+  color: #ffdc83;
+}
+@media (min-width: 1160px) {
+  .app.planner .shell .dashboard .tile-default > section {
+    order: 10;
+    grid-column: span 4;
+  }
+  .app.planner .shell .dashboard .tile-default > .hero {
+    order: 0;
+    grid-column: 1/-1;
+  }
+  .app.planner .shell .dashboard .tile-default > .plan {
+    order: 1;
+  }
+  .app.planner .shell .dashboard .tile-default > .score-card {
+    order: 2;
+    grid-column: span 5;
+  }
+  .app.planner .shell .dashboard .tile-default > .training {
+    order: 3;
+    grid-column: span 3;
+  }
+  .app.planner .shell .dashboard .tile-default > .routines {
+    order: 4;
+  }
+  .app.planner .shell .dashboard .tile-default > .reading {
+    order: 5;
+    grid-column: span 3;
+  }
+  .app.planner .shell .dashboard .tile-default > .water {
+    order: 6;
+    grid-column: span 2;
+  }
+  .app.planner .shell .dashboard .tile-default > .deep-work {
+    order: 7;
+    grid-column: span 3;
+  }
+  .app.planner .shell .dashboard .tile-default > .horizon {
+    order: 8;
+    grid-column: 1/-1;
+  }
+  .app.planner .shell .dashboard .tile-default > :is(.founder, .streaks, .journal) {
+    grid-column: span 6;
+  }
+  .app.planner .dashboard .water .metric sub {
+    display: block;
+    margin: 5px 0;
+  }
+  .app.planner .dashboard .water-body .glass {
+    width: 41%;
+  }
+}
+@media (max-width: 780px) {
+  .app.planner .dashboard {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .app.planner .dashboard .tile-default > section {
+    grid-column: 1/-1;
+  }
+  .app.planner .dashboard .tile-default > .training {
+    order: -1 !important;
+  }
+  .app.planner .dashboard .tile-default > .routines {
+    order: 0 !important;
+  }
+  .app.planner .dashboard .tile-default > :is(.water, .reading) {
+    order: 1 !important;
+    grid-column: span 1;
+    padding: 12px;
+  }
+  .app.planner .dashboard .tile-default > .reading {
+    grid-column: 1;
+  }
+  .app.planner .dashboard .tile-default > .water {
+    grid-column: 2;
+  }
+  .app.planner .dashboard .tile-default > .deep-work {
+    order: 2 !important;
+  }
+  .app.planner .dashboard .tile-default > .horizon {
+    order: 3 !important;
+  }
+  .app.planner
+    .dashboard
+    .tile-default
+    > section:not(
+      .hero,
+      .score-card,
+      .plan,
+      .training,
+      .routines,
+      .water,
+      .reading,
+      .deep-work,
+      .horizon
+    ) {
+    order: 4 !important;
+  }
+  .app.planner .dashboard :is(.reading-body, .water-body) {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    margin: 4px 0;
+    flex: 1;
+  }
+  .app.planner .dashboard :is(.book, .water-body .glass) {
+    margin: 0 auto 9px;
+    width: 80px;
+    height: 120px;
+  }
+  .app.planner .dashboard .hero .greeting h3 {
+    font-size: clamp(25px, 7.8vw, 36px);
+  }
+  .planner .landscape {
+    background: radial-gradient(ellipse 110% 95% at 0 0, var(--ember), transparent), #0a0909;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .planner[data-paused='false'] .glass .level {
+    transition: transform 0.35s ease;
+  }
+  .planner[data-paused='false'] :is(.check, .ritual i, .pill) {
+    transition:
+      scale 0.16s ease,
+      box-shadow 0.18s ease;
+  }
+  .planner[data-paused='false'] :is(.check, .ritual, .pill):active {
+    scale: 0.95;
+  }
+}
+
+.app.planner .dashboard > .dashboard-tools {
+  grid-column: 1/-1;
+  order: 9;
+  justify-content: flex-end;
+  margin: 0;
+}
+.planner .dashboard .task:after {
+  display: none;
+}
+.planner .dashboard .task.finished .task-label,
+.planner .dashboard .task.finished .task-label span {
+  text-decoration: none;
+}
+.planner .dashboard .task.current .task-label:after {
+  content: 'NEXT';
+  font-size: 9px;
+  color: #ffb67c;
+  border: 1px solid #ffb67c47;
+  border-radius: 5px;
+  padding: 2px 4px;
+  margin-left: 6px;
+}
+.planner .dashboard .orbit-input .quick input {
+  background: none;
+  box-shadow: none;
+  border: 0;
+  padding: 0;
+}
+.planner .dashboard .orbit-input .quick button {
+  position: static;
+}
+.planner .dashboard .orbit-input .quick:before {
+  content: '+';
+  color: #ffac72;
+  font-size: 22px;
+  margin-right: 7px;
+}
+.planner[data-finish='glass'] .dashboard .tile-default > .hero {
+  backdrop-filter: blur(0);
+}
+.app.planner .dashboard .tile-default > .hero .greeting p {
+  font-size: 13px;
+  line-height: 1.4;
+}
+.app.planner .dashboard .tile-default > .hero .greeting h3 {
+  text-shadow: none;
+}
+.app.planner .dashboard .tile-default > .plan .agenda {
+  max-height: 225px;
+}
+.app.planner .dashboard .tile-default > .plan .task {
+  min-height: 37px;
+}
+.app.planner .dashboard .tile-default > .plan .task .task-label {
+  padding: 4px 0;
+}
+.app.planner .dashboard .tile-default > .plan .task .task-label span {
+  display: inline;
+  margin-left: 5px;
+}
+.app.planner .dashboard .tile-default > .routines {
+  max-height: 232px;
+  overflow: auto;
+}
+.app.planner .dashboard .tile-default > .routines .ritual {
+  min-height: 32px;
+}
+.app.planner .dashboard .tile-default > .score-card .orbit-score {
+  max-height: 310px;
+}
+.app.planner .dashboard .tile-default > .score-card .dial-link {
+  display: block;
+}
+.app.planner .dashboard .tile-default > .training .figure canvas {
+  height: 222px;
+}
+@media (min-width: 1160px) {
+  .app.planner .dashboard .tile-default > .routines .ritual {
+    min-height: 27px;
+  }
+  .app.planner .dashboard .tile-default > .plan {
+    gap: 3px;
+  }
+  .app.planner .dashboard .tile-default > .routines {
+    max-height: 228px;
+  }
+  .app.planner .dashboard .tile-default > .hero .date-controls {
+    min-height: 26px;
+  }
+  .app.planner .dashboard .tile-default > .hero .greeting p {
+    position: absolute;
+    clip-path: inset(50%);
+    height: 1px;
+    width: 1px;
+  }
+  .app.planner .dashboard .tile-default > .hero .orbit-input {
+    margin-top: 10px;
+  }
+  .app.planner .dashboard .tile-default > .hero {
+    padding-bottom: 14px;
+  }
+}
+@media (max-width: 780px) {
+  .app.planner .dashboard > .dashboard-tools {
+    order: 4;
+    justify-content: space-between;
+  }
+  .app.planner .dashboard .tile-default > .routines {
+    max-height: none;
+  }
+  .app.planner .dashboard .tile-default > .routines .ritual {
+    min-height: 42px;
+  }
+  .app.planner .dashboard .tile-default > .plan .agenda {
+    max-height: 310px;
+  }
+  .app.planner .dashboard .tile-default > .plan .task {
+    min-height: 44px;
+  }
+  .app.planner .dashboard .tile-default > .score-card {
+    padding: 14px 0;
+  }
+  .planner .dashboard .task.current .task-label:after {
+    display: none;
+  }
+}
+
+.planner .horizon-track {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  width: 100%;
+}
+.planner .horizon-track button {
+  scroll-snap-align: start;
+  justify-content: center;
+}
+.app.planner .dashboard .reading-body > div:first-child {
+  grid-template-columns: minmax(0, 1fr);
+}
+.app.planner .dashboard .reading-body .actions {
+  min-width: 0;
+  max-width: 100%;
+  justify-content: flex-start;
+}
+.app.planner .dashboard .reading-body input {
+  width: 100%;
+}
+.app.planner .dashboard .water-body .drops {
+  flex-wrap: wrap;
+}
+@media (min-width: 1160px) {
+  .app.planner .dashboard .tile-default > .hero {
+    padding-bottom: 0;
+  }
+  .app.planner .dashboard .tile-default > .hero .orbit-input {
+    margin-top: 5px;
+  }
+  .app.planner .dashboard .tile-default > .training .figure canvas {
+    height: 215px;
+  }
+  .app.planner .dashboard .tile-default > .routines {
+    align-self: stretch;
+  }
+  .app.planner .dashboard .tile-default > .routines .ritual {
+    flex: 1;
+  }
+}

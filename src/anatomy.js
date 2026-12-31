@@ -338,7 +338,7 @@ let boneMode = false,
   boneData,
   gpuRenderer,
   sharedCanvas = null,
-  currentAngle = -0.08
+  currentAngle = -0.29
 function boneModel() {
   let vs = [],
     ix = []
@@ -563,7 +563,7 @@ function setupGL(canvas) {
 void main(){vec3 N=normalize(normal);float f=max(0.,dot(N,normalize(vec3(-.55,-.7,.65))));float b=max(0.,dot(N,normalize(vec3(.8,.2,.26))));float rim=pow(1.-abs(N.z),3.);float shine=pow(max(dot(N,normalize(vec3(-.3,-.4,.88))),0.),28.);
 vec3 col=vec3(.36,.38,.42);if(material>.5)col=vec3(.19,.20,.23);if(material>1.5)col=tint*(.94+.06*sin(local.y*3.+abs(local.x)*.9));if(material>2.5)col=vec3(.92,.88,.8);if(material>3.5)col=vec3(.065);
 vec3 rgb=col*(.28+.68*f+.24*b)+shine*.18+tint*rim*.28;
-if(material<1.5){float strip=pow(max(0.,dot(N,normalize(vec3(.62,-.1,.78)))),14.);rgb=col*(.14+.88*f+.22*b)+shine*.43+strip*.19+rim*vec3(.21,.19,.18);rgb*=.94+.06*sin(local.x*4.+local.y*.4);}
+if(material<1.5){float strip=pow(max(0.,dot(N,normalize(vec3(.62,-.1,.78)))),14.);rgb=col*(.14+.88*f+.22*b)+shine*.43+strip*.19+rim*vec3(.21,.19,.18);rgb*=.98+.02*sin(local.x*3.5+local.y*.36);}
 if(material>1.5&&material<2.5)rgb+=tint*.38;
 gl_FragColor=vec4(rgb,1.);}`,
   )
@@ -598,12 +598,7 @@ gl_FragColor=vec4(rgb,1.);}`,
       gl.vertexAttribPointer(a, size, gl.FLOAT, false, 28, offset)
     }
     gl.uniform1f(rot, angle)
-    gl.uniform3fv(
-      tint,
-      { Fjord: [0.23, 0.9, 0.81], Grove: [0.77, 0.91, 0.48], Tide: [1, 0.5, 0.37] }[
-        document.querySelector('.planner')?.dataset.scene
-      ] || [1, 0.37, 0.095],
-    )
+    gl.uniform3fv(tint, [1, 0.32, 0.06])
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
     gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0)
   }
