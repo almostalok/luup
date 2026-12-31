@@ -1,0 +1,176 @@
+.landing .training-story {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.9fr 1fr;
+  align-items: center;
+  gap: 7%;
+  padding-block: clamp(48px, 8vw, 136px);
+  border-block: 1px solid #ffdeba21;
+}
+.training-story .story-copy p {
+  max-width: 38ch;
+  color: var(--soft);
+  font-size: clamp(16px, 1.35vw, 20px);
+  margin: 22px 0 26px;
+}
+.landing .lift-options {
+  display: grid;
+  max-width: 420px;
+  border-top: 1px solid var(--border);
+}
+.landing .lift-options button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 2px;
+  font-size: clamp(18px, 1.7vw, 26px);
+  letter-spacing: -0.037em;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.lift-options svg {
+  width: 20px;
+  opacity: 0.45;
+}
+.landing .lift-options button[aria-pressed='true'] {
+  color: #ff9668;
+}
+.lift-options button[aria-pressed='true'] svg {
+  opacity: 1;
+}
+.landing .training-stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  padding: 26px 0 12px;
+  border-radius: 36px;
+  background:
+    radial-gradient(ellipse at 50% 42%, #6a2a14, transparent 62%),
+    linear-gradient(135deg, #251b19, #110f0e 70%);
+  border: 1px solid #ffcfaf40;
+  box-shadow:
+    inset 1px 1px #ffffff1c,
+    0 30px 60px #0005;
+  overflow: hidden;
+}
+.training-stage:before,
+.training-stage:after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+.training-stage:before {
+  inset: 0;
+  background: url('./grain.png');
+  opacity: 0.046;
+}
+.training-stage:after {
+  width: 75%;
+  aspect-ratio: 1;
+  border-radius: 100%;
+  border: 1px solid #ffb27940;
+  outline: 1px dashed #ffa76747;
+  outline-offset: 16px;
+  box-shadow: inset 0 0 32px #ffa15d0a;
+}
+.training-stage .figure {
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  grid-template-rows: clamp(360px, 38vw, 540px) 44px;
+  gap: 16px;
+}
+.training-stage canvas {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  touch-action: pan-y;
+  cursor: grab;
+  filter: drop-shadow(0 10px 12px #0007);
+}
+.training-stage canvas:active {
+  cursor: grabbing;
+}
+.training-stage .modebar {
+  display: flex;
+  align-items: center;
+  grid-row: 2;
+  padding: 4px;
+  border-radius: 32px;
+  background: #0b0a09ab;
+  box-shadow: inset 0 0 0 1px #fff2;
+}
+.landing .training-stage button {
+  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: 25px;
+  line-height: 20px;
+}
+.landing .training-stage button[aria-pressed='true'] {
+  background: linear-gradient(170deg, #473830, #251e1a);
+  box-shadow: inset 0 1px #ffffff40;
+}
+.landing .training-stage button:hover {
+  color: #ffb389;
+}
+.landing .intro .orbit-task {
+  box-shadow:
+    inset 0 1px #ffe5ca52,
+    inset 0 -2px #0004,
+    0 12px 28px #0008;
+  background: linear-gradient(150deg, #412c20ef, #171313f0 75%);
+}
+.landing .preview .case {
+  box-shadow:
+    inset 0 1px 2px #fff8,
+    inset 0 -2px 4px #14060095,
+    0 32px 64px #0007,
+    0 4px 10px #0009;
+}
+@media (max-width: 800px) {
+  .landing .training-story {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    text-align: center;
+  }
+  .training-story .story-copy p {
+    margin: 16px auto 21px;
+  }
+  .landing .lift-options {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    border: none;
+    margin: auto;
+  }
+  .landing .lift-options button {
+    font-size: clamp(12px, 3.5vw, 16px);
+    padding: 10px 9px;
+    border: 1px solid #fff3;
+    border-radius: 24px;
+  }
+  .landing .lift-options button[aria-pressed='true'] {
+    background: #ff752520;
+    border-color: #ff965d82;
+  }
+  .landing .lift-options svg {
+    display: none;
+  }
+  .training-stage .figure {
+    grid-template-rows: clamp(280px, 44svh, 420px) 44px;
+  }
+  .landing .training-stage {
+    max-width: 480px;
+    width: 100%;
+    margin: auto;
+    border-radius: 24px;
+  }
+  .landing .training-stage button {
+    padding: 8px 12px;
+  }
+}

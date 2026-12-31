@@ -108,6 +108,11 @@ void main(){
    float fine=pow(max(0.,cos(a+.7)),12.)*w;
    rgb+=vec3(1.,.45,.12)*fine*(.16+.3*glow);
    rgb+=vec3(1.,.26,.06)*(.4*bell(glass-.19,440.)+.24*bell(glass-.94,580.));
+   // Hairline streaks follow the twists. Fade frequencies above the pixel grid.
+   float phase=a*5.0+v*2.;
+   float polish=(.5+.5*cos(phase))*(1.-smoothstep(.48,2.6,fwidth(phase)));
+   float transmission=bell(r.y+.3+.08*r.x,150.)*glass;
+   rgb+=vec3(.31,.115,.025)*transmission+vec3(.088,.048,.02)*polish;
    float shine=studio(r);
    float spec=.23*studio(refl)+shine*(.56+.45*ray)+.16*pow(max(0.,r.y),7.);
    rgb+=vec3(1.,.87,.76)*spec*(.51+.56*occlusion);
@@ -122,6 +127,9 @@ void main(){
    rgb+=vec3(1.,.87,.74)*(fres*.68+l*.96);
    if(material==2) rgb=rgb*vec3(1.,.43,.18)+vec3(.82,.16,.012)*(.6+.4*n.y)+vec3(.8)*l;
  }
+ // Compress only the bright reflections, retaining detail in the amber highlights.
+ vec3 over=max(rgb-.78,vec3(0.));
+ rgb=min(rgb,vec3(.78))+.235*over/(.235+over);
  color=vec4(rgb,1.);
 }`
 

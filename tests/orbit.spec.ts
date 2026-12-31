@@ -29,3 +29,41 @@ for (const width of [390, 1440]) {
     await expect(page.locator('.project-banner')).toBeVisible()
   })
 }
+
+test('exercise highlights follow selection and the next task gets focus', async ({ page }) => {
+  await page.clock.setFixedTime(new Date(2026, 11, 15, 13, 27))
+  await page.goto('./?app')
+  await page.getByRole('button', { name: 'Explore sample' }).click()
+  await page.locator('.next-link').click()
+  await expect(page.locator('.task.current .task-label')).toBeFocused()
+  const figure = page.locator('.training canvas')
+  await expect(figure).toHaveAttribute('aria-label', /shoulders, chest highlighted/)
+  await page.locator('.lift').nth(1).click()
+  await expect(figure).toHaveAttribute('aria-label', /Muscles · chest highlighted/)
+  await page.locator('.lift').nth(1).click()
+  await expect(figure).toHaveAttribute('aria-label', /shoulders, chest highlighted/)
+})
+test('workout preview supports small screens and the canvas fallback', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 })
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext
+    HTMLCanvasElement.prototype.getContext = function (
+      this: HTMLCanvasElement,
+      type: string,
+      ...args: unknown[]
+    ) {
+      return type.startsWith('webgl') ? null : Reflect.apply(original, this, [type, ...args])
+    } as typeof original
+  })
+  await page.goto('./')
+  await page.locator('#training').scrollIntoViewIfNeeded()
+  await page.locator('#training').getByText('Squats').click()
+  const model = page.locator('#training canvas')
+  await expect(model).toHaveAttribute('data-engine', 'Canvas')
+  await expect(model).toHaveAttribute('aria-label', /thighs, glutes highlighted/)
+  await page.locator('#training').getByText('Skeleton').click()
+  await expect(model).toHaveAttribute('aria-label', /Skeleton/)
+  expect(
+    await page.locator('#training').evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+  ).toBeTruthy()
+})

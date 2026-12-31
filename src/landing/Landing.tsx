@@ -1,3 +1,4 @@
+import { Anatomy } from '../BodyPreview'
 import { FocusStory } from './FocusStory'
 import { appleMobile } from '../ios'
 import {
@@ -18,6 +19,7 @@ import './landing.css'
 import './showcase.css'
 import { Thread, Signal, drawThread } from './Threads'
 import './motion.css'
+import './training.css'
 
 const day = new URL('./founder-1360.webp', import.meta.url).href
 const week = new URL('./week.webp', import.meta.url).href
@@ -122,7 +124,8 @@ const views = [
     label: 'Today',
     Icon: Sun,
     image: day,
-    caption: 'Check off a routine, log a workout or finish a task. The ring shows your daily discipline score.',
+    caption:
+      'Check off a routine, log a workout or finish a task. The ring shows your daily discipline score.',
   },
   {
     label: 'Week',
@@ -613,6 +616,40 @@ function GetLuup() {
     </section>
   )
 }
+
+function TrainingStory() {
+  const lifts = [
+    ['Bench press', 'chest'],
+    ['Lateral raises', 'shoulders'],
+    ['Squats', 'thighs glutes'],
+  ]
+  const [index, pick] = useState(0)
+  return (
+    <section className="wrap training-story" id="training">
+      <div className="story-copy reveal">
+        <div className="kicker">Workout planner</div>
+        <h2>
+          See what you’re <em>training.</em>
+        </h2>
+        <p>
+          Choose an exercise to see the muscles it works. Drag the figure to turn it, or use the arrow
+          keys.
+        </p>
+        <div className="lift-options">
+          {lifts.map(([name], i) => (
+            <button key={name} aria-pressed={index === i} onClick={() => pick(i)}>
+              <span>{name}</span>
+              <ArrowRight />
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="training-stage">
+        <Anatomy groups={lifts[index][1]} />
+      </div>
+    </section>
+  )
+}
 export default function Landing() {
   const [index, choose] = useState(0)
   const [paused, pause] = useState(
@@ -773,6 +810,7 @@ export default function Landing() {
         <Tour paused={paused} />
         <FocusStory paused={paused} />
         <DashboardDemo />
+        <TrainingStory />
         <BoardDemo />
         <Sync paused={paused} />
         <section className="faq wrap" id="faq">
