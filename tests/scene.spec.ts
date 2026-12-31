@@ -58,9 +58,9 @@ test('compact layouts keep planner controls clear of the artwork', async ({ page
   for (const width of [320, 390, 781, 1024, 1400]) {
     await page.setViewportSize({ width, height: 780 })
     await click(page, 'Today')
-    const ring = await page.locator('.hero .ring').boundingBox()
-    const date = await page.locator('.hero .row small').last().boundingBox()
-    expect.soft(ring!.y + ring!.height).toBeLessThanOrEqual(date!.y)
+    const ring = await page.locator('.orbit-score').boundingBox()
+    const capture = await page.locator('.orbit-input').boundingBox()
+    expect.soft(capture!.y + capture!.height).toBeLessThanOrEqual(ring!.y)
     await click(page, 'Notes')
     const add = page.getByRole('button', { name: 'New note' })
     expect.soft(await add.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
@@ -69,6 +69,8 @@ test('compact layouts keep planner controls clear of the artwork', async ({ page
 })
 
 test('automatic idle stops motion until interaction without changing preferences', async ({ page }) => {
+  await expect(page.locator('.scene .art-stage')).toHaveAttribute('data-away', '')
+  await click(page, 'Week')
   const art = page.locator('.scene .art-stage')
   await expect(art).toHaveAttribute('data-sleeping', 'true', { timeout: 12500 })
   await expect(art.locator('.orbit')).toHaveCSS('animation-play-state', 'paused')

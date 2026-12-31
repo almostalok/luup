@@ -149,6 +149,16 @@ test('Windows, iPhone and Android share a versioned planner, reconcile offline c
       if (mode === 'photo') {
         await click(pc, 'Today')
         await click(pc, 'Log workout')
+        await click(pc, 'Increase water')
+        await pc.locator('.ritual').first().click()
+        await expect
+          .poll(async () =>
+            Object.values((await read()).discipline?.ledger ?? {}).some(
+              (day: any) => day.goals.water.amount === 1 && day.goals['s:step-0']?.amount === 1,
+            ),
+          )
+          .toBeTruthy()
+        const score = await pc.locator('.orbit-score').getAttribute('aria-label')
         await expect.poll(async () => !!(await read()).discipline).toBeTruthy()
         await click(pc, 'Projects')
         await click(pc, 'New project')
@@ -166,6 +176,9 @@ test('Windows, iPhone and Android share a versioned planner, reconcile offline c
           await expect(client.locator('.sync-panel h3')).toHaveText('Synced')
           await click(client, 'Today')
           await expect(client.locator('.training .pill')).toHaveText('Logged ✓')
+          await expect(client.locator('.orbit-score')).toHaveAttribute('aria-label', score!)
+          await expect(client.locator('.ritual').first()).toHaveAttribute('aria-pressed', 'true')
+          await expect(client.locator('.water .metric')).toContainText('1/')
           await click(client, 'Projects')
           await expect(client.locator('.project-detail h2')).toHaveText('Test launch', { timeout: 9000 })
           await click(client, 'Notes')

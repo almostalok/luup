@@ -611,3 +611,8 @@
     flex: 1;
   }
 }
+@media (max-width: 380px) {
+  .app.planner .dashboard .reading-body .actions > .actions {
+    flex-basis: 100%;
+  }
+}

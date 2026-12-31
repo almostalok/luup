@@ -1,0 +1,31 @@
+import { test, expect } from '@playwright/test'
+
+for (const width of [390, 1440]) {
+  test('Orbit capture, score and calendar at ' + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('./?app')
+    await page.getByRole('button', { name: 'Start with a blank day' }).click()
+    await page.getByRole('button', { name: 'Start tracking today' }).click()
+    const score = page.locator('.orbit-score')
+    const initial = await score.getAttribute('aria-label')
+    await page.locator('.ritual').first().click()
+    await expect(score).not.toHaveAttribute('aria-label', initial!)
+    const input = page.locator('.orbit-input input')
+    await input.fill('Review launch 2pm')
+    await page.locator('.orbit-input button').click()
+    await expect(input).toHaveValue('')
+    await expect(page.getByRole('checkbox', { name: 'Review launch' })).toBeVisible()
+    await expect(page.locator('.water .level')).toHaveCSS('transition-duration', '0s')
+    const dates = page.locator('.horizon-track button')
+    await expect(dates).toHaveCount(14)
+    expect((await dates.nth(1).boundingBox())!.x).toBeGreaterThan((await dates.first().boundingBox())!.x)
+    await dates.nth(1).click()
+    await expect(page.getByRole('button', { name: 'Back to today' })).toBeVisible()
+    await page.getByRole('button', { name: 'Back to today' }).click()
+    await page.locator('.focus-jump').click()
+    await expect(page.locator('.daily-goal')).toBeFocused()
+    await page.locator('.deep-work .pill').click()
+    await expect(page.locator('.project-banner')).toBeVisible()
+  })
+}

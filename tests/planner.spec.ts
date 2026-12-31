@@ -125,7 +125,7 @@ test('reschedules, searches and undoes without duplicating tasks', async ({ page
   await page.getByLabel('Search everything').fill('Lunch with Sam')
   await page.getByLabel('Search everything').press('Enter')
   await expect(check(page, 'Lunch with Sam')).toBeVisible()
-  await click(page, 'Tuesday · Choose date')
+  await click(page, 'Tuesday, December 15 · Choose date')
   await page.getByLabel('Date', { exact: true }).fill('2026-12-14')
   await click(page, 'Open day')
   await page.getByPlaceholder('Add to plan:', { exact: false }).fill('Old task')
