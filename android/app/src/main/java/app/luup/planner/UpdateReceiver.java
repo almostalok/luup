@@ -16,7 +16,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import org.json.*;
 
 public final class UpdateReceiver extends BroadcastReceiver {
-    private static final String REPO = "almostalok/lup";
+    private static final String REPO = "almostalok/luup";
     private static final AtomicBoolean busy = new AtomicBoolean();
     private static final long HOUR = 3600000L;
 

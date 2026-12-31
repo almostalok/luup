@@ -4,7 +4,7 @@ const crypto = require('node:crypto')
 const { spawn } = require('node:child_process')
 const { pipeline } = require('node:stream/promises')
 const key = '-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA5tRrq3jtD6NBwUFkOlkgPyJWnprH1s9X5ZTWEPcfivc=\n-----END PUBLIC KEY-----'
-const repo = 'almostalok/lup'
+const repo = 'almostalok/luup'
 const maxSize = 250 * 1024 * 1024
 
 function newer(tag, current) {

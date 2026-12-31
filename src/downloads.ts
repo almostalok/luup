@@ -1,5 +1,5 @@
-export const repo = 'https://github.com/almostalok/lup'
-export const version = '0.15.0'
+export const repo = 'https://github.com/almostalok/luup'
+export const version = '0.16.0'
 const base = repo + '/releases/download/v' + version + '/'
 export const windowsInstaller = base + 'Luup-Setup-' + version + '.exe'
 export const androidApk = base + 'Luup-Android-' + version + '.apk'
