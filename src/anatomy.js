@@ -63,7 +63,7 @@ for (let s of [-1, 1]) {
       [60, 11, 11, 10.5, 5],
       [62, 9, 11, 7, 2],
     ],
-    2,
+    'chest',
   )
   add([
     [65, 18, 7, 2, 1],
@@ -77,18 +77,24 @@ for (let s of [-1, 1]) {
     [93, 15, 9, 3, 2],
     [104, 11, 10, 1, 1],
   ])
-  add([
-    [120, 21, 4, 2, 1],
-    [133, 23, 5, 4, 6],
-    [144, 22, 5, 4, 5],
-    [158, 18, 6, 2, 1],
-  ])
-  add([
-    [135, 10, 5, 1, 1],
-    [147, 10, 7, 4, 5],
-    [155, 11, 7, 4, 5],
-    [161, 13, 6, 2, 1],
-  ])
+  add(
+    [
+      [120, 21, 4, 2, 1],
+      [133, 23, 5, 4, 6],
+      [144, 22, 5, 4, 5],
+      [158, 18, 6, 2, 1],
+    ],
+    'thighs',
+  )
+  add(
+    [
+      [135, 10, 5, 1, 1],
+      [147, 10, 7, 4, 5],
+      [155, 11, 7, 4, 5],
+      [161, 13, 6, 2, 1],
+    ],
+    'thighs',
+  )
   add([
     [161, 15, 7, 2, 1],
     [166, 15, 8, 4, 2],
@@ -124,14 +130,15 @@ for (let s of [-1, 1]) {
   ])
   add(
     [
-      [42, 28, 0, 4, 4],
+      [40, 28, 0, 1, 1],
+      [42, 28, 0, 5, 5],
       [44, 30, 0, 8, 9],
       [51, 31, 0, 10, 12],
       [59, 32, 1, 9, 10],
       [67, 33, 1, 6, 6],
       [71, 34, 0, 2, 2],
     ],
-    2,
+    'shoulders',
   )
   add([
     [53, 32, 0, 7, 7],
@@ -152,7 +159,7 @@ for (let s of [-1, 1]) {
       [76, 38, 6, 5, 5],
       [84, 40, 2, 2, 2],
     ],
-    0,
+    'arms',
   )
   add(
     [
@@ -185,7 +192,7 @@ for (let s of [-1, 1]) {
         [y + 8, 6, 12, 5, 2.7],
         [y + 10, 6, 11, 3, 1],
       ],
-      0,
+      'core',
     )
   }
   add(
@@ -195,7 +202,7 @@ for (let s of [-1, 1]) {
       [70, 12, -10, 11, 5],
       [88, 7, -8, 5, 3],
     ],
-    0,
+    'back',
   )
   add(
     [
@@ -204,10 +211,12 @@ for (let s of [-1, 1]) {
       [121, 12, -9, 11, 8],
       [129, 13, -5, 9, 5],
     ],
-    0,
+    'glutes',
   )
   add([
-    [108, 12, 0, 10, 12],
+    [101, 11, 0, 5, 6],
+    [108, 12, 0, 9, 10],
+    [113, 12, 0, 11, 12],
     [122, 13, 0, 12, 14],
     [137, 15, 1, 12, 14],
     [150, 16, 1, 10, 11],
@@ -221,19 +230,25 @@ for (let s of [-1, 1]) {
     [237, 18, 6, 7, 14],
     [240, 18, 7, 7, 14],
   ])
-  add([
-    [115, 15, 6, 3, 3],
-    [129, 17, 9, 8, 7],
-    [139, 17, 10, 8, 6],
-    [151, 16, 9, 6, 4],
-    [160, 15, 6, 2, 3],
-  ])
-  add([
-    [168, 17, -4, 2, 2],
-    [179, 17, -8, 6, 6],
-    [191, 17, -8, 6, 6],
-    [208, 16, -5, 2, 2],
-  ])
+  add(
+    [
+      [115, 15, 6, 3, 3],
+      [129, 17, 9, 8, 7],
+      [139, 17, 10, 8, 6],
+      [151, 16, 9, 6, 4],
+      [160, 15, 6, 2, 3],
+    ],
+    'thighs',
+  )
+  add(
+    [
+      [168, 17, -4, 2, 2],
+      [179, 17, -8, 6, 6],
+      [191, 17, -8, 6, 6],
+      [208, 16, -5, 2, 2],
+    ],
+    'calves',
+  )
   add([
     [170, 16, 4, 2, 2],
     [184, 17, 4, 4, 4],
@@ -244,6 +259,18 @@ for (let s of [-1, 1]) {
 const verts = [...new Set(muscleMesh.flat())],
   ids3 = new Map(verts.map((v, i) => [v, i])),
   tri = muscleMesh.map((t) => t.map((v) => ids3.get(v)))
+
+const surfaces = verts.map((v) => v[6])
+let groups = null
+function selectMuscles(selected) {
+  if (groups === selected) return
+  groups = selected
+  const active = new Set(selected.split(' '))
+  for (let i = 0; i < verts.length; i++) {
+    const surface = surfaces[i]
+    verts[i][6] = typeof surface === 'number' ? surface : active.has(surface) ? 2 : 0
+  }
+}
 function renderAnatomy(el, theta, verts, tri) {
   const W = el.width,
     H = el.height,
@@ -561,11 +588,24 @@ function setupGL(canvas) {
     gl.FRAGMENT_SHADER,
     `precision mediump float;varying vec3 normal,local;varying float material;uniform vec3 tint;
 void main(){vec3 N=normalize(normal);float f=max(0.,dot(N,normalize(vec3(-.55,-.7,.65))));float b=max(0.,dot(N,normalize(vec3(.8,.2,.26))));float rim=pow(1.-abs(N.z),3.);float shine=pow(max(dot(N,normalize(vec3(-.3,-.4,.88))),0.),28.);
-vec3 col=vec3(.36,.38,.42);if(material>.5)col=vec3(.19,.20,.23);if(material>1.5)col=tint*(.94+.06*sin(local.y*3.+abs(local.x)*.9));if(material>2.5)col=vec3(.92,.88,.8);if(material>3.5)col=vec3(.065);
-vec3 rgb=col*(.28+.68*f+.24*b)+shine*.18+tint*rim*.28;
-if(material<1.5){float strip=pow(max(0.,dot(N,normalize(vec3(.62,-.1,.78)))),14.);rgb=col*(.14+.88*f+.22*b)+shine*.43+strip*.19+rim*vec3(.21,.19,.18);rgb*=.98+.02*sin(local.x*3.5+local.y*.36);}
-if(material>1.5&&material<2.5)rgb+=tint*.38;
-gl_FragColor=vec4(rgb,1.);}`,
+
+  // Cool softbox, warm reflected light and narrow edge lights on brushed metal.
+  vec3 R = reflect(vec3(0.,0.,-1.),N);
+  float strip = exp(-55.*pow(abs(R.x-.56+.14*R.y),2.));
+  float panel = exp(-24.*pow(abs(R.y+.48+.23*R.x),2.));
+  float fibers = sin(3.7*local.y+abs(local.x)*1.34+sin(local.z*.6));
+  float occlusion = .67+.33*smoothstep(-7.,9.,local.z);
+  vec3 rgb = vec3(.33,.35,.39)*(.22+.94*f+.16*b);
+  rgb += vec3(.65,.74,.9)*(.21*strip+.24*panel+.42*shine+.33*rim);
+  rgb += tint*(.16*b+.31*rim)*smoothstep(-.5,.8,N.x);
+  rgb *= occlusion*(.98+.02*fibers);
+  if(material>.5) rgb *= .51;
+  if(material>1.5){
+    rgb = tint*(.5+.68*f+.16*b+.04*fibers)+vec3(1.,.65,.27)*(.38*shine+.28*rim+.12*panel);
+  }
+  if(material>2.5) rgb=vec3(.94,.88,.79)*(.26+.66*f+.16*b)+.18*shine+rim*tint*.31;
+  if(material>3.5) rgb=vec3(.055);
+  gl_FragColor=vec4(rgb,1.);}`,
   )
   gl.linkProgram(program)
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program))
@@ -577,9 +617,15 @@ gl_FragColor=vec4(rgb,1.);}`,
     cache = []
   return function (angle, bones) {
     let m = cache[+bones]
+
+    if (m && !bones && m.groups !== groups) {
+      gl.bindBuffer(gl.ARRAY_BUFFER, m.v)
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, new Float32Array(verts.flat()))
+      m.groups = groups
+    }
     if (!m) {
       let data = bones ? (boneData ??= boneModel()) : { vs: verts, ix: tri }
-      m = { v: gl.createBuffer(), i: gl.createBuffer(), count: data.ix.length * 3 }
+      m = { groups, v: gl.createBuffer(), i: gl.createBuffer(), count: data.ix.length * 3 }
       gl.bindBuffer(gl.ARRAY_BUFFER, m.v)
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data.vs.flat()), gl.STATIC_DRAW)
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.i)
@@ -603,7 +649,14 @@ gl_FragColor=vec4(rgb,1.);}`,
     gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0)
   }
 }
-export function mount(host) {
+export function mount(host, selected) {
+  if (selected !== groups) {
+    boneMode = false
+    const rear = selected === 'back' || selected === 'glutes' || selected === 'calves'
+    if (rear) currentAngle = Math.PI - 0.24
+    else if (Math.cos(currentAngle) < 0) currentAngle = -0.29
+  }
+  selectMuscles(selected)
   const el = document.createElement('canvas')
   el.tabIndex = 0
   host.replaceChildren(el)
@@ -648,13 +701,13 @@ export function mount(host) {
     bar.children[1].setAttribute('aria-pressed', boneMode)
     m.setAttribute(
       'aria-label',
-      (boneMode ? 'Skeleton' : 'Muscles') + ' · drag or use arrow keys to rotate',
+      (boneMode
+        ? 'Skeleton'
+        : 'Muscles' + (groups ? ' · ' + groups.split(' ').join(', ') + ' highlighted' : '')) +
+        ' · drag or use arrow keys to rotate',
     )
     let hint = host.querySelector('.modelhint')
-    if (hint)
-      hint.textContent = boneMode
-        ? 'Illustrative skeleton · drag to rotate'
-        : 'Chest and shoulders highlighted · drag to rotate'
+    if (hint) hint.textContent = boneMode ? 'Illustrative skeleton · drag to rotate' : 'Drag to rotate'
   }
   for (let j = 0; j < 3; j++)
     bar.children[j].onclick = () => {

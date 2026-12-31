@@ -1,6 +1,7 @@
+import { Anatomy } from './BodyPreview'
 import { Orbit } from './Orbit'
 import { SquareCheck, Activity, Clock3 } from './icons'
-import { useEffect, useRef, useState, useMemo } from 'react'
+import { useState, useMemo } from 'react'
 import { uid, label, shift, clock, isDate, type Context } from './model'
 import {
   running,
@@ -132,38 +133,32 @@ export function Routines(ctx: Context) {
     </section>
   )
 }
-function Anatomy() {
-  const host = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const el = host.current!
-    let active = true
-    const obs = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          obs.disconnect()
-          void import('./anatomy.js')
-            .then((m) => {
-              if (active) m.mount(el)
-            })
-            .catch(() => {
-              if (active) el.textContent = 'Model unavailable offline'
-            })
-        }
-      },
-      { rootMargin: '160px' },
-    )
-    obs.observe(el)
-    return () => {
-      active = false
-      obs.disconnect()
-    }
-  }, [])
-  return <div className="figure" ref={host} />
+
+const exerciseGroups: [RegExp, string][] = [
+  [/\b(bench press|chest press|push[ -]?ups?|chest fly|pec deck)\b/i, 'chest'],
+  [/\b(overhead press|shoulder press|lateral raises?|front raises?|military press)\b/i, 'shoulders'],
+  [/\b(bicep[s]? curls?|hammer curls?|preacher curls?)\b/i, 'arms'],
+  [/\b(squats?|lunges?|leg press|step[ -]?ups?)\b/i, 'thighs glutes'],
+  [/\b(leg extensions?)\b/i, 'thighs'],
+  [/\b(calf raises?)\b/i, 'calves'],
+  [/\b(crunch(es)?|planks?|sit[ -]?ups?)\b/i, 'core'],
+  [/\b(pull[ -]?ups?|lat pull[ -]?downs?|barbell rows?|cable rows?)\b/i, 'back'],
+  [/\b(hip thrusts?|glute bridges?)\b/i, 'glutes'],
+]
+function targets(title: string) {
+  return exerciseGroups.find(([pattern]) => pattern.test(title))?.[1] ?? ''
 }
 export function Training(ctx: Context) {
   const { d, s, save, log } = useRecord(ctx),
     w = d.workout
+
   const [draft, edit] = useState<typeof w | null>(null)
+  const [picked, select] = useState('')
+  const chosen = w.exercises.find((x) => x.id === picked && targets(x.title))
+  const groups = (chosen ? [chosen] : w.exercises)
+    .map((x) => targets(x.title))
+    .filter(Boolean)
+    .join(' ')
   const current = ctx.date === ctx.today
   return (
     <section className="clarity training">
@@ -172,15 +167,32 @@ export function Training(ctx: Context) {
         {w.title} ↗ <small>{clock(w.time)}</small>
       </button>
       <div className="anatomy">
-        {ctx.glass ? <Anatomy /> : <div>Strength training</div>}
+        {ctx.glass ? (
+          <Anatomy groups={[...new Set(groups.split(' '))].join(' ')} />
+        ) : (
+          <div>Strength training</div>
+        )}
         <div className="lifts">
           {w.exercises.map((x) => (
-            <div key={x.id}>
+            <button
+              key={x.id}
+              className="lift"
+              disabled={!ctx.glass || !targets(x.title)}
+              aria-pressed={chosen?.id === x.id}
+              title={
+                ctx.glass && targets(x.title)
+                  ? chosen?.id === x.id
+                    ? 'Show all exercises'
+                    : 'Highlight ' + targets(x.title)
+                  : undefined
+              }
+              onClick={() => select(chosen?.id === x.id ? '' : x.id)}
+            >
               {x.title}
               <small>
                 {x.sets} sets × {x.reps} reps
               </small>
-            </div>
+            </button>
           ))}
           {current ? (
             <button

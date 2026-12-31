@@ -1,1 +1,1 @@
-export function mount(host: HTMLElement): void
+export function mount(host: HTMLElement, selected: string): void
