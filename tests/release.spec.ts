@@ -21,7 +21,9 @@ test('bundles graphics locally and keeps animated backgrounds off working contro
     await page.getByRole('button', { name: view, exact: true }).click()
     await page.mouse.move(0, 0)
     await page.evaluate(() => document.fonts.ready)
-    expect(await page.evaluate(() => document.fonts.check('15px Archivo'))).toBe(true)
+    expect(
+      await page.evaluate(() => document.fonts.check('15px "IBM Plex Sans Variable"', 'Today')),
+    ).toBe(true)
     expect(
       await page
         .locator('main *:not(section, .scene-slot, .scene-slot *)')
@@ -43,7 +45,7 @@ test('bundles graphics locally and keeps animated backgrounds off working contro
 test('Liquid glass defaults on and can be switched without changing planner data', async ({ page }) => {
   await page.goto('./?app')
   await page.getByRole('button', { name: 'Explore sample', exact: true }).click()
-  const panel = page.locator('.hero')
+  const panel = page.locator('.plan')
   await expect(panel).toBeVisible()
   const finish = () => panel.evaluate((el) => getComputedStyle(el).backdropFilter)
   expect(await finish()).toContain('blur')

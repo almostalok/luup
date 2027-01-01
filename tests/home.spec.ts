@@ -1,0 +1,27 @@
+import { test, expect } from '@playwright/test'
+for (const width of [390, 1440]) {
+  test('Home capture, habit history, calendar and progress at ' + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 })
+    await page.clock.setFixedTime(new Date(2026, 11, 15, 13, 27))
+    await page.goto('./?app')
+    await page.getByRole('button', { name: 'Explore sample' }).click()
+    await page.locator('.mind').waitFor()
+    if (width === 390) await page.locator('.mind').click()
+    else await page.keyboard.press('/')
+    await page.getByLabel('Capture thoughts').fill('Review launch\nCall Jo')
+    await page.getByRole('button', { name: 'Add to today', exact: true }).click()
+    await page.reload()
+    for (const name of ['Review launch', 'Call Jo'])
+      await expect(page.getByRole('checkbox', { name, exact: true })).toBeVisible()
+    if (width === 390) await page.locator('.history-toggle').click()
+    await expect(page.locator('.habit-days')).toBeVisible()
+    await page.locator('.dial-link').click()
+    await expect(page.getByRole('dialog', { name: 'Discipline' })).toBeVisible()
+    await page.getByRole('button', { name: 'Close', exact: true }).click()
+    await page.locator('[title="Plan 2026-12-16"]').click()
+    await expect(page.locator('.plan')).toHaveCount(1)
+    await page.locator('[title="Plan 2026-12-15"]').click()
+    await expect(page.locator('.plan')).toHaveCount(1)
+    await expect(page.getByRole('checkbox', { name: 'Call Jo' })).toBeVisible()
+  })
+}

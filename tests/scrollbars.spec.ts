@@ -12,6 +12,10 @@ test('hides scrollbar chrome but preserves keyboard, wheel and nested scrolling'
   }
   await page.getByRole('button', { name: 'Explore sample' }).click()
   await expect(page.locator('.agenda')).toHaveCSS('scrollbar-width', 'none')
+  await page.evaluate(async () => {
+    await document.fonts.ready
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+  })
   await page.mouse.move(120, 310)
   await page.mouse.wheel(0, 480)
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0)

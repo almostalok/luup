@@ -59,8 +59,15 @@ test('compact layouts keep planner controls clear of the artwork', async ({ page
     await page.setViewportSize({ width, height: 780 })
     await click(page, 'Today')
     const ring = await page.locator('.orbit-score').boundingBox()
-    const capture = await page.locator('.orbit-input').boundingBox()
-    expect.soft(capture!.y + capture!.height).toBeLessThanOrEqual(ring!.y)
+    const capture = (await page.locator('.mind').boundingBox())!
+    expect
+      .soft(
+        capture.y + capture.height <= ring!.y ||
+          ring!.y + ring!.height <= capture.y ||
+          capture.x + capture.width <= ring!.x ||
+          ring!.x + ring!.width <= capture.x,
+      )
+      .toBe(true)
     await click(page, 'Notes')
     const add = page.getByRole('button', { name: 'New note' })
     expect.soft(await add.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)

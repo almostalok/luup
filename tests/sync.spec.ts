@@ -148,6 +148,12 @@ test('Windows, iPhone and Android share a versioned planner, reconcile offline c
       await click(pc, 'Close')
       if (mode === 'photo') {
         await click(pc, 'Today')
+        await pc.locator('.mind').click()
+        await pc.getByLabel('Capture thoughts').fill('Cross-device thought')
+        await click(pc, 'Save to quick list')
+        await expect
+          .poll(async () => (await read()).list.some((t: any) => t.title === 'Cross-device thought'))
+          .toBe(true)
         await click(pc, 'Log workout')
         await click(pc, 'Increase water')
         await pc.locator('.ritual').first().click()
@@ -175,6 +181,9 @@ test('Windows, iPhone and Android share a versioned planner, reconcile offline c
           await click(client, 'Sync now')
           await expect(client.locator('.sync-panel h3')).toHaveText('Synced')
           await click(client, 'Today')
+          await expect(
+            client.locator('.list').getByRole('checkbox', { name: 'Cross-device thought' }),
+          ).toBeAttached()
           await expect(client.locator('.training .pill')).toHaveText('Logged ✓')
           await expect(client.locator('.orbit-score')).toHaveAttribute('aria-label', score!)
           await expect(client.locator('.ritual').first()).toHaveAttribute('aria-pressed', 'true')

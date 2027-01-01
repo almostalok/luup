@@ -46,6 +46,7 @@ test('saves edited tasks, habits, priorities and tracker changes on reload', asy
   await click(page, 'Save')
   await check(page, 'Sketch').click()
   await page.reload()
+  await page.locator('.plan-footer button').first().click()
   for (const name of ['Code review', 'Call the bank', 'Sketch'])
     await expect(check(page, name)).toBeChecked()
   for (const [panel, value] of Object.entries({
