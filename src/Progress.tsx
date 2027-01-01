@@ -176,31 +176,39 @@ const exerciseGroups: [RegExp, string][] = [
 function targets(title: string) {
   return exerciseGroups.find(([pattern]) => pattern.test(title))?.[1] ?? ''
 }
-export function Training(ctx: Context) {
+export function Training(ctx: Context & { standalone?: boolean }) {
   const { d, s, save, log } = useRecord(ctx),
     w = d.workout
 
   const [draft, edit] = useState<typeof w | null>(null)
   const [picked, select] = useState('')
+  const [expanded, expand] = useState(false)
   const chosen = w.exercises.find((x) => x.id === picked && targets(x.title))
   const groups = (chosen ? [chosen] : w.exercises)
     .map((x) => targets(x.title))
     .filter(Boolean)
     .join(' ')
+  const muscles = [...new Set(groups.split(' ').filter(Boolean))]
   const current = ctx.date === ctx.today
   return (
-    <section className="clarity training">
+    <section className="clarity training" data-expanded={expanded}>
       <button className="ctitle" title="Edit workout" onClick={() => edit(w)}>
         <Activity size={17} />
         {w.title} ↗ <small>{clock(w.time)}</small>
       </button>
       <div className="anatomy">
-        {ctx.glass ? (
-          <Anatomy groups={[...new Set(groups.split(' '))].join(' ')} />
-        ) : (
-          <div>Strength training</div>
-        )}
+        {ctx.glass ? <Anatomy groups={muscles.join(' ')} /> : <div>Strength training</div>}
         <div className="lifts">
+          {!ctx.standalone && !ctx.p.workspace.order.length && (
+            <div className="routine-summary">
+              <b>Workout</b>
+              <button onClick={() => edit(w)}>{w.title}</button>
+              <small>{muscles.join(' · ') || w.exercises.length + ' exercises'}</small>
+              <button className="start-lifts" aria-expanded={expanded} onClick={() => expand(!expanded)}>
+                {expanded ? 'Back' : !current ? 'View' : s.workout ? 'Logged ✓' : 'Start'}
+              </button>
+            </div>
+          )}
           {w.exercises.map((x) => (
             <button
               key={x.id}

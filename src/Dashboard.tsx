@@ -1,3 +1,4 @@
+import { FocusClock } from './Founder'
 import { ActiveProjects, feedback } from './Home'
 import { DeepWork } from './Progress'
 import { DayInsights } from './DayInsights'
@@ -276,14 +277,24 @@ export function Dashboard({ ctx, widgets }: { ctx: Context; widgets: Record<stri
         <div className="dashboard home" onClickCapture={feedback}>
           {widgets.hero}
           {widgets.plan}
-          {widgets.discipline}
           {widgets.training}
           {widgets.habits}
           {widgets.horizon}
-          <div className="home-shelf">
-            {widgets.water}
-            {widgets.reading}
-          </div>
+          {widgets.water}
+          <button
+            className="session-dial"
+            title="Open focus controls"
+            onClick={() => {
+              const target = document.querySelector<HTMLElement>('.founder .daily-goal')
+              target?.focus({ preventScroll: true })
+              target?.scrollIntoView({ block: 'center' })
+            }}
+          >
+            <span>
+              <FocusClock p={ctx.p} />
+              {ctx.p.focus?.active && !ctx.p.focus.active.started ? 'Paused' : 'Focus'}
+            </span>
+          </button>
           <div className="home-more">
             <div className="group-head">
               <h2>Work &amp; focus</h2>
@@ -301,6 +312,8 @@ export function Dashboard({ ctx, widgets }: { ctx: Context; widgets: Record<stri
               {widgets.move}
               {widgets.streaks}
             </div>
+            {widgets.discipline}
+            {widgets.reading}
             {widgets.routine}
             {widgets.journal}
           </div>

@@ -1,5 +1,5 @@
 import { Sky } from './Orbit'
-import { Progress } from './Progress'
+import { Progress, Training } from './Progress'
 import { zoneDay } from './discipline'
 import { Activity } from './icons'
 import { Projects } from './Projects'
@@ -24,6 +24,7 @@ const tabs = [
   { name: 'Projects', Icon: Folder },
   { name: 'Notes', Icon: FileText },
   { name: 'Progress', Icon: Activity },
+  { name: 'Workout', Icon: Activity },
   { name: 'Me', Icon: User },
 ]
 import { Onboarding } from './Onboarding'
@@ -314,12 +315,18 @@ export default function App() {
     <div
       className="app planner"
       data-view={view}
+      data-accent={p.accent}
       data-scene={scene}
       data-paused={motion.paused}
       data-finish={finish}
       style={{ '--accent': p.accent, '--hue': glassHue(p.accent) } as React.CSSProperties}
     >
-      {finish === 'glass' && <Sky />}
+      {finish === 'glass' &&
+        (view === 'Today' && !p.workspace.order.length ? (
+          <div className="landscape ember" aria-hidden />
+        ) : (
+          <Sky />
+        ))}
       <div className="shell">
         <header className="bar">
           <div className="brand-group">
@@ -345,6 +352,7 @@ export default function App() {
             {tabs.map(({ name, Icon }) => (
               <button
                 key={name}
+                data-tab={name}
                 className={view === name ? 'active' : ''}
                 aria-current={view === name ? 'page' : undefined}
                 onClick={() => (name === 'Today' ? openDay(today) : navigate(name))}
@@ -353,6 +361,9 @@ export default function App() {
                 {name === 'Year' ? year : name}
               </button>
             ))}
+            <button className="more-tabs" onClick={() => show('navigation')} aria-haspopup="dialog">
+              More
+            </button>
           </nav>
           <div className="tools">
             {finish === 'glass' && <MotionButton className="round planner-motion" motion={motion} />}
@@ -387,8 +398,18 @@ export default function App() {
           </p>
         )}
         <main>
-          <PlannerScene enabled={finish === 'glass'} view={view} paused={motion.paused}>
+          <PlannerScene
+            enabled={finish === 'glass' && view !== 'Workout'}
+            view={view}
+            paused={motion.paused}
+          >
             <h1 className="sr-only">Luup {view} planner</h1>
+            {view === 'Workout' && (
+              <div className="workout-view">
+                <h2>Workout</h2>
+                <Training {...ctx} standalone />
+              </div>
+            )}
             {view === 'Progress' && <Progress {...ctx} />}
             {view === 'Today' && <Daily {...ctx} />}
             {view === 'Week' && <Week {...ctx} />}
@@ -430,6 +451,20 @@ export default function App() {
           )}
         </footer>
       </div>
+      {dialog === 'navigation' && (
+        <Modal title="More" close={() => show('')}>
+          <div className="more-list">
+            {tabs
+              .filter((t) => ['Year', 'Progress', 'Workout', 'Me'].includes(t.name))
+              .map(({ name, Icon }) => (
+                <button key={name} onClick={() => navigate(name)}>
+                  <Icon />
+                  {name === 'Year' ? year : name}
+                </button>
+              ))}
+          </div>
+        </Modal>
+      )}
       {dialog === 'setup' && personalExists && (
         <Modal title="Return to your planner" close={() => show('')}>
           <p>

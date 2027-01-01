@@ -1,12 +1,17 @@
+import { useDictation } from './useDictation'
 import { useRef, useState, type MouseEvent } from 'react'
 import { dateKey, isDate, item, label, localDate, schedule, shift, type Context } from './model'
 import { Modal } from './ui'
-import { ChevronLeft, ChevronRight, ArrowRight } from './icons'
+import { Mic, ChevronLeft, ChevronRight, ArrowRight } from './icons'
 import { quick } from './Founder'
 
-export function Mind({ p, date, today, commit, day }: Context) {
+export function Mind({ p, date, today, commit, day, notify }: Context) {
   const [open, set] = useState(false)
   const [draft, write] = useState('')
+  const { record, listening } = useDictation((text) => {
+    write((prev) => [prev, text].filter(Boolean).join('\n'))
+    set(true)
+  }, notify)
   const lines = draft
     .split('\n')
     .map((s) => s.trim())
@@ -29,11 +34,21 @@ export function Mind({ p, date, today, commit, day }: Context) {
   }
   return (
     <>
-      <button className="mind" aria-keyshortcuts="/" onClick={() => set(true)}>
-        <i />
-        Clear your mind<kbd>/</kbd>
-        <ArrowRight size={17} />
-      </button>
+      <div className="thought-bar">
+        <button className="mind" aria-keyshortcuts="/" onClick={() => set(true)}>
+          Clear your mind…
+        </button>
+        <button
+          aria-label={listening ? 'Stop voice capture' : 'Voice capture'}
+          aria-pressed={listening}
+          onClick={record}
+        >
+          <Mic size={19} />
+        </button>
+        <button className="thought-add" onClick={() => set(true)}>
+          Add
+        </button>
+      </div>
       {open && (
         <Modal title="Clear your mind" close={() => set(false)}>
           <p>One thought per line. Choose where to put them.</p>
@@ -65,12 +80,12 @@ export function Mind({ p, date, today, commit, day }: Context) {
 }
 
 export function Calendar({ p, date, today, openDay }: Context) {
-  const [full, expand] = useState(() => matchMedia('(min-width:781px)').matches)
+  const [full, expand] = useState(false)
   const [cursor, select] = useState(date)
   const touch = useRef<{ x: number; y: number } | null>(null)
   const first = full ? cursor.slice(0, 8) + '01' : cursor
   const start = shift(first, -((localDate(first).getDay() + 6) % 7))
-  const dates = Array.from({ length: full ? 42 : 7 }, (_, i) => shift(start, i)).filter(
+  const dates = Array.from({ length: full ? 42 : 14 }, (_, i) => shift(start, i)).filter(
     (d, i) => i < 28 || shift(start, Math.floor(i / 7) * 7).slice(0, 7) === cursor.slice(0, 7),
   )
   function offset(delta: number) {
@@ -86,6 +101,7 @@ export function Calendar({ p, date, today, openDay }: Context) {
   return (
     <section
       className="horizon month"
+      data-full={full}
       onTouchStart={(e) => {
         const t = e.touches[0]
         touch.current = { x: t.clientX, y: t.clientY }
@@ -135,11 +151,6 @@ export function Calendar({ p, date, today, openDay }: Context) {
             <button
               key={d}
               aria-current={date === d ? 'date' : undefined}
-              aria-label={
-                Number(d.slice(-2)) +
-                ' · Plan ' +
-                label(d, { month: 'long', day: 'numeric', year: 'numeric' })
-              }
               title={'Plan ' + d}
               data-event={!!p.days[d]?.tasks.length}
               data-muted={full && d.slice(0, 7) !== cursor.slice(0, 7)}
@@ -148,7 +159,12 @@ export function Calendar({ p, date, today, openDay }: Context) {
                 openDay(d)
               }}
             >
+              {!full && <small>{label(d, { weekday: 'short' })}</small>}
               {Number(d.slice(-2))}
+              <span className="sr-only">
+                {' · Plan ' + label(d, { month: 'long', day: 'numeric', year: 'numeric' })}
+              </span>
+              {!full && <i aria-hidden>{'•'.repeat(Math.min(3, p.days[d]?.tasks.length || 0))}</i>}
             </button>
           ) : (
             <span key={d} />

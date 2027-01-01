@@ -1165,7 +1165,7 @@
     white-space: normal;
     min-height: 38px;
   }
-  .app.planner .shell .dashboard.home:has(.score-card :is(.pill, .decision)) {
+  .app.planner .shell .dashboard.home:has(> .score-card :is(.pill, .decision)) {
     grid-template-areas: 'hero hero' 'extra extra' 'plan month' 'habits training' 'shelf shelf' 'more more';
   }
   .app.planner .home .score-card > button:not(.dial-link, .pill) {
@@ -1177,7 +1177,7 @@
   }
 }
 @media (max-width: 780px) {
-  .app.planner .shell .dashboard.home:has(.score-card :is(.pill, .decision)) {
+  .app.planner .shell .dashboard.home:has(> .score-card :is(.pill, .decision)) {
     grid-template-areas: 'hero' 'extra' 'month' 'plan' 'habits' 'training' 'shelf' 'more';
   }
   .app.planner .home .score-card .dial-link {

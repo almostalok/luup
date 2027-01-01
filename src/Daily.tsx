@@ -1,8 +1,9 @@
+import { useDictation } from './useDictation'
 import { Mind, Calendar } from './Home'
 import { ScoreCard, Routines, Training, Horizon } from './Progress'
 import { Founder, Priorities, Backlog, quick } from './Founder'
 import { SceneSlot } from './PlannerScene'
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { Dashboard } from './Dashboard'
 import { Water, Sleep, Move, Habits, Reading, Streaks, Journal } from './Trackers'
 import {
@@ -168,52 +169,13 @@ function DateCard(ctx: Context) {
     </section>
   )
 }
-type Speech = {
-  start: () => void
-  stop: () => void
-  onend: () => void
-  onerror: () => void
-  onresult: (e: { results: { transcript: string }[][] }) => void
-}
 function Capture({ p, day, date, commit, change, notify }: Context) {
-  const mic = useRef<Speech | null>(null),
-    [listening, setListening] = useState(false)
-  useEffect(
-    () => () => {
-      if (mic.current) {
-        mic.current.onresult = () => {}
-        mic.current.stop()
-      }
-    },
-    [],
+  const { record, listening } = useDictation(
+    (text) => change({ thoughts: [day.thoughts, text].filter(Boolean).join('\n') }),
+    notify,
   )
-  const draft = useRef(day.thoughts)
-  draft.current = day.thoughts
   const input = useRef<HTMLTextAreaElement>(null)
   const [help, showHelp] = useState(false)
-  function record() {
-    if (listening) {
-      mic.current?.stop()
-      return
-    }
-    const w = window as Window & {
-      SpeechRecognition?: new () => Speech
-      webkitSpeechRecognition?: new () => Speech
-    }
-    const Recognition = w.SpeechRecognition ?? w.webkitSpeechRecognition
-    if (!Recognition) {
-      notify('Voice input is unavailable in this browser. Type a thought instead.')
-      return
-    }
-    const speech = new Recognition()
-    mic.current = speech
-    speech.onresult = (e) =>
-      change({ thoughts: [draft.current, e.results[0][0].transcript].filter(Boolean).join('\n') })
-    speech.onerror = () => notify('Voice input failed. Check microphone permission or type a thought.')
-    speech.onend = () => setListening(false)
-    speech.start()
-    setListening(true)
-  }
   function sort() {
     if (!day.thoughts.trim()) {
       input.current?.focus()

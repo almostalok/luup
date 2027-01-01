@@ -116,7 +116,14 @@ function device() {
   }
 }
 const elapsed = (s: Session) => s.elapsed + (s.started ? Math.max(0, Date.now() - s.started) : 0)
-function Timer({ s, minutes }: { s: Session; minutes?: number }) {
+export function FocusClock({ p }: { p: Planner }) {
+  const session = p.focus?.active
+  if (!session) return <strong>25:00</strong>
+  const task = records(p).find((t) => t.id === session.id)
+  return <Timer countdown s={session} minutes={task?.minutes} />
+}
+
+function Timer({ s, minutes, countdown }: { s: Session; minutes?: number; countdown?: boolean }) {
   const [, tick] = useState(0)
   useEffect(() => {
     let timer = 0
@@ -135,6 +142,15 @@ function Timer({ s, minutes }: { s: Session; minutes?: number }) {
     }
   }, [s.started])
   const sec = Math.floor(elapsed(s) / 1000)
+  if (countdown) {
+    const left = (minutes || 25) * 60 - sec
+    return (
+      <strong>
+        {left < 0 ? '+' : ''}
+        {pad(Math.floor(Math.abs(left) / 60))}:{pad(Math.abs(left) % 60)}
+      </strong>
+    )
+  }
   return (
     <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
       {minutes && (

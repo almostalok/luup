@@ -1,0 +1,917 @@
+/* Shared Today surface. Custom dashboard geometry stays independent. */
+.app.planner .landscape.ember {
+  background: #090402 url('./environments/ember.webp') center top/100% 100% no-repeat;
+}
+.app.planner .shell .dashboard.home {
+  --space: clamp(9px, 0.8vw, 16px);
+  --row: clamp(208px, 15vw, 280px);
+  gap: var(--space);
+  grid-template-columns: minmax(0, 1.48fr) minmax(0, 1.26fr) minmax(0, 1.03fr) minmax(0, 1.1fr) minmax(
+      0,
+      0.84fr
+    );
+  grid-template-areas: 'hero hero hero hero hero' 'plan training water habits focus' 'month month month month month' 'more more more more more';
+  grid-template-rows: auto var(--row) auto auto;
+}
+.app.planner .shell .dashboard.home > .hero {
+  justify-content: start;
+  gap: 10px;
+  padding: 0 1.4vw;
+  min-height: max(260px, calc(100svh - var(--row) - 204px));
+}
+.app.planner .home .hero :is(.day-object, .greeting p, .sun-mark) {
+  display: none;
+}
+.app.planner .dashboard.home .hero .greeting {
+  width: 100%;
+}
+.app.planner .dashboard.home .hero .greeting h3 {
+  font-size: clamp(32px, 4.3vw, 82px);
+  font-weight: 430;
+  letter-spacing: -0.055em;
+  overflow-wrap: anywhere;
+}
+.app.planner .dashboard.home .hero .date-controls {
+  font-size: clamp(16px, 1.5vw, 28px);
+}
+.app.planner .dashboard.home .hero .next-link {
+  order: 4;
+  font-size: 14px;
+  max-width: 100%;
+  opacity: 0.88;
+}
+.app.planner .dashboard.home .hero .next-link strong {
+  font-size: inherit;
+}
+.thought-bar {
+  display: flex;
+  align-items: center;
+  padding: 5px 9px;
+  gap: 4px;
+  border-radius: 42px;
+  width: min(680px, 56%);
+  margin-top: 12px;
+  background: #272325cc;
+  min-height: 52px;
+}
+.app.planner .home .thought-bar .mind {
+  position: static;
+  transform: none;
+  width: auto;
+  height: 44px;
+  flex: 1;
+  min-width: 0;
+  box-shadow: none;
+  background: none;
+  border: 0;
+  justify-content: start;
+  font-size: clamp(16px, 1.45vw, 24px);
+}
+.thought-bar > button {
+  min-width: 40px;
+  min-height: 40px;
+}
+.thought-bar .thought-add {
+  color: #1a1210;
+  background: #fff9f6;
+  font-weight: 550;
+  border-radius: 30px;
+  padding: 0 22px;
+}
+.app.planner[data-finish='glass'] .shell .dashboard.home > :is(section:not(.hero), .session-dial),
+.app.planner[data-finish='glass'] .home .thought-bar {
+  background:
+    radial-gradient(ellipse at 16% -40%, #ffcfb445, transparent 70%),
+    linear-gradient(155deg, #ffffff22, transparent 52%, #ffffff0e), #373537a8;
+  backdrop-filter: blur(22px) saturate(118%);
+  border: 1px solid #ffe9d98c;
+  border-top-color: #ffecdade;
+  box-shadow:
+    inset 0 1px 2px #fff6,
+    inset 0 -1px 4px #ffe2cf40,
+    inset 0 0 22px #ffc8a524,
+    0 0 14px #ff732524;
+}
+.app.planner[data-finish='glass'] .home .thought-bar {
+  box-shadow:
+    inset 0 2px 4px #ffeadbb0,
+    inset 0 0 20px #ffd6b844,
+    0 -2px 16px #ff741388;
+}
+.app.planner .shell .dashboard.home > :is(section:not(.hero), .session-dial) {
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(12px, 1.2vw, 25px);
+  border-radius: clamp(17px, 1.55vw, 30px);
+}
+.home-more {
+  margin: 28px 0;
+}
+.home > .water {
+  grid-area: water;
+}
+.home > .session-dial {
+  grid-area: focus;
+  display: grid;
+  place-items: center;
+  background: #211e20;
+}
+.home .session-dial span {
+  display: grid;
+  place-content: center;
+  gap: 3px;
+  aspect-ratio: 1;
+  width: 100%;
+  max-width: 192px;
+  border-radius: 50%;
+  border: 5px solid #ff903c;
+  border-top-color: #ffcb85;
+  box-shadow:
+    0 0 12px #ff7305aa,
+    inset 0 0 16px #ff70268c;
+  font-size: clamp(14px, 1.2vw, 24px);
+}
+.home .session-dial strong {
+  font-weight: 500;
+  font-size: clamp(19px, 2.05vw, 44px);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.045em;
+}
+.app.planner .dashboard.home > :is(.plan, .habits) {
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+.app.planner .dashboard.home > :is(.plan, .habits) .heading {
+  margin: 0 0 4px;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.app.planner .dashboard.home > .plan .agenda {
+  min-height: 94px;
+}
+.app.planner .dashboard.home .plan .task,
+.app.planner .dashboard.home .habits .checkrow {
+  min-height: clamp(34px, 2.5vw, 48px);
+  border: none;
+  gap: 9px;
+}
+.app.planner .dashboard.home .plan .task .task-label,
+.app.planner .dashboard.home .habits .habit-name {
+  font-size: clamp(14px, 1.1vw, 19px);
+  line-height: 1.24;
+}
+.app.planner .dashboard.home .plan .task time,
+.app.planner .dashboard.home > .habits .meta {
+  font-size: clamp(12px, 1vw, 16px);
+}
+.home .plan-footer {
+  margin-top: 0;
+}
+.home .plan-footer button:last-child,
+.home .habit-strip {
+  display: none;
+}
+.home .show-entry,
+.home .history-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  background: #fff1;
+  border-radius: 50%;
+}
+.home .history-toggle {
+  font-size: 0;
+}
+.home .history-toggle:before {
+  content: '↶';
+  font-size: 17px;
+}
+.home .plan[data-adding='false'] .orbit-input,
+.home .habits[data-history='false'] :is(.dots, .habit-days) {
+  display: none;
+}
+.home .plan[data-adding='true'] .orbit-input {
+  display: block;
+}
+.home .habits[data-history='false'] .checkrow {
+  grid-template-columns: auto 1fr;
+}
+.app.planner .home .habits[data-history='true'] .checkrow {
+  display: grid;
+  grid-template-columns: auto 1fr;
+}
+.home .habits[data-history='true'] .dots {
+  display: flex;
+  grid-column: 2;
+  justify-content: space-around;
+  width: 100%;
+}
+.home .habits[data-history='true'] .habit-days {
+  display: flex;
+  justify-content: space-between;
+}
+.home .habit-days small:first-child {
+  display: none;
+}
+.app.planner .shell .dashboard.home > .training,
+.app.planner .shell .dashboard.home > .water {
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.home .training .ctitle,
+.home .training[data-expanded='false'] .lifts > :not(.routine-summary),
+.home .training[data-expanded='true'] .routine-summary > :not(.start-lifts) {
+  display: none;
+}
+.home .training .anatomy {
+  display: grid;
+  grid-template-columns: 42% minmax(0, 1fr);
+  gap: 4px;
+  height: 100%;
+  min-height: 0;
+}
+.home .training .anatomy .figure {
+  width: 100%;
+  height: 118%;
+  align-self: end;
+  min-height: 0;
+}
+.app.planner .home .training .figure canvas {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+}
+.home .training .lifts {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  max-height: 100%;
+  overflow: auto;
+}
+.home .training[data-expanded='true'] .lifts {
+  justify-content: start;
+}
+.routine-summary {
+  display: grid;
+  gap: 8px;
+  text-align: left;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.routine-summary b,
+.home > .water .heading h2 {
+  font-size: clamp(16px, 1.35vw, 24px);
+}
+.routine-summary button:not(.start-lifts) {
+  text-align: left;
+  font-size: clamp(19px, 1.75vw, 34px);
+  font-weight: 500;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+.routine-summary small {
+  text-transform: capitalize;
+}
+.routine-summary .start-lifts {
+  justify-self: start;
+  border-radius: 30px;
+  padding: 9px 18px;
+  background: #ff942b;
+  color: #261400;
+  box-shadow:
+    inset 0 1px #ffebbb,
+    0 4px 14px #ff782531;
+  font-weight: 600;
+}
+.home > .water .heading {
+  margin: 0 0 8px 50%;
+}
+.app.planner .home > .water .water-body {
+  display: block;
+  padding: 0;
+  margin: 0 0 0 50%;
+}
+.app.planner .home > .water .glass {
+  position: absolute;
+  left: 2%;
+  width: 45%;
+  height: 108%;
+  bottom: 4%;
+}
+.home > .water .drops {
+  display: none;
+}
+.home > .water .metric,
+.home > .water .metric sub {
+  font-size: clamp(23px, 2vw, 38px);
+  font-weight: 500;
+  vertical-align: baseline;
+}
+.home > .water .metric:after {
+  content: 'glasses';
+  display: block;
+  font-size: 15px;
+  letter-spacing: 0;
+  margin: 4px 0 16px;
+}
+.home > .water .actions {
+  gap: 5px;
+  flex-wrap: nowrap;
+}
+.home > .water .round {
+  background: #fff2;
+  color: white;
+  box-shadow: inset 0 1px #fff6;
+  min-width: 0;
+  flex-shrink: 1;
+}
+.app.planner .shell .dashboard.home > .month[data-full='false'] {
+  display: flex;
+  align-items: center;
+  padding: 7px 10px;
+  min-height: 0;
+  gap: 4px;
+}
+.home .month[data-full='false'] .month-head {
+  display: contents;
+}
+.home .month[data-full='false'] .month-head button:last-child {
+  order: 3;
+}
+.home .month[data-full='false'] :is(.reset-day, .month-foot),
+.month[data-full='false'] .horizon-track > small,
+.month[data-full='false'] .horizon-track button:after {
+  display: none;
+}
+.home .month[data-full='false'] .month-head button:first-child {
+  font-size: 0;
+  gap: 0;
+  min-width: 24px;
+}
+.app.planner .home .month[data-full='false'] .horizon-track {
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  flex: 1;
+  margin: 0;
+}
+.app.planner .home .month[data-full='false'] .horizon-track button {
+  width: 100%;
+  height: 76px;
+  border-radius: 16px;
+  font-size: 20px;
+  padding: 5px 0;
+}
+.app.planner .home .month[data-full='false'] .horizon-track button[aria-current] {
+  background: #fe802e45;
+  color: white;
+  box-shadow:
+    inset 0 1px #ffe0c6,
+    0 0 16px #ff671337;
+}
+.home .month[data-full='false'] i {
+  height: 12px;
+  font: 18px/10px sans-serif;
+  letter-spacing: 3px;
+}
+.home .month[data-full='false'] [aria-current] i {
+  color: #ff943c;
+}
+@media (min-width: 1100px) {
+  .app.planner:has(.dashboard.home) .shell {
+    margin: 0 1.5vw 0 8vw;
+    max-width: none;
+    width: auto;
+    padding: 0;
+  }
+  .app.planner:has(.home) .bar {
+    height: 0;
+    padding: 0;
+    min-height: 0;
+    margin: 0;
+    position: relative;
+  }
+  .app.planner:has(.home) .bar nav {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 6.8vw;
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    gap: 5px;
+    padding: 18px 8px;
+    border-radius: 0;
+    background: #18151596;
+    overflow: auto;
+    transform: none;
+    justify-content: start;
+  }
+  .app.planner:has(.home) .bar nav button:not(.more-tabs) {
+    height: clamp(58px, 8vh, 84px);
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    width: 100%;
+    border-radius: 15px;
+  }
+  .app.planner:has(.home) .bar nav:before {
+    display: none;
+  }
+  .app.planner:has(.home) .bar nav button.active {
+    background: #ff782c45;
+    box-shadow:
+      inset 0 1px 3px #ffa554,
+      0 0 14px #ff7b2038;
+    color: white;
+  }
+  .app.planner:has(.home) .brand-group {
+    position: absolute;
+    right: 0;
+    top: 74px;
+  }
+  .app.planner:has(.home) .bar .tools {
+    position: absolute;
+    right: 0;
+    top: 24px;
+  }
+  .app.planner:has(.home) .tools time {
+    order: 5;
+    font-size: clamp(22px, 2vw, 36px);
+    font-weight: 500;
+  }
+  .app.planner .shell .dashboard.home > .hero {
+    padding-top: 3vh;
+    min-height: max(290px, calc(100svh - var(--row) - 156px));
+  }
+}
+@media (max-width: 1099px) {
+  .app.planner .shell .dashboard.home {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: 'hero hero' 'plan habits' 'training water' 'focus month' 'more more';
+    grid-template-rows: auto auto 215px auto auto;
+  }
+  .app.planner .home .month[data-full='false'] .horizon-track {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+  .app.planner .home .month[data-full='false'] .horizon-track button:nth-of-type(n + 8) {
+    display: none;
+  }
+  .app.planner .shell .dashboard.home > .hero {
+    min-height: clamp(208px, 30svh, 320px);
+  }
+  .app.planner .home .hero .thought-bar {
+    width: min(560px, 100%);
+    margin: 5px 0;
+  }
+  .app.planner .landscape.ember {
+    background-position: left top;
+    background-size: auto 66svh;
+  }
+}
+@media (max-width: 720px) {
+  .app.planner .shell .dashboard.home {
+    grid-template-areas: 'hero hero' 'plan plan' 'training water' 'habits focus' 'month month' 'more more';
+    grid-template-rows: auto auto 156px auto auto auto;
+  }
+  .app.planner .shell .dashboard.home > :is(section:not(.hero), .session-dial) {
+    padding: 10px;
+    border-radius: 16px;
+  }
+  .app.planner .home .hero .thought-bar {
+    height: 44px;
+    min-height: 44px;
+    padding: 3px 5px;
+  }
+  .app.planner .home .thought-bar .mind {
+    padding: 0 7px;
+    font-size: 16px;
+    height: 40px;
+  }
+  .thought-bar .thought-add {
+    padding: 0 14px;
+    min-height: 34px;
+  }
+  .home .session-dial strong {
+    font-size: 25px;
+  }
+  .home .session-dial span {
+    width: 92%;
+    max-width: 155px;
+  }
+  .app.planner .home .habits .heading h2 {
+    font-size: 16px;
+  }
+  .home .habits .meta {
+    gap: 2px;
+  }
+  .home .training .anatomy {
+    grid-template-columns: 39% minmax(0, 1fr);
+  }
+  .home .routine-summary {
+    gap: 4px;
+  }
+  .home .routine-summary small {
+    font-size: 11px;
+  }
+  .home .routine-summary .start-lifts {
+    padding: 8px 12px;
+  }
+  .home > .water .round {
+    width: 32px;
+    height: 32px;
+  }
+  .home > .water .metric:after {
+    margin-bottom: 9px;
+    font-size: 13px;
+  }
+  .app.planner .home .month[data-full='false'] .month-head button {
+    min-width: 18px;
+    width: 18px;
+  }
+  .app.planner .home .month[data-full='false'] .horizon-track button {
+    height: 55px;
+    font-size: 16px;
+  }
+  .app.planner .home .month[data-full='false'] .horizon-track button small {
+    font-size: 11px;
+  }
+  .home .month[data-full='false'] i {
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .planner[data-paused='false'] .home :is(.start-lifts, .session-dial span, .thought-add) {
+    transition: transform 0.18s ease;
+  }
+  .planner[data-paused='false']
+    .home
+    :is(.start-lifts:active, .session-dial:active span, .thought-add:active) {
+    transform: scale(0.96);
+  }
+}
+
+.app.planner .home .thought-bar {
+  order: 2;
+}
+.app.planner .dashboard.home .hero .thought-bar .mind {
+  order: 0;
+  margin: 0;
+}
+.app.planner .shell .dashboard.home > .month[data-full='false'] {
+  flex-direction: row;
+}
+.app.planner .dashboard.home .month[data-full='false'] .month-head button:first-child {
+  font-size: 0;
+}
+.app.planner .dashboard.home .training .anatomy {
+  margin: 0;
+  grid-template-rows: minmax(0, 1fr);
+}
+.home .training[data-expanded='false'] .anatomy {
+  padding-bottom: 0;
+}
+.home .training[data-expanded='false'] :is(.modebar, .figure:after) {
+  display: none;
+}
+.home .training .lifts {
+  border-radius: 0;
+}
+.app.planner .home .training .routine-summary small:after {
+  content: none;
+}
+.app.planner .dashboard.home > .water .heading {
+  margin: 0 0 6px 49%;
+  align-self: stretch;
+}
+.app.planner .dashboard.home > .water .water-body {
+  margin: 0 0 0 49%;
+  flex: none;
+  min-height: 0;
+}
+.app.planner .dashboard.home > .water .water-body > div {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+.app.planner .dashboard.home > .water .metric {
+  display: block;
+  white-space: nowrap;
+}
+.app.planner .dashboard.home > .water .metric sub {
+  font-size: 0.8em;
+  display: inline;
+  position: static;
+}
+.app.planner .dashboard.home > .water .actions {
+  display: flex;
+  gap: 4px;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  width: 100%;
+}
+.app.planner .dashboard.home > .water .actions button {
+  width: min(46%, 40px);
+  height: auto;
+  aspect-ratio: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  background: #fff2;
+  color: white;
+  box-shadow: inset 0 1px #fff6;
+}
+.app.planner .dashboard.home .session-dial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+.app.planner .dashboard.home .session-dial span {
+  flex: none;
+}
+.app.planner .shell .dashboard.home:has(.training[data-expanded='true']) {
+  --row: 340px;
+}
+@media (min-width: 1100px) {
+  .app.planner:has(.dashboard.home) {
+    padding-inline: 0;
+  }
+  .app.planner:has(.dashboard.home) .bar nav {
+    padding-top: 72px;
+  }
+  .app.planner:has(.dashboard.home) .bar .brand {
+    left: calc(3.4vw - 30px);
+    top: 14px;
+  }
+  .windows .app.planner:has(.home) .bar .tools {
+    top: max(56px, env(titlebar-area-height, 56px));
+  }
+  .windows .app.planner:has(.home) .bar .brand-group {
+    top: 106px;
+  }
+  .windows .app.planner:has(.home) .bar:before {
+    inset: 0 0 auto;
+    height: env(titlebar-area-height, 52px);
+  }
+}
+@media (max-width: 1099px) {
+  .app.planner .shell .dashboard.home:has(.training[data-expanded='true']) {
+    grid-template-rows: auto auto 350px auto auto;
+  }
+}
+@media (max-width: 720px) {
+  .app.planner .shell .dashboard.home:has(.training[data-expanded='true']) {
+    grid-template-areas: 'hero hero' 'plan plan' 'training training' 'water focus' 'habits habits' 'month month' 'more more';
+    grid-template-rows: auto auto 340px 155px auto auto auto;
+  }
+  .app.planner .dashboard.home .hero .greeting h3 {
+    font-size: clamp(22px, 7.5vw, 37px);
+  }
+  .app.planner .home .training .routine-summary small {
+    font-size: 11px;
+  }
+  .app.planner .home .training .routine-summary {
+    gap: 5px;
+  }
+  .app.planner .home .training .routine-summary b {
+    font-size: 14px;
+  }
+  .app.planner .dashboard.home > .water .metric {
+    font-size: 23px;
+  }
+  .app.planner .dashboard.home > .water .heading h2 {
+    font-size: 16px;
+  }
+  .app.planner .shell .dashboard.home > .hero {
+    min-height: clamp(172px, 23svh, 260px);
+  }
+  .app.planner .home .month[data-full='false'] .horizon-track button {
+    min-width: 0;
+  }
+}
+
+.app.planner .home-more .score-card .dial-link {
+  position: static;
+  width: min(100%, 250px);
+  margin: auto;
+}
+.app.planner .dashboard.home > .water .water-body > div {
+  max-width: none;
+}
+.app.planner .dashboard.home > .water .water-body .glass {
+  height: 109%;
+  max-width: none;
+  width: 50%;
+  left: 0;
+  bottom: 2%;
+}
+.app.planner .dashboard.home > .water .metric sub {
+  font-size: 0.9em;
+}
+.app.planner .dashboard.home > .water .metric {
+  font-size: clamp(21px, 2vw, 36px);
+}
+.app.planner .dashboard.home .plan .task .task-label span {
+  display: inline;
+  margin-left: 4px;
+}
+.app.planner .home .training[data-expanded='false'] .figure:after {
+  display: none;
+}
+.app.planner .home .training[data-expanded='false'] .lifts {
+  justify-content: safe center;
+}
+.app.planner .home .month[data-full='true'] .horizon-track {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.app.planner .home .month[data-full='true'] .horizon-track button {
+  width: 100%;
+  border-radius: 12px;
+}
+.app.planner .home .month[data-full='true'] .month-head button:first-child {
+  font-size: 15px;
+}
+.home .month[data-full='true'] {
+  max-width: 640px;
+  width: 100%;
+  justify-self: center;
+}
+@media (max-width: 720px) {
+  .app.planner .dashboard.home .plan .agenda {
+    max-height: none;
+    overflow: visible;
+  }
+  .app.planner .dashboard.home > .habits .heading {
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+  .app.planner .dashboard.home > .habits .meta {
+    font-size: 0;
+  }
+  .app.planner .dashboard.home > .habits .habit-name {
+    font-size: 13px;
+  }
+  .app.planner .dashboard.home > .habits .checkrow {
+    gap: 5px;
+  }
+  .app.planner .dashboard.home .month[data-full='false'] .month-head button:first-child {
+    width: 20px;
+    padding: 0;
+  }
+  .app.planner .dashboard.home .month[data-full='false'] .month-head button {
+    min-width: 20px;
+    padding: 0;
+  }
+  .app.planner .dashboard.home > .water .water-body .glass {
+    height: 100%;
+  }
+}
+@media (max-width: 365px) {
+  .app.planner .dashboard.home .session-dial strong {
+    font-size: 20px;
+  }
+  .app.planner .dashboard.home .training .routine-summary button {
+    font-size: 15px;
+  }
+  .app.planner .dashboard.home .training .routine-summary .start-lifts {
+    padding: 7px 9px;
+  }
+  .app.planner .dashboard.home > .habits .heading {
+    flex-wrap: wrap;
+  }
+}
+
+.app.planner .bar nav button[data-tab='Workout'] {
+  --symbol: url('@phosphor-icons/core/regular/barbell.svg?no-inline');
+}
+.app.planner .bar nav button[data-tab='Me'] {
+  --symbol: url('@phosphor-icons/core/regular/gear.svg?no-inline');
+}
+.app.planner .bar nav button.more-tabs {
+  display: none;
+}
+.more-list {
+  display: grid;
+  gap: 6px;
+}
+.more-list button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 14px;
+  background: #fff1;
+}
+.workout-view {
+  max-width: 680px;
+  margin: auto;
+}
+.workout-view h2 {
+  margin-block: 20px;
+}
+.workout-view .figure canvas {
+  height: clamp(280px, 55svh, 540px);
+}
+.app.planner:not([data-accent='#ff743f']) .dashboard.home > .water .actions .primary {
+  background: var(--accent);
+  color: #201410;
+}
+
+.app.planner[data-finish='glass'] .shell .dashboard.home > button.session-dial,
+.app.planner[data-finish='glass'] .home .thought-bar {
+  background-color: #564d49af;
+  background-image: none;
+}
+@media (max-width: 780px) {
+  .app.planner
+    .bar
+    nav
+    button:is([data-tab='Year'], [data-tab='Progress'], [data-tab='Workout'], [data-tab='Me']) {
+    display: none;
+  }
+  .app.planner .bar nav button.more-tabs {
+    display: flex;
+    --symbol: url('@phosphor-icons/core/regular/dots-three.svg?no-inline');
+  }
+  .app.planner
+    .bar
+    nav:has(
+      [data-tab='Year'].active,
+      [data-tab='Progress'].active,
+      [data-tab='Workout'].active,
+      [data-tab='Me'].active
+    )
+    .more-tabs {
+    background: #ffffff19;
+    color: var(--accent);
+  }
+  .app.planner .bar nav button {
+    font-size: 12px;
+  }
+}
+@media (max-height: 740px) and (min-width: 781px) {
+  .app.planner:has(.home) .bar nav button {
+    height: 53px;
+    min-height: 50px;
+    font-size: 12px;
+    gap: 3px;
+  }
+}
+
+.app.planner .bar:has(+ main .home) {
+  z-index: 10;
+}
+.app.planner .bar .tools,
+.app.planner .bar .brand-group {
+  pointer-events: auto;
+}
+.app.planner .dashboard.home .training[data-expanded='true'] .lifts > * {
+  flex-shrink: 0;
+}
+.app.planner .dashboard.home .training[data-expanded='true'] .lifts {
+  overscroll-behavior: contain;
+}
+.app.planner .home .plan .task-label,
+.app.planner .home .habits .habit-name {
+  min-height: 34px;
+}
+.app.planner .home .plan .task-label span {
+  font-size: 12px;
+}
+@media (min-width: 1100px) {
+  .app.planner:has(.home) .bar {
+    z-index: 10;
+  }
+
+  .app.planner .home .plan-footer {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 1099px) {
+  .app.planner .dashboard.home > :is(.plan, .habits) {
+    overflow: visible;
+  }
+  .app.planner .dashboard.home .plan .agenda {
+    overflow: visible;
+    max-height: none;
+  }
+}
+.thought-bar button[aria-pressed='true'] {
+  color: #ffac78;
+  background: #19110d80;
+  border-radius: 50%;
+}
+.app.planner .home .training[data-expanded='false'] .routine-summary {
+  min-height: 0;
+}
+.app.planner .home .training[data-expanded='false'] .lifts {
+  overscroll-behavior: auto;
+}
