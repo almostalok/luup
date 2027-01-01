@@ -37,7 +37,8 @@ export function Art({
     let prevX = NaN,
       prevY = NaN
     function activity(event?: Event) {
-      if (document.hidden || stage?.hasAttribute('data-away')) return
+      // A reattached canvas may still carry its previous intersection state.
+      if (document.hidden || (event && stage?.hasAttribute('data-away'))) return
       if (event instanceof PointerEvent && event.type === 'pointermove') {
         if (event.clientX === prevX && event.clientY === prevY) return
         prevX = event.clientX
@@ -53,7 +54,7 @@ export function Art({
           timer = 0
           sleep(true)
         },
-        landing ? 4600 : 9000,
+        landing ? 4600 : 6500,
       )
     }
     const events = ['pointerdown', 'pointermove', 'keydown', 'visibilitychange']
