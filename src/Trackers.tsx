@@ -139,12 +139,16 @@ export function Move({ p, day, change }: Context) {
 }
 export function Habits({ p, update, date, day, change, commit }: Context) {
   const [editing, edit] = useState<Habit | null>(null)
+  const [history, toggle] = useState(false)
   const habits = p.habits.filter((h) => due(h, date))
   const done = habits.filter((h) => day.checked.includes(h.id)).length
   return (
-    <section className="habits">
+    <section className="habits" data-history={history}>
       <Heading icon={SquareCheck} title="Habits">
-        {done}/{habits.length} today
+        {done} of {habits.length}
+        <button className="history-toggle" aria-expanded={history} onClick={() => toggle(!history)}>
+          {history ? 'Hide' : 'History'}
+        </button>
         <button
           className="add-habit"
           aria-label="Add habit"
@@ -154,6 +158,21 @@ export function Habits({ p, update, date, day, change, commit }: Context) {
         </button>
       </Heading>
       <div>
+        {!!habits.length && (
+          <>
+            <div className="habit-strip" aria-hidden="true">
+              {habits.map((h) => (
+                <i key={h.id} className={day.checked.includes(h.id) ? 'lit' : ''} />
+              ))}
+            </div>
+            <div className="habit-days">
+              <small>Last 7 days</small>
+              {weekDates(date).map((d) => (
+                <small key={d}>{label(d, { weekday: 'narrow' })}</small>
+              ))}
+            </div>
+          </>
+        )}
         {habits.map((h) => {
           const checked = day.checked.includes(h.id)
           return (

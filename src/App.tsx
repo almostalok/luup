@@ -140,6 +140,12 @@ export default function App() {
       )
         return
       if (e.key === '/') {
+        const mind = document.querySelector<HTMLButtonElement>('.mind')
+        if (mind) {
+          e.preventDefault()
+          mind.click()
+          return
+        }
         e.preventDefault()
         search('')
         show('search')
@@ -168,6 +174,10 @@ export default function App() {
   useWidget(p, error, update, () => openDay(today))
   const day = p.days[date] ?? emptyDay()
   const ctx: Context = {
+    openProject(id) {
+      pickProject(id)
+      navigate('Projects')
+    },
     navigate,
     glass: finish === 'glass',
     transfer: cloud.transfer,
@@ -352,8 +362,8 @@ export default function App() {
             <button
               className="round"
               aria-label="Search planner"
-              aria-keyshortcuts="/"
-              title="Search (/)"
+              aria-keyshortcuts={view === 'Today' ? undefined : '/'}
+              title={view === 'Today' ? 'Search' : 'Search (/)'}
               onClick={() => {
                 search('')
                 show('search')

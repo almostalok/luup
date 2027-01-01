@@ -1,3 +1,4 @@
+import { ActiveProjects, feedback } from './Home'
 import { DeepWork } from './Progress'
 import { DayInsights } from './DayInsights'
 import { useState, useRef, type ReactNode, type PointerEvent } from 'react'
@@ -271,82 +272,111 @@ export function Dashboard({ ctx, widgets }: { ctx: Context; widgets: Record<stri
   return (
     <>
       {layout && tools}
-      <div className={layout ? 'tile-grid' : 'dashboard'}>
-        {!layout && tools}
-        {order.map((id, i) => {
-          const tile = space.cards.find((c) => c.id === id)
-          const content = tile ? (
-            <Custom
-              tile={tile}
-              patch={(patch) =>
-                save({ cards: space.cards.map((c) => (c.id === id ? { ...c, ...patch } : c)) })
-              }
-            />
-          ) : id === 'founder' && !layout ? (
-            <>
-              <DeepWork {...ctx} />
-              {widgets[id]}
-            </>
-          ) : (
-            widgets[id]
-          )
+      {!layout ? (
+        <div className="dashboard home" onClickCapture={feedback}>
+          {widgets.hero}
+          {widgets.plan}
+          {widgets.discipline}
+          {widgets.training}
+          {widgets.habits}
+          {widgets.horizon}
+          <div className="home-shelf">
+            {widgets.water}
+            {widgets.reading}
+          </div>
+          <div className="home-more">
+            <div className="group-head">
+              <h2>Work &amp; focus</h2>
+              {tools}
+            </div>
+            {widgets.founder}
+            {widgets.top}
+            <ActiveProjects {...ctx} />
+            {widgets.list}
+            <DeepWork {...ctx} />
+            {widgets.capture}
+            <h2>Health &amp; habits</h2>
+            <div className="home-health">
+              {widgets.sleep}
+              {widgets.move}
+              {widgets.streaks}
+            </div>
+            {widgets.routine}
+            {widgets.journal}
+          </div>
+        </div>
+      ) : (
+        <div className="tile-grid">
+          {order.map((id, i) => {
+            const tile = space.cards.find((c) => c.id === id)
+            const content = tile ? (
+              <Custom
+                tile={tile}
+                patch={(patch) =>
+                  save({ cards: space.cards.map((c) => (c.id === id ? { ...c, ...patch } : c)) })
+                }
+              />
+            ) : (
+              widgets[id]
+            )
 
-          const dims = preview?.id === id ? preview : spec(id)
-          return (
-            <div
-              key={id}
-              data-id={id}
-              data-sized={preview?.id === id || space.sizes.some((s) => s.id === id)}
-              className={layout ? 'tile' : 'tile-default'}
-              data-over={drag?.over === id}
-              data-drag={drag?.id === id}
-              style={
-                {
-                  '--basis': (dims.width * 100) / 12 + '%',
-                  '--tall': dims.height + 'px',
-                } as React.CSSProperties
-              }
-            >
-              {edit && (
-                <div className="tile-tools">
+            const dims = preview?.id === id ? preview : spec(id)
+            return (
+              <div
+                key={id}
+                data-id={id}
+                data-sized={preview?.id === id || space.sizes.some((s) => s.id === id)}
+                className={layout ? 'tile' : 'tile-default'}
+                data-over={drag?.over === id}
+                data-drag={drag?.id === id}
+                style={
+                  {
+                    '--basis': (dims.width * 100) / 12 + '%',
+                    '--tall': dims.height + 'px',
+                  } as React.CSSProperties
+                }
+              >
+                {edit && (
+                  <div className="tile-tools">
+                    <button
+                      className="grip"
+                      aria-label={'Move ' + title(id)}
+                      onPointerDown={(e) => gesture(e, id)}
+                      onKeyDown={(e) => {
+                        if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) {
+                          e.preventDefault()
+                          move(id, i + (['ArrowLeft', 'ArrowUp'].includes(e.key) ? -1 : 1))
+                        }
+                      }}
+                    >
+                      ⠿ <span>{title(id)}</span>
+                    </button>
+                    <button aria-label={'Configure ' + title(id)} onClick={() => setDialog(id)}>
+                      <Settings2 />
+                      Edit
+                    </button>
+                  </div>
+                )}
+                {content}
+                {edit && (
                   <button
-                    className="grip"
-                    aria-label={'Move ' + title(id)}
-                    onPointerDown={(e) => gesture(e, id)}
-                    onKeyDown={(e) => {
-                      if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) {
-                        e.preventDefault()
-                        move(id, i + (['ArrowLeft', 'ArrowUp'].includes(e.key) ? -1 : 1))
-                      }
+                    className="resize"
+                    aria-label={'Resize ' + title(id)}
+                    onPointerDown={(e) => gesture(e, id, true)}
+                    onClick={(e) => {
+                      if (!e.detail) setDialog(id)
                     }}
                   >
-                    ⠿ <span>{title(id)}</span>
+                    <svg width="18" height="18" viewBox="0 0 18 18">
+                      <path d="M3 15L15 3M10 15L15 10" stroke="currentColor" strokeWidth="2" />
+                    </svg>
                   </button>
-                  <button aria-label={'Configure ' + title(id)} onClick={() => setDialog(id)}>
-                    <Settings2 />
-                    Edit
-                  </button>
-                </div>
-              )}
-              {content}
-              {edit && (
-                <button
-                  className="resize"
-                  aria-label={'Resize ' + title(id)}
-                  onPointerDown={(e) => gesture(e, id, true)}
-                  onClick={(e) => {
-                    if (!e.detail) setDialog(id)
-                  }}
-                >
-                  <svg width="18" height="18" viewBox="0 0 18 18">
-                    <path d="M3 15L15 3M10 15L15 10" stroke="currentColor" strokeWidth="2" />
-                  </svg>
-                </button>
-              )}
-            </div>
-          )
-        })}
-      </div>
+                )}
+              </div>
+            )
+          })}
+        </div>
+      )}
       {showInsights && !edit && <DayInsights {...ctx} />}
       {dialog && (
         <Modal title={dialog === 'add' ? 'Add widget' : title(dialog)} close={() => setDialog('')}>

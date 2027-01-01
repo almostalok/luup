@@ -1,0 +1,1269 @@
+/* The default Today grid. Custom tiles retain their user-defined geometry. */
+.app.planner,
+.app.planner :is(button, input, textarea, select, h2, h3, small, time, .meta) {
+  font-family: 'IBM Plex Sans Variable', sans-serif;
+}
+.app.planner .bar nav button {
+  font-weight: 450;
+  letter-spacing: 0;
+}
+.app.planner .bar nav button svg {
+  display: none;
+}
+.app.planner .bar nav button:before,
+.mind i {
+  content: '';
+  display: block;
+  flex: none;
+  width: 21px;
+  height: 21px;
+  background: currentColor;
+  mask: var(--symbol) center/contain no-repeat;
+}
+.bar nav button:nth-child(1) {
+  --symbol: url('@phosphor-icons/core/regular/sun-horizon.svg?no-inline');
+}
+.bar nav button:nth-child(2) {
+  --symbol: url('@phosphor-icons/core/regular/calendar-dots.svg?no-inline');
+}
+.bar nav button:nth-child(3) {
+  --symbol: url('@phosphor-icons/core/regular/calendar.svg?no-inline');
+}
+.bar nav button:nth-child(4) {
+  --symbol: url('@phosphor-icons/core/regular/stack.svg?no-inline');
+}
+.bar nav button:nth-child(5) {
+  --symbol: url('@phosphor-icons/core/regular/notebook.svg?no-inline');
+}
+.bar nav button:nth-child(6) {
+  --symbol: url('@phosphor-icons/core/regular/chart-line-up.svg?no-inline');
+}
+.bar nav button:nth-child(7) {
+  --symbol: url('@phosphor-icons/core/regular/user-circle.svg?no-inline');
+}
+.app.planner .landscape {
+  background:
+    radial-gradient(ellipse 42% 480px at 54% 460px, #b4441399, transparent 76%),
+    radial-gradient(ellipse 50% 580px at 19% 0, var(--ember), transparent 85%),
+    radial-gradient(ellipse 45% 600px at 98% 720px, #61290988, transparent), #100e10;
+}
+.app.planner .shell .dashboard.home {
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) repeat(2, minmax(0, 1fr));
+  grid-template-areas: 'hero hero hero' 'plan score training' 'habits month shelf' 'more more more';
+  grid-template-rows: auto;
+  gap: 18px;
+  position: relative;
+}
+.app.planner .shell .dashboard.home :is(section, .home-more, .home-shelf, .home-health) {
+  order: initial !important;
+  min-width: 0;
+}
+.app.planner .shell .dashboard.home section:not(.hero, .score-card) {
+  padding: 19px 21px;
+  border-radius: 22px;
+}
+.app.planner[data-finish='glass'] .shell .home section:not(.hero, .score-card) {
+  background: linear-gradient(145deg, #ffedda0c, transparent 47%), #1c1618be;
+  border: 1px solid #ffe3c126;
+  border-top-color: #ffe8d554;
+  border-left-color: #ffe0c839;
+  box-shadow:
+    inset 0 1px #fff1,
+    inset 0 -1px 1px #0006,
+    0 12px 30px #0002;
+  backdrop-filter: blur(13px) saturate(120%);
+}
+.app.planner .shell .dashboard.home > .hero {
+  grid-area: hero;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  gap: 7px;
+  overflow: visible;
+  padding: 0;
+  min-height: 112px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.app.planner .dashboard.home .hero .greeting {
+  padding: 0;
+  width: 41%;
+  order: 0;
+}
+.app.planner .dashboard.home .hero .greeting h3 {
+  font-size: clamp(26px, 3.1vw, 54px);
+  font-weight: 540;
+  letter-spacing: -0.045em;
+  white-space: normal;
+  line-height: 1.13;
+}
+.home .hero:has(.next-link) .greeting p {
+  display: none;
+}
+.app.planner .dashboard.home .hero .next-link {
+  display: flex;
+  order: 1;
+  align-items: center;
+  gap: 6px;
+  position: static;
+  transform: none;
+  box-shadow: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  width: auto;
+  max-width: 42%;
+  backdrop-filter: none;
+}
+.app.planner .dashboard.home .hero .next-link :is(span, strong, time) {
+  font-size: 16px;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 430;
+  color: var(--muted);
+}
+.home .hero .next-link svg {
+  display: none;
+}
+.app.planner .dashboard.home .hero .date-controls {
+  order: -1;
+  gap: 3px;
+  font-size: 15px;
+}
+.app.planner .dashboard.home .day-object {
+  width: 23%;
+  right: 3%;
+  height: 140px;
+}
+.home .mind {
+  position: absolute;
+  left: 43%;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 15px;
+  height: 52px;
+  width: 28%;
+  border-radius: 18px;
+  background: #ffffff0c;
+  box-shadow: inset 0 1px #fff2;
+  border: 1px solid #ffd1aa40;
+  font-size: 16px;
+  letter-spacing: 0;
+  font-weight: 450;
+}
+.mind i {
+  --symbol: url('@phosphor-icons/core/regular/brain.svg?no-inline');
+  color: #ffac74;
+}
+.mind kbd {
+  margin-left: auto;
+  border: 1px solid #fff3;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 450;
+  padding: 2px 8px;
+}
+.mind svg,
+.show-entry,
+.history-toggle,
+.habit-strip,
+.habit-days {
+  display: none;
+}
+.dialog-content .thought-pad {
+  width: 100%;
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 140px;
+  margin: 16px 0;
+}
+.thought-actions {
+  justify-content: end;
+  flex-wrap: wrap;
+}
+.home .plan {
+  grid-area: plan;
+}
+.home .training {
+  grid-area: training;
+}
+.home .month {
+  grid-area: month;
+}
+.home .habits {
+  grid-area: habits;
+}
+.home-shelf {
+  grid-area: shelf;
+  display: grid;
+  gap: 16px;
+  grid-template-rows: 1fr 1fr;
+}
+.home-more {
+  grid-area: more;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.home-more > section,
+.home-health > section,
+.home-shelf > section {
+  grid-area: auto !important;
+}
+.home-more > .group-head,
+.home-more > h2,
+.home-health {
+  grid-column: 1/-1;
+}
+.group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.home-health {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.home .home-project {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  text-align: left;
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+}
+.home-project progress {
+  grid-column: 1/-1;
+  width: 100%;
+  height: 6px;
+  accent-color: var(--accent);
+}
+.app.planner .dashboard.home :is(.heading h2, .ctitle, .group-head h2, .home-more > h2) {
+  font-size: 21px;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  font-weight: 560;
+  margin: 0;
+}
+.app.planner .home .heading > .meta,
+.app.planner .home small {
+  letter-spacing: 0;
+  font-size: 14px;
+  font-weight: 420;
+  white-space: normal;
+}
+.home .heading > span:first-child,
+.home .training .ctitle svg {
+  display: none !important;
+}
+.home .plan[data-completed='false'] .finished {
+  display: none;
+}
+.app.planner .home .plan .agenda {
+  max-height: 300px;
+  overflow: auto;
+  flex: 1;
+}
+.app.planner .home .plan .task {
+  min-height: 47px;
+  gap: 12px;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.app.planner .home .plan .task .task-label,
+.app.planner .home .habits .habit-name {
+  font-size: 16px;
+  font-weight: 440;
+  line-height: 1.45;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+.app.planner .home .plan .task .task-label span {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 400;
+}
+.app.planner .home .task.current .task-label:after {
+  display: none;
+}
+.app.planner .home .plan .task time {
+  font-size: 14px;
+  font-weight: 430;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+.home .task.current .check {
+  border: 2px solid var(--accent);
+}
+.home :is(.plan, .habits) .check {
+  width: 21px;
+  height: 21px;
+  position: relative;
+}
+.home :is(.plan, .habits) .check:after {
+  content: '';
+  position: absolute;
+  inset: -9px;
+}
+.home .plan-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+.home .plan-footer button {
+  font-size: 14px;
+  font-weight: 440;
+  color: var(--muted);
+  min-height: 30px;
+}
+.home .plan-footer button:last-child {
+  margin-left: auto;
+}
+.home .orbit-input {
+  order: 0;
+  width: 100%;
+  max-width: none;
+}
+.app.planner .dashboard.home .orbit-input .quick {
+  margin: 10px 0 6px;
+  height: 46px;
+  min-height: 0;
+  border-radius: 14px;
+  padding: 0 5px 0 15px;
+  background: #100e0f50;
+}
+.app.planner .dashboard.home .orbit-input .quick button {
+  min-width: 44px;
+  box-shadow: none;
+  background: none;
+  color: #ffaa6e;
+  border: 0;
+}
+.home .habit-strip {
+  display: flex;
+  gap: 5px;
+  margin: 10px 0;
+}
+.home .habit-strip i {
+  flex: 1;
+  background: #ffffff19;
+  height: 4px;
+  border-radius: 8px;
+}
+.home .habit-strip .lit {
+  background: var(--accent);
+}
+.home .habits .checkrow,
+.home .habit-days {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) 42%;
+  gap: 10px;
+  align-items: center;
+  min-height: 47px;
+  border-bottom: 1px solid #fff1;
+}
+.home .habits .checkrow > small {
+  display: none;
+}
+.home .habit-days {
+  grid-template-columns: 1fr repeat(7, 6%);
+  gap: 0;
+  min-height: 22px;
+  border: none;
+  margin-bottom: 5px;
+}
+.home .habit-days small:not(:first-child) {
+  text-align: center;
+  font-size: 12px;
+}
+.home .habits .dots {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0;
+  justify-items: center;
+}
+.home .habits .dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+}
+.home .habits .dots i:last-child {
+  outline: 1px solid #ffaf788c;
+  outline-offset: 2px;
+}
+.app.planner .shell .home section.month {
+  padding: 14px 18px;
+}
+.month-head,
+.month-foot {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.month .month-head button {
+  min-width: 34px;
+  min-height: 36px;
+  justify-content: center;
+  display: flex;
+  align-items: center;
+}
+.month .month-head button:first-child {
+  margin-right: auto;
+  letter-spacing: -0.025em;
+  font-size: 19px;
+  font-weight: 550;
+  gap: 5px;
+}
+.month-head span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.month .month-head .reset-day {
+  font-size: 13px;
+  padding: 0 10px;
+  background: #fff1;
+  border-radius: 22px;
+}
+.app.planner .home .month .horizon-track {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+  justify-items: center;
+  margin: 6px 0;
+  overflow: visible;
+  touch-action: pan-y pinch-zoom;
+}
+.app.planner .home .month .horizon-track small {
+  font-size: 12px;
+}
+.app.planner .home .month .horizon-track button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  min-width: 0;
+  height: 30px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 450;
+  letter-spacing: 0;
+  color: inherit;
+}
+.home .month [data-muted='true'] {
+  opacity: 0.48;
+}
+.app.planner .home .month .horizon-track button[aria-current] {
+  background: var(--accent);
+  color: #1c1009;
+  box-shadow:
+    inset 0 1px #fff6,
+    0 0 18px #ff732844;
+}
+.month .horizon-track button[data-event='true']:after {
+  content: '';
+  position: absolute;
+  bottom: 1px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.month .horizon-track button[aria-current]:after {
+  background: #2c130a;
+}
+.home .month-foot {
+  padding-top: 9px;
+  border-top: 1px solid #fff2;
+  gap: 10px;
+  font-size: 13px;
+  min-width: 0;
+  width: 100%;
+  justify-content: start;
+}
+.month-foot span {
+  flex: none;
+  color: #ffa672;
+}
+.month-foot strong {
+  font-weight: 440;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.app.planner .shell .home > .score-card {
+  grid-area: score;
+  padding: 0;
+  min-height: 0;
+  gap: 6px;
+}
+.home .score-card .dial-link {
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
+.home .day-dial {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  max-width: 303px;
+  width: 100%;
+  margin: auto;
+}
+.day-dial svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  overflow: visible;
+}
+.day-dial path:nth-child(2) {
+  filter: drop-shadow(0 0 3px #ff721f) drop-shadow(0 0 10px #ff5100);
+}
+.day-dial div {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  font-size: 16px;
+  color: #ffcea0;
+  letter-spacing: 0;
+}
+.day-dial strong {
+  font-size: clamp(46px, 4.9vw, 76px);
+  line-height: 1.15;
+  letter-spacing: -0.055em;
+  color: #fff;
+}
+.day-dial sup {
+  font-size: 0.46em;
+  vertical-align: super;
+}
+.app.planner[data-finish='glass'] .shell .dashboard.home section.training {
+  background: radial-gradient(ellipse 48% 56% at 24% 43%, #ff68213d, transparent 80%), #21191aba;
+}
+.home .training .anatomy {
+  margin-top: 10px;
+  grid-template-columns: 43% minmax(0, 1fr);
+}
+.home .training .lift {
+  font-size: 15px;
+  letter-spacing: 0;
+}
+.home .training .lift small:after {
+  display: none;
+}
+.home .training .lift small {
+  font-size: 13px;
+}
+.home .home-shelf .heading {
+  margin: 0;
+}
+.home .home-shelf :is(.reading-body, .water-body) {
+  gap: 12px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+}
+.home .home-shelf .book {
+  order: -1;
+  width: 53px;
+  height: 75px;
+  flex-shrink: 0;
+}
+.home .home-shelf .glass {
+  height: 75px;
+  width: 50px;
+}
+.home .home-shelf .metric {
+  font-size: 19px;
+  letter-spacing: 0;
+}
+.home .home-shelf .metric sub {
+  font-size: 14px;
+}
+.home .home-shelf .actions {
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.home .home-shelf .round,
+.home .home-shelf .chip {
+  min-width: 32px;
+  height: 32px;
+}
+.home-spark {
+  position: fixed;
+  pointer-events: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 40%;
+  background: #ffac63;
+  z-index: 100;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .planner[data-paused='false'] .home :is(.day-dial path, .habit-strip i) {
+    transition:
+      stroke-dashoffset 0.5s,
+      background-color 0.3s;
+  }
+  .planner[data-paused='false'] .home .day-object {
+    transition: transform 0.55s;
+  }
+  .planner[data-paused='false'] .home .hero:hover .day-object {
+    transform: translateY(-50%) rotate(-4deg);
+  }
+  .planner[data-paused='false'] .home button:active {
+    scale: 0.97;
+  }
+}
+@media (hover: hover) {
+  .home .mind:hover,
+  .home .month .horizon-track button:hover,
+  .home .task:hover,
+  .home .checkrow:hover {
+    background-color: #ffffff0c !important;
+  }
+}
+
+@media (min-width: 1190px) {
+  .app.planner {
+    padding-inline: calc(88px + 3vw) 3vw;
+  }
+  .app.planner .bar nav button {
+    font-size: 13px;
+    min-height: 64px;
+  }
+}
+@media (max-width: 1189px) {
+  .app.planner .shell .dashboard.home {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-areas: 'hero hero' 'plan month' 'habits training' 'shelf shelf' 'more more';
+    gap: 14px;
+  }
+  .app.planner .shell .home > .score-card {
+    position: absolute;
+    right: 0;
+    top: 0;
+    grid-area: auto;
+    z-index: 2;
+    width: 100px;
+  }
+  .home .day-dial strong {
+    font-size: 24px;
+  }
+  .home .day-dial span {
+    font-size: 11px;
+  }
+  .day-dial small {
+    display: none;
+  }
+  .app.planner .dashboard.home .hero .greeting {
+    width: 51%;
+  }
+  .app.planner .dashboard.home .day-object,
+  .mind kbd {
+    display: none;
+  }
+  .app.planner .dashboard.home .hero .next-link {
+    max-width: 55%;
+  }
+  .home .mind {
+    left: auto;
+    right: 16%;
+    width: auto;
+    font-size: 14px;
+    height: 45px;
+  }
+  .home-shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+  }
+  .home .score-card .pill,
+  .home .score-card .decision {
+    font-size: 12px;
+    position: absolute;
+    right: 0;
+    top: 94px;
+    white-space: nowrap;
+    background: var(--accent);
+    color: #1e0a02;
+    padding: 5px 9px;
+    border-radius: 18px;
+  }
+  .home .score-card .decision {
+    background: #251a18;
+    color: #fff;
+    white-space: normal;
+    width: min(310px, 80vw);
+    border: 1px solid #fff3;
+  }
+  .app.planner .shell .dashboard.home > .hero {
+    min-height: 133px;
+  }
+  .app.planner .shell .dashboard.home section:not(.hero, .score-card) {
+    padding: 14px;
+  }
+  .home-health {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .home .month-head button:first-child {
+    font-size: 16px;
+  }
+  .home .month-head {
+    gap: 0;
+  }
+  .home .habits .dots i {
+    width: 7px;
+    height: 7px;
+  }
+}
+@media (max-width: 780px) {
+  .app.planner .shell .dashboard.home {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'hero' 'month' 'plan' 'habits' 'training' 'shelf' 'more';
+    gap: 12px;
+  }
+  .app.planner .shell .dashboard.home > .hero {
+    min-height: 0;
+    gap: 2px;
+  }
+  .app.planner .dashboard.home .hero .greeting {
+    width: 78%;
+  }
+  .app.planner .dashboard.home .hero .greeting h3 {
+    font-size: clamp(21px, 6.7vw, 34px);
+    letter-spacing: -0.04em;
+    line-height: 1.25;
+  }
+  .app.planner .dashboard.home .hero .next-link,
+  .app.planner .dashboard.home .hero .greeting p {
+    display: none;
+  }
+  .app.planner .dashboard.home .hero .date-controls {
+    max-width: 78%;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .app.planner .dashboard.home .hero .date-controls button {
+    font-size: 13px;
+  }
+  .home .mind {
+    position: static;
+    transform: none;
+    width: 100%;
+    margin-top: 10px;
+    height: 43px;
+    border-radius: 14px;
+  }
+  .home .mind svg {
+    display: block;
+    margin-left: auto;
+  }
+  .app.planner .shell .home > .score-card {
+    width: 62px;
+    top: 2px;
+  }
+  .home .score-card .day-dial strong {
+    font-size: 18px;
+  }
+  .home .score-card .day-dial span {
+    display: none;
+  }
+  .home .score-card .pill,
+  .home .score-card .decision {
+    top: 78px;
+    right: 8px;
+  }
+
+  .app.planner .shell .dashboard.home section.month {
+    padding: 0;
+    border: none;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  .home .month-head button {
+    height: 36px;
+    min-width: 40px;
+  }
+  .month .reset-day[data-current='true'] {
+    display: none;
+  }
+  .app.planner .home .month .horizon-track {
+    margin: 0;
+    gap: 1px;
+  }
+  .app.planner .home .month .horizon-track button {
+    width: min(38px, 11vw);
+    height: 38px;
+    font-size: 15px;
+  }
+  .home .habits[data-history='false'] :is(.dots, .habit-days) {
+    display: none;
+  }
+  .home .habits[data-history='false'] .checkrow {
+    grid-template-columns: 22px minmax(0, 1fr);
+  }
+  .home .history-toggle,
+  .home .show-entry {
+    display: flex;
+    color: #ffab77;
+    font-size: 14px;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+  }
+  .home .show-entry {
+    width: 34px;
+    background: #ff854520;
+    border-radius: 50%;
+    font-size: 22px;
+  }
+  .home .plan[data-adding='false'] .orbit-input {
+    display: none;
+  }
+  .app.planner .home .heading .meta {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-size: 13px;
+    flex-wrap: wrap;
+  }
+  .app.planner .dashboard.home :is(.heading h2, .ctitle, .group-head h2, .home-more > h2) {
+    font-size: 18px;
+  }
+  .app.planner .home .plan .task time {
+    font-size: 13px;
+  }
+  .app.planner .home .plan .task {
+    gap: 9px;
+  }
+  .home .plan-footer {
+    margin: 3px 0;
+  }
+  .home .plan-footer button {
+    font-size: 13px;
+  }
+  .home .plan-footer button:last-child {
+    display: none;
+  }
+  .home-more,
+  .home-health {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .home-shelf {
+    gap: 10px;
+  }
+  .home .home-shelf :is(.reading-body, .water-body) {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .home .home-shelf .actions {
+    justify-content: center;
+  }
+  .home .home-shelf .actions .chip {
+    display: none;
+  }
+  .app.planner .home .home-shelf .metric {
+    font-size: 20px;
+  }
+  .app.planner .home .home-shelf .metric sub {
+    font-size: 12px;
+  }
+  .home .home-shelf .book,
+  .home .home-shelf .glass {
+    width: 43px;
+    height: 62px;
+  }
+  .app.planner .home .home-shelf .reading-body input {
+    font-size: 14px;
+  }
+}
+@media (max-width: 370px) {
+  .app.planner .shell .dashboard.home section:not(.hero, .score-card, .month) {
+    padding: 10px;
+  }
+  .app.planner .home .plan .task .task-label,
+  .app.planner .home .habits .habit-name {
+    font-size: 14px;
+  }
+  .app.planner .home .heading .meta {
+    gap: 4px;
+    font-size: 12px;
+  }
+}
+
+.app.planner .shell .home .hero {
+  backdrop-filter: none;
+  text-shadow: none;
+}
+.app.planner .shell .home .hero .greeting h3 {
+  text-shadow: none;
+}
+.app.planner .home .horizon button {
+  flex: 0 0 auto;
+  flex-direction: row;
+  gap: 5px;
+}
+.app.planner .home .month-head button:first-child {
+  white-space: nowrap;
+}
+.app.planner .home .horizon small {
+  height: auto;
+  color: var(--muted);
+}
+.app.planner .home .horizon strong {
+  font-size: 14px;
+}
+.app.planner .home .horizon .month-foot {
+  display: flex;
+  flex-wrap: nowrap;
+}
+.app.planner .home .dial-link {
+  display: flex;
+  justify-content: center;
+  padding: 0;
+}
+.app.planner .home .day-dial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.app.planner .home .day-dial svg {
+  width: 100%;
+  height: 100%;
+}
+.home .day-dial:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#ffbe7966 0 1deg, transparent 1deg 6deg);
+  mask: radial-gradient(closest-side, transparent 97%, black 98%);
+}
+.home .habit-days small {
+  min-width: 0;
+  text-align: left;
+  color: var(--muted);
+}
+.home .habits .checkrow > small {
+  display: none;
+}
+.home .home-shelf > section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.app.planner .dashboard.home .home-shelf :is(.reading-body, .water-body) {
+  min-height: 0;
+  flex: 0 0 auto;
+  gap: 16px;
+  margin: 0;
+  justify-content: start;
+  align-items: center;
+}
+.app.planner .dashboard.home .home-shelf :is(.reading, .water) .metric {
+  font-size: 19px;
+  letter-spacing: 0;
+}
+.app.planner .dashboard.home .home-shelf :is(.reading, .water) .metric sub {
+  font-size: 14px;
+}
+.app.planner .dashboard.home .home-shelf .reading-body input {
+  font-size: 15px;
+  height: 24px;
+  min-height: 0;
+}
+.app.planner .dashboard.home .home-shelf :is(.water-body, .reading-body) > div:first-of-type {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  max-width: 100%;
+  min-width: 0;
+}
+.app.planner .dashboard.home .home-shelf .reading-body .actions {
+  grid-column: 1/-1;
+  flex-wrap: nowrap;
+}
+.app.planner .dashboard.home .home-shelf .reading-body .progress {
+  grid-column: 1/-1;
+  margin: 0;
+}
+.home .home-shelf .water-body .drops {
+  grid-column: 1/-1;
+  grid-row: 2;
+  margin: 0;
+}
+.app.planner .dashboard.home .home-shelf .actions .round {
+  height: 32px;
+  width: 32px;
+  min-width: 32px;
+}
+.home .home-shelf .book {
+  margin: 0;
+}
+@media (max-width: 780px) {
+  .app.planner .dashboard.home .home-shelf :is(.water-body, .reading-body) > div:first-of-type {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 6px;
+  }
+  .app.planner .dashboard.home .home-shelf :is(.reading-body, .water-body) {
+    gap: 6px;
+  }
+  .app.planner .dashboard.home .home-shelf :is(.glass, .book) {
+    width: 46px;
+    height: 67px;
+    margin: 0;
+  }
+  .app.planner .dashboard.home .home-shelf .reading-body .progress {
+    width: 100%;
+  }
+  .app.planner .dashboard.home .hero .mind {
+    order: 2;
+  }
+  .app.planner .shell .dashboard.home section.month {
+    backdrop-filter: none;
+  }
+  .app.planner .dashboard.home .hero .greeting {
+    width: 79%;
+  }
+}
+.app.planner .dashboard.home :is(.plan, .habits, .month, .water, .reading) {
+  gap: 5px;
+}
+.app.planner .dashboard.home .home-shelf .heading {
+  margin: 0;
+}
+.app.planner .dashboard.home .home-shelf .book {
+  font-size: 11px;
+}
+.home .day-dial:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(closest-side, #241413 30%, #241413c9 78%, transparent 88%);
+  z-index: -1;
+}
+.home .day-dial {
+  isolation: isolate;
+}
+.app.planner .home .month-head button span {
+  line-height: 1;
+}
+.home .month .month-head button:first-child {
+  min-width: 0;
+}
+.app.planner .dashboard.home .habit-days small {
+  min-width: 0;
+}
+.home .training .modebar {
+  max-width: 100%;
+}
+.home .home-more .group-head,
+.home .dashboard-tools {
+  min-width: 0;
+  max-width: 100%;
+}
+@media (max-width: 780px) {
+  .app.planner .dashboard.home .home-shelf .reading-body .actions {
+    flex-wrap: wrap;
+  }
+  .app.planner .home .month .month-head button:first-child {
+    font-size: 15px;
+  }
+}
+.home .sun-mark {
+  display: inline-block;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  mask: url('@phosphor-icons/core/regular/sun.svg?no-inline') center/contain no-repeat;
+  background: #ffb76c;
+}
+.home .score-detail {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #fff2;
+}
+.app.planner .home .month .horizon-track {
+  overscroll-behavior: auto;
+  touch-action: pan-y pinch-zoom;
+}
+.home .plan .task-label,
+.home .habit-name {
+  min-height: 38px;
+}
+.app.planner .dashboard.home .hero .greeting h3 {
+  letter-spacing: -0.04em;
+}
+.app.planner .dashboard.home .home-shelf .book span {
+  font-size: 12px;
+  letter-spacing: -0.02em;
+}
+.app.planner .home .home-shelf .water-body .drops {
+  display: flex;
+  gap: 2px;
+  width: 100%;
+}
+.app.planner .home .home-shelf .water-body .drops button {
+  flex: 1;
+  min-width: 0;
+  height: 8px;
+}
+.home .home-more .active-projects .ctitle {
+  display: flex;
+  justify-content: space-between;
+}
+.home .active-projects {
+  justify-content: flex-start;
+}
+@media (max-width: 1189px) {
+  .app.planner .shell .home > .score-card {
+    display: contents;
+  }
+  .app.planner .home .score-card .dial-link {
+    position: absolute;
+    top: 6px;
+    right: 0;
+    width: 96px;
+    z-index: 2;
+  }
+  .app.planner .home .score-card :is(.pill, .decision) {
+    position: static;
+    grid-row: 2;
+    grid-column: 1/-1;
+    width: 100%;
+    justify-self: center;
+    max-width: 480px;
+    white-space: normal;
+    min-height: 38px;
+  }
+  .app.planner .shell .dashboard.home:has(.score-card :is(.pill, .decision)) {
+    grid-template-areas: 'hero hero' 'extra extra' 'plan month' 'habits training' 'shelf shelf' 'more more';
+  }
+  .app.planner .home .score-card > button:not(.dial-link, .pill) {
+    grid-area: hero;
+    justify-self: end;
+    align-self: center;
+    max-width: 100px;
+    z-index: 1;
+  }
+}
+@media (max-width: 780px) {
+  .app.planner .shell .dashboard.home:has(.score-card :is(.pill, .decision)) {
+    grid-template-areas: 'hero' 'extra' 'month' 'plan' 'habits' 'training' 'shelf' 'more';
+  }
+  .app.planner .home .score-card .dial-link {
+    width: 60px;
+    top: 2px;
+  }
+  .app.planner .home .score-card > button:not(.dial-link, .pill) {
+    font-size: 11px;
+    max-width: 65px;
+    align-self: start;
+  }
+  .app.planner .dashboard.home .hero .mind {
+    margin-top: 8px;
+  }
+  .app.planner .dashboard.home .hero .date-controls button:first-of-type,
+  .app.planner .dashboard.home .hero .date-controls button:nth-of-type(3) {
+    display: none;
+  }
+  .app.planner .dashboard.home .hero .date-controls svg {
+    display: none;
+  }
+  .app.planner .dashboard.home .hero .date-controls {
+    min-height: 24px;
+  }
+  .app.planner .dashboard.home .hero .date-controls button {
+    min-height: 26px;
+    font-weight: 430;
+  }
+  .app.planner .dashboard.home .hero .greeting h3 {
+    font-size: clamp(20px, 6.6vw, 32px);
+  }
+  .app.planner .shell .dashboard.home {
+    gap: 10px;
+  }
+  .app.planner .shell .dashboard.home section:is(.plan, .habits) {
+    padding: 8px 15px 5px;
+    gap: 0;
+  }
+  .app.planner .dashboard.home .heading {
+    margin-bottom: 2px;
+  }
+  .app.planner .dashboard.home .plan .task .task-label span {
+    display: inline;
+    margin-left: 5px;
+  }
+  .app.planner .dashboard.home .plan .task,
+  .app.planner .dashboard.home .habits .checkrow {
+    min-height: 46px;
+  }
+  .app.planner .dashboard.home .month .horizon-track {
+    margin: 0;
+  }
+  .app.planner .dashboard.home .month .month-head button {
+    height: 33px;
+    min-height: 33px;
+  }
+  .app.planner .dashboard.home .month .month-head button:first-child {
+    font-size: 15px;
+  }
+  .app.planner .dashboard.home .plan .agenda {
+    overflow: visible;
+    max-height: none;
+  }
+  .app.planner .dashboard.home .plan .task .task-label {
+    padding-block: 6px;
+  }
+  .app.planner .dashboard.home .habit-strip {
+    margin: 5px 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .planner[data-paused='false'] .home :is(.book, .figure) {
+    transition: translate 0.28s ease;
+  }
+  .planner[data-paused='false'] .home .reading:hover .book,
+  .planner[data-paused='false'] .home .training:hover .figure {
+    translate: 0 -3px;
+  }
+  .planner[data-paused='false'] .home .day-dial:before {
+    transition: transform 0.5s;
+  }
+  .planner[data-paused='false'] .home .day-dial:hover:before {
+    transform: rotate(9deg);
+  }
+}
+
+.app.planner .home .month {
+  overflow: visible;
+}

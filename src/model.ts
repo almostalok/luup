@@ -339,6 +339,7 @@ export function capture(p: Planner, base: string, raw: string, forcePlan = false
   }
 }
 export type Context = {
+  openProject?: (id: string) => void
   glass?: boolean
   navigate?: (name: string) => void
   syncState?: string

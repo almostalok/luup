@@ -9,6 +9,8 @@ import './projects.css'
 import './clarity.css'
 import './orbit.css'
 import './materials.css'
+import '@fontsource-variable/ibm-plex-sans/wght.css'
+import './home.css'
 
 if (location.protocol === 'luup:' && navigator.platform.startsWith('Win')) {
   document.documentElement.classList.add('windows')

@@ -1,3 +1,4 @@
+import { Mind, Calendar } from './Home'
 import { ScoreCard, Routines, Training, Horizon } from './Progress'
 import { Founder, Priorities, Backlog, quick } from './Founder'
 import { SceneSlot } from './PlannerScene'
@@ -30,7 +31,8 @@ import {
 } from './model'
 import { CheckButton, Checklist, Heading, Modal, QuickAdd, Ring } from './ui'
 
-function DateCard({ date, today, now, p, openDay, commit }: Context) {
+function DateCard(ctx: Context) {
+  const { date, today, now, p, openDay } = ctx
   const d = localDate(date),
     year = d.getFullYear()
   const left = Math.round(
@@ -63,12 +65,15 @@ function DateCard({ date, today, now, p, openDay, commit }: Context) {
             }
           }}
         >
-          <span>Next up {next.time && <time>{clock(next.time)}</time>}</span>
-          <strong>{next.title}</strong>
+          <span>
+            {pending} {pending === 1 ? 'task' : 'tasks'} left
+          </span>
+          <strong> · Next up {next.time && clock(next.time)}</strong>
           <ArrowRight size={17} />
         </button>
       )}
       <div className="date-controls">
+        <i aria-hidden="true" className="sun-mark" />
         <button
           disabled={!isDate(shift(date, -1))}
           aria-label="Previous day"
@@ -92,18 +97,7 @@ function DateCard({ date, today, now, p, openDay, commit }: Context) {
         </button>
         {date !== today && <button onClick={() => openDay(today)}>Back to today</button>}
       </div>
-      {!p.workspace.order.length && (
-        <div className="orbit-input">
-          <QuickAdd
-            submit="Add"
-            placeholder={date === today ? 'Type a task for today…' : 'Type a task for this day…'}
-            add={(text) => {
-              const result = capture(p, date, text, true)
-              commit(result.planner, result.message)
-            }}
-          />
-        </div>
-      )}
+      <Mind {...ctx} />
       <div className="row date-row">
         <button className="big-date" onClick={() => pick(true)}>
           {label(date, { month: 'short' })} <span>{d.getDate()}</span>
@@ -317,12 +311,46 @@ function Plan({ date, today, now, p, commit, change, day }: Context) {
     }
     edit(null)
   }
+  const [showDone, setDone] = useState(false)
+  const [adding, setAdding] = useState(false)
+  const input = useRef<HTMLDivElement>(null)
+  const done = tasks.filter((t) => t.done).length
   const periods = ['Morning', 'Afternoon', 'Evening', 'Anytime']
   return (
-    <section className="plan">
+    <section
+      className="plan"
+      data-completed={showDone || done === tasks.length || !!p.workspace.order.length}
+      data-adding={adding}
+    >
       <Heading icon={Clock3} title={date === today ? "Today's plan" : 'Day plan'}>
-        {tasks.filter((t) => t.done).length} of {tasks.length}
+        {done} of {tasks.length}
+        {!p.workspace.order.length && (
+          <button
+            className="show-entry"
+            aria-label="Add a task"
+            aria-expanded={adding}
+            onClick={() => {
+              setAdding(!adding)
+              if (!adding) requestAnimationFrame(() => input.current?.querySelector('input')?.focus())
+            }}
+          >
+            {adding ? '−' : '+'}
+          </button>
+        )}
       </Heading>
+      {!p.workspace.order.length && (
+        <div ref={input} className="orbit-input">
+          <QuickAdd
+            submit="Add"
+            placeholder={date === today ? 'Type a task for today…' : 'Type a task for this day…'}
+            add={(text) => {
+              const result = capture(p, date, text, true)
+              commit(result.planner, result.message)
+              setAdding(false)
+            }}
+          />
+        </div>
+      )}
       {date === today && unfinished.length > 0 && (
         <button
           className="carry"
@@ -360,7 +388,7 @@ function Plan({ date, today, now, p, commit, change, day }: Context) {
                     className={'task ' + (t.done ? 'finished' : t.id === active?.id ? 'current' : '')}
                     key={t.id}
                   >
-                    <time>{t.time ? clock(t.time) : '–'}</time>
+                    <time>{t.time ? clock(t.time).replace(/(am|pm)$/, ' $1') : '–'}</time>
                     <i />
                     <button
                       className="task-label"
@@ -382,6 +410,24 @@ function Plan({ date, today, now, p, commit, change, day }: Context) {
         })}
         {!tasks.length && <p>Your day is open. Add a task or sort a thought.</p>}
       </div>
+      {!p.workspace.order.length && (
+        <div className="plan-footer">
+          {done > 0 && done < tasks.length && (
+            <button aria-expanded={showDone} onClick={() => setDone(!showDone)}>
+              {showDone ? '⌄' : '›'} Completed ({done})
+            </button>
+          )}
+          <button
+            onClick={() => {
+              const cal = document.querySelector<HTMLButtonElement>('.month-head button')
+              cal?.focus()
+              cal?.scrollIntoView({ block: 'center' })
+            }}
+          >
+            View calendar ↗
+          </button>
+        </div>
+      )}
       {p.workspace.order.length > 0 && (
         <QuickAdd
           placeholder="Add to plan: lunch with Sam 1pm"
@@ -469,7 +515,11 @@ export function Daily(ctx: Context) {
         discipline: <ScoreCard {...ctx} />,
         routine: <Routines {...ctx} />,
         training: <Training {...ctx} />,
-        horizon: <Horizon {...ctx} />,
+        horizon: p.workspace.order.length ? (
+          <Horizon {...ctx} />
+        ) : (
+          <Calendar key={'calendar-' + ctx.date} {...ctx} />
+        ),
         founder: <Founder {...ctx} />,
         hero: <DateCard {...ctx} />,
         capture: <Capture key={ctx.date} {...ctx} />,

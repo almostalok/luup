@@ -1,3 +1,4 @@
+import { DayDial } from './Home'
 import { Anatomy } from './BodyPreview'
 import { Orbit } from './Orbit'
 import { SquareCheck, Activity, Clock3 } from './icons'
@@ -45,19 +46,46 @@ export function ScoreCard(ctx: Context) {
   const { live, save, goal } = useRecord(ctx)
   const current = ctx.date === ctx.today
   const snap = current ? live : ctx.p.discipline?.ledger[ctx.date]
+  const [breakdown, showScore] = useState(false)
   const ask = current && Object.entries(live.goals).find(([, g]) => g.pending)
   return (
     <section className="score-card clarity">
       {snap ? (
-        <button
-          className="dial-link"
-          title="Open discipline progress"
-          onClick={() => ctx.navigate?.('Progress')}
-        >
-          <Gauge s={snap} />
+        <button className="dial-link" title="Open discipline progress" onClick={() => showScore(true)}>
+          {ctx.p.workspace.order.length ? (
+            <Gauge s={snap} />
+          ) : (
+            <DayDial value={score(snap).value} rest={snap.rest} />
+          )}
         </button>
       ) : (
         <button onClick={() => ctx.openDay(ctx.today)}>View today’s discipline ↗</button>
+      )}
+      {breakdown && snap && (
+        <Modal title="Discipline" close={() => showScore(false)}>
+          <p>
+            {snap.rest
+              ? 'Rest day'
+              : score(snap).value === null
+                ? 'No commitments'
+                : 'Points earned today'}
+          </p>
+          {categories.map((c) => {
+            const rows = score(snap).points.filter((r) => r.category === c)
+            return rows.length ? (
+              <div key={c} className="row score-detail">
+                <span>{c}</span>
+                <strong>
+                  {Math.round(rows.reduce((n, r) => n + r.earned, 0))} /{' '}
+                  {Math.round(rows.reduce((n, r) => n + r.max, 0))}
+                </strong>
+              </div>
+            ) : null
+          })}
+          <button className="primary" onClick={() => ctx.navigate?.('Progress')}>
+            View progress
+          </button>
+        </Modal>
       )}
       {current && !ctx.p.discipline ? (
         <button className="pill" onClick={() => save({})}>
