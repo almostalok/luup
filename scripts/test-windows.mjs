@@ -42,6 +42,7 @@ for (const fresh of [true, false]) {
           .toBe(true)
       }
     }
+    if (await win.locator('.more-tabs').isVisible()) await win.locator('.more-tabs').click()
     await win.getByRole('button', { name: 'Me', exact: true }).click()
     await expect(win.getByRole('heading', { name: 'Device sync' })).toBeVisible()
     expect(

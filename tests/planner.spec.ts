@@ -1,6 +1,10 @@
 import { test, expect, type Page } from '@playwright/test'
 
-const click = (page: Page, name: string) => page.getByRole('button', { name, exact: true }).click()
+const click = async (page: Page, name: string) => {
+  if (['Me', 'Progress', '2027'].includes(name) && (await page.locator('.more-tabs').isVisible()))
+    await page.locator('.more-tabs').click()
+  await page.getByRole('button', { name, exact: true }).click()
+}
 const check = (page: Page, name: string) => page.getByRole('checkbox', { name, exact: true })
 test.beforeEach(async ({ page }) => {
   await page.clock.setFixedTime(new Date(2026, 11, 15, 13, 27))
@@ -28,6 +32,7 @@ test('sorts a thought into a scheduled task, weekly recurring habit and global l
 })
 
 test('saves edited tasks, habits, priorities and tracker changes on reload', async ({ page }) => {
+  await page.locator('.show-entry').click()
   await page.locator('.orbit-input input').fill('Design review 2pm')
   await page.locator('.orbit-input input').press('Enter')
   await click(page, 'Design review')
@@ -129,6 +134,7 @@ test('reschedules, searches and undoes without duplicating tasks', async ({ page
   await click(page, 'Tuesday, December 15 · Choose date')
   await page.getByLabel('Date', { exact: true }).fill('2026-12-14')
   await click(page, 'Open day')
+  await page.locator('.show-entry').click()
   await page.locator('.orbit-input input').fill('Old task')
   await page.locator('.orbit-input input').press('Enter')
   await click(page, 'Today')

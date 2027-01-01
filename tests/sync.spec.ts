@@ -7,7 +7,11 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { fixture } from '../scripts/test-db.mjs'
 import AxeBuilder from '@axe-core/playwright'
-const click = (page: Page, name: string) => page.getByRole('button', { name, exact: true }).click()
+const click = async (page: Page, name: string) => {
+  if (['Me', 'Progress', '2027'].includes(name) && (await page.locator('.more-tabs').isVisible()))
+    await page.locator('.more-tabs').click()
+  await page.getByRole('button', { name, exact: true }).click()
+}
 test('Windows, iPhone and Android share a versioned planner, reconcile offline changes and flag conflicts', async ({
   browser,
   baseURL,
@@ -154,6 +158,7 @@ test('Windows, iPhone and Android share a versioned planner, reconcile offline c
         await expect
           .poll(async () => (await read()).list.some((t: any) => t.title === 'Cross-device thought'))
           .toBe(true)
+        await pc.locator('.start-lifts').click()
         await click(pc, 'Log workout')
         await click(pc, 'Increase water')
         await pc.locator('.ritual').first().click()
