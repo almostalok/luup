@@ -323,7 +323,10 @@ export default function App() {
     >
       {finish === 'glass' &&
         (view === 'Today' && !p.workspace.order.length ? (
-          <div className="landscape ember" aria-hidden />
+          <div className="landscape ember" aria-hidden>
+            <Sky embedded />
+            <div className="dawn" />
+          </div>
         ) : (
           <Sky />
         ))}

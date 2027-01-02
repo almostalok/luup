@@ -1,17 +1,21 @@
 import { memo, useLayoutEffect, useRef } from 'react'
 // One static paint per viewport, capped for high-DPI phones and large monitors.
-export const Sky = memo(function Sky() {
+export const Sky = memo(function Sky({ embedded = false }: { embedded?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null)
   useLayoutEffect(() => {
     const canvas = ref.current!
     const context = canvas.getContext('2d')
     if (!context) return
     const ctx = context
+    let previous = ''
     function paint() {
       const w = canvas.clientWidth,
         h = canvas.clientHeight,
         mobile = w < 620
       const r = Math.min(devicePixelRatio, 1.5, Math.sqrt(2400000 / Math.max(1, w * h)))
+      const size = [w, h, r].join(':')
+      if (!w || !h || size === previous) return
+      previous = size
       canvas.width = w * r
       canvas.height = h * r
       ctx.scale(r, r)
@@ -94,7 +98,7 @@ export const Sky = memo(function Sky() {
       window.removeEventListener('resize', resize)
     }
   }, [])
-  return <canvas ref={ref} className="landscape" aria-hidden="true" />
+  return <canvas ref={ref} className={embedded ? 'stars' : 'landscape'} aria-hidden="true" />
 })
 export function Vessel({ level }: { level: number }) {
   return (
